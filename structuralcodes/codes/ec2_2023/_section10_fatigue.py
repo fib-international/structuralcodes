@@ -142,7 +142,7 @@ def xi_bond(  # noqa: PLR0911, PLR0912
     # Pre-tensioned strands
     if state == 'pre' and prestressing_steel_type == 'smooth':
         raise ValueError(
-            'Smoothed bars/wires in pre-tensioned do notallow bond strength. '
+            'Category 'smooth bars are wires' not applicable for pre-tensioned systems in Table 10.1. '
         )
 
     if state == 'pre':
