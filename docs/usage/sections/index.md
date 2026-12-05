@@ -90,6 +90,31 @@ The moment-curvature relation computed with the code [above](#code-usage-beam-se
 
 :::::
 
+(usage-sections-eccentric-axial-load)=
+### Limit axial load at a given eccentricity
+
+{py:meth}`.calculate_limit_axial_load() <structuralcodes.sections.BeamSectionCalculator.calculate_limit_axial_load>` returns the limits for a uniform strain over the section. They do not depend on the reference system, nor on where the axial force acts. An axial force $N$ that acts at an eccentricity $e$ from the origin along $z$ is equivalent to the same force in the origin together with a moment $M_{\textrm{y}} = N e$, since [loads act in the origin](#theory-fig-geometry-not-in-origin). The limit axial loads at that eccentricity can therefore be read from the interaction domain in either of two equivalent ways:
+
+1. Keep the section with its centroid in the origin, and find where the line $M_{\textrm{y}} = N e$ leaves the domain.
+2. Translate the geometry so that the point where the force acts is in the origin, and find where the domain of the translated section crosses $M_{\textrm{y}} = 0$.
+
+The example [below](#code-usage-limit-axial-load-eccentricity) does both for a rectangular section with the force acting 150 mm above the centroid. Both give the same limits, about $-1926$ kN in compression and $513$ kN in tension, against $-3822$ kN and $930$ kN for a uniform strain. Notice that the complete domain is needed (`complete_domain=True`): with the force above the centroid, compression gives a negative $M_{\textrm{y}}$ and tension a positive one, according to the [sign convention](#theory-sign-convention).
+
+(code-usage-limit-axial-load-eccentricity)=
+::::{dropdown-syntax}
+:::{literalinclude} ../../_example_code/usage_limit_axial_load_eccentricity.py
+:lines: 26, 53-87
+:caption: Find the limit axial loads at a given eccentricity.
+:::
+::::
+
+(fig-usage-limit-axial-load-eccentricity)=
+:::{figure} limit_axial_load_eccentricity.png
+:width: 75%
+
+The interaction domains of the section with its centroid in the origin and of the translated section, with the limit axial loads at the given eccentricity, computed with the code [above](#code-usage-limit-axial-load-eccentricity).
+:::
+
 ## Inspecting further with results objects
 
 The results objects contain methods for inspecting and processing further the detailed results on the section after a calculation is performed.
