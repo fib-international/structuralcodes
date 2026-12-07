@@ -50,11 +50,14 @@ for z_coord in (
     )
 
 
-def crossings(nm, line):
-    """Return the points where a line crosses the boundary of an NM domain.
+def crossings(nm, e=0):
+    """Return the points where the line My = N * e crosses an NM domain.
 
-    The points are sorted by axial force, compression first.
+    The points on the boundary of the domain are sorted by axial force,
+    compression first.
     """
+    n_line = 2 * np.array([nm.n.min(), nm.n.max()])
+    line = LineString(np.column_stack((n_line, e * n_line)))
     domain = Polygon(np.column_stack((nm.n, nm.m_y))).buffer(0)
     points = domain.exterior.intersection(line)
     return sorted((p.x, p.y) for p in getattr(points, 'geoms', [points]))
@@ -67,9 +70,7 @@ section = BeamSection(geometry=geom)
 nm = section.section_calculator.calculate_nm_interaction_domain(
     complete_domain=True
 )
-n_line = 2 * np.array([nm.n.min(), nm.n.max()])
-line = LineString(np.column_stack((n_line, eccentricity * n_line)))
-(n_comp_1, m_comp_1), (n_tens_1, m_tens_1) = crossings(nm, line)
+(n_comp_1, m_comp_1), (n_tens_1, m_tens_1) = crossings(nm, eccentricity)
 
 # Method 2: translate the geometry so that the load point is in the origin.
 # Loads act in the origin, so the limits are where the domain of the
@@ -80,8 +81,7 @@ nm_translated = (
         complete_domain=True
     )
 )
-axis = LineString([(n_line[0], 0), (n_line[1], 0)])
-(n_comp_2, _), (n_tens_2, _) = crossings(nm_translated, axis)
+(n_comp_2, _), (n_tens_2, _) = crossings(nm_translated)
 
 # The limits for a centric load do not depend on the eccentricity
 n_min, n_max = section.section_calculator.calculate_limit_axial_load()
@@ -97,6 +97,7 @@ print(
 )
 
 # Visualize the two domains and the limits at the given eccentricity
+n_line = 2 * np.array([nm.n.min(), nm.n.max()])
 fig, ax = plt.subplots()
 ax.plot(nm.m_y * 1e-6, nm.n * 1e-3, '-k', label='Section in the centroid')
 ax.plot(

@@ -98,13 +98,21 @@ The moment-curvature relation computed with the code [above](#code-usage-beam-se
 1. Keep the section with its centroid in the origin, and find where the line $M_{\textrm{y}} = N e$ leaves the domain.
 2. Translate the geometry so that the point where the force acts is in the origin, and find where the domain of the translated section crosses $M_{\textrm{y}} = 0$.
 
-The example [below](#code-usage-limit-axial-load-eccentricity) does both for a rectangular section with the force acting 150 mm above the centroid. Both give the same limits, about $-1926$ kN in compression and $513$ kN in tension, against $-3822$ kN and $930$ kN for a uniform strain. Notice that the complete domain is needed (`complete_domain=True`): with the force above the centroid, compression gives a negative $M_{\textrm{y}}$ and tension a positive one, according to the [sign convention](#theory-sign-convention).
+The two examples below do this for a rectangular section with the force acting 150 mm above the centroid, the [first](#code-usage-limit-axial-load-eccentricity-method-1) with method 1 and the [second](#code-usage-limit-axial-load-eccentricity-method-2) with method 2. Both give the same limits, about $-1926$ kN in compression and $513$ kN in tension, against $-3822$ kN and $930$ kN for a uniform strain. Notice that the complete domain is needed (`complete_domain=True`): with the force above the centroid, compression gives a negative $M_{\textrm{y}}$ and tension a positive one, according to the [sign convention](#theory-sign-convention).
 
-(code-usage-limit-axial-load-eccentricity)=
+(code-usage-limit-axial-load-eccentricity-method-1)=
 ::::{dropdown-syntax}
 :::{literalinclude} ../../_example_code/usage_limit_axial_load_eccentricity.py
-:lines: 26, 53-87
-:caption: Find the limit axial loads at a given eccentricity.
+:lines: 26, 51-73
+:caption: Method 1. Find the limits on the domain of the section with its centroid in the origin.
+:::
+::::
+
+(code-usage-limit-axial-load-eccentricity-method-2)=
+::::{dropdown-syntax}
+:::{literalinclude} ../../_example_code/usage_limit_axial_load_eccentricity.py
+:lines: 75-84
+:caption: Method 2. Find the limits on the domain of the translated section, with the function from the first example.
 :::
 ::::
 
@@ -112,7 +120,7 @@ The example [below](#code-usage-limit-axial-load-eccentricity) does both for a r
 :::{figure} limit_axial_load_eccentricity.png
 :width: 75%
 
-The interaction domains of the section with its centroid in the origin and of the translated section, with the limit axial loads at the given eccentricity, computed with the code [above](#code-usage-limit-axial-load-eccentricity).
+The interaction domains of the section with its centroid in the origin and of the translated section, with the limit axial loads at the given eccentricity, computed with the two examples [above](#code-usage-limit-axial-load-eccentricity-method-1).
 :::
 
 ## Inspecting further with results objects
