@@ -112,6 +112,7 @@ The following families of profiles are available:
 - {class}`UPN <structuralcodes.geometry.profiles.UPN>`
 - {class}`HP <structuralcodes.geometry.profiles.HP>`
 - {class}`HD <structuralcodes.geometry.profiles.HD>`
+- {class}`HL <structuralcodes.geometry.profiles.HL>`
 - {class}`UPE <structuralcodes.geometry.profiles.UPE>`
 - {class}`U <structuralcodes.geometry.profiles.U>`
 - {class}`W <structuralcodes.geometry.profiles.W>`
