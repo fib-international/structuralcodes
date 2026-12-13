@@ -137,7 +137,7 @@ def test_hl_massprop_data(
     # Check mass properties
     # The catalogue values have mixed printed precision. The tolerances
     # cover the recomputed residuals over all rows.
-    assert math.isclose(profile.A, A_cm2 * 1e2, rel_tol=1e-2)
+    assert math.isclose(profile.A, A_cm2 * 1e2, rel_tol=1e-3)
     assert math.isclose(profile.Iy, Iy_cm4 * 1e4, rel_tol=5e-3)
     assert math.isclose(profile.Iz, Iz_cm4 * 1e4, rel_tol=5e-3)
     assert math.isclose(profile.Wely, Wely_cm3 * 1e3, rel_tol=5e-3)
@@ -256,7 +256,7 @@ def test_hl_massprops_polygon(
     # Assert
     # The catalogue values have mixed printed precision. The tolerances
     # cover the recomputed residuals over all rows.
-    assert math.isclose(A_cm2 * 1e2, a_section, rel_tol=1e-2)
+    assert math.isclose(A_cm2 * 1e2, a_section, rel_tol=1e-3)
     assert math.isclose(Iy_cm4 * 1e4, iy_section, rel_tol=5e-3)
     assert math.isclose(Iz_cm4 * 1e4, iz_section, rel_tol=5e-3)
     assert math.isclose(Wely_cm3 * 1e3, wy_section, rel_tol=5e-3)
