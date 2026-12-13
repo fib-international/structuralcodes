@@ -113,6 +113,7 @@ The following families of profiles are available:
 - {class}`HP <structuralcodes.geometry.profiles.HP>`
 - {class}`HD <structuralcodes.geometry.profiles.HD>`
 - {class}`UPE <structuralcodes.geometry.profiles.UPE>`
+- {class}`PFC <structuralcodes.geometry.profiles.PFC>`
 - {class}`U <structuralcodes.geometry.profiles.U>`
 - {class}`W <structuralcodes.geometry.profiles.W>`
 - {class}`L <structuralcodes.geometry.profiles.L>`
