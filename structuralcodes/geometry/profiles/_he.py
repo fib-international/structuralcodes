@@ -14,6 +14,11 @@ class HE(BaseProfile):
     """Simple class for representing an HE profile.
 
     HE A, HE B, HE M 100-1000 in accordance with Standard Euronorm 53-62.
+
+    The HE AA 100-1000 profiles are included as well. Their dimensions are
+    taken from the ArcelorMittal Long Carbon Europe "Sales Programme" and are
+    in accordance with the mill standard of the producer. They are selected
+    with names such as 'HEAA100'.
     """
 
     parameters = {
@@ -99,6 +104,36 @@ class HE(BaseProfile):
             'b': 302.0,
             'tw': 21.0,
             'tf': 40.0,
+            'r': 30.0,
+        },
+        'HEAA100': {'h': 91.0, 'b': 100.0, 'tw': 4.2, 'tf': 5.5, 'r': 12.0},
+        'HEAA120': {'h': 109.0, 'b': 120.0, 'tw': 4.2, 'tf': 5.5, 'r': 12.0},
+        'HEAA140': {'h': 128.0, 'b': 140.0, 'tw': 4.3, 'tf': 6.0, 'r': 12.0},
+        'HEAA160': {'h': 148.0, 'b': 160.0, 'tw': 4.5, 'tf': 7.0, 'r': 15.0},
+        'HEAA180': {'h': 167.0, 'b': 180.0, 'tw': 5.0, 'tf': 7.5, 'r': 15.0},
+        'HEAA200': {'h': 186.0, 'b': 200.0, 'tw': 5.5, 'tf': 8.0, 'r': 18.0},
+        'HEAA220': {'h': 205.0, 'b': 220.0, 'tw': 6.0, 'tf': 8.5, 'r': 18.0},
+        'HEAA240': {'h': 224.0, 'b': 240.0, 'tw': 6.5, 'tf': 9.0, 'r': 21.0},
+        'HEAA260': {'h': 244.0, 'b': 260.0, 'tw': 6.5, 'tf': 9.5, 'r': 24.0},
+        'HEAA280': {'h': 264.0, 'b': 280.0, 'tw': 7.0, 'tf': 10.0, 'r': 24.0},
+        'HEAA300': {'h': 283.0, 'b': 300.0, 'tw': 7.5, 'tf': 10.5, 'r': 27.0},
+        'HEAA320': {'h': 301.0, 'b': 300.0, 'tw': 8.0, 'tf': 11.0, 'r': 27.0},
+        'HEAA340': {'h': 320.0, 'b': 300.0, 'tw': 8.5, 'tf': 11.5, 'r': 27.0},
+        'HEAA360': {'h': 339.0, 'b': 300.0, 'tw': 9.0, 'tf': 12.0, 'r': 27.0},
+        'HEAA400': {'h': 378.0, 'b': 300.0, 'tw': 9.5, 'tf': 13.0, 'r': 27.0},
+        'HEAA450': {'h': 425.0, 'b': 300.0, 'tw': 10.0, 'tf': 13.5, 'r': 27.0},
+        'HEAA500': {'h': 472.0, 'b': 300.0, 'tw': 10.5, 'tf': 14.0, 'r': 27.0},
+        'HEAA550': {'h': 522.0, 'b': 300.0, 'tw': 11.5, 'tf': 15.0, 'r': 27.0},
+        'HEAA600': {'h': 571.0, 'b': 300.0, 'tw': 12.0, 'tf': 15.5, 'r': 27.0},
+        'HEAA650': {'h': 620.0, 'b': 300.0, 'tw': 12.5, 'tf': 16.0, 'r': 27.0},
+        'HEAA700': {'h': 670.0, 'b': 300.0, 'tw': 13.0, 'tf': 17.0, 'r': 27.0},
+        'HEAA800': {'h': 770.0, 'b': 300.0, 'tw': 14.0, 'tf': 18.0, 'r': 30.0},
+        'HEAA900': {'h': 870.0, 'b': 300.0, 'tw': 15.0, 'tf': 20.0, 'r': 30.0},
+        'HEAA1000': {
+            'h': 970.0,
+            'b': 300.0,
+            'tw': 16.0,
+            'tf': 21.0,
             'r': 30.0,
         },
     }
