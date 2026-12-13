@@ -26,7 +26,7 @@ def load_ipe_profiles_data():
         profiles_data = []
         for line in f:
             profile_data = json.loads(line.strip())
-            profile_name = profile_data['name']
+            profile_name = profile_data['ProfileName']
             h_mm = profile_data['h_mm']
             b_mm = profile_data['b_mm']
             tw_mm = profile_data['tw_mm']
@@ -91,8 +91,8 @@ def test_ipe_geometric_data(
     # Create the profile
     profile = IPE(profile_name)
 
-    # Check geometric properties. The library and the JSON data hold the
-    # same literals, so the comparison is exact.
+    # The library and the JSON data hold the same literals, so the
+    # dimensions are compared with an absolute tolerance of 1e-9.
     assert math.isclose(profile.h, h_mm, rel_tol=0.0, abs_tol=1e-9)
     assert math.isclose(profile.b, b_mm, rel_tol=0.0, abs_tol=1e-9)
     assert math.isclose(profile.tw, tw_mm, rel_tol=0.0, abs_tol=1e-9)
@@ -135,9 +135,8 @@ def test_ipe_massprop_data(
     profile = IPE(profile_name)
 
     # Check mass properties
-    # The catalogue prints these values to 3 significant figures, so rounding
-    # can reach 0.5%; the residual also comes from the fillet geometry.
-    # test_u.py uses the same tolerance (5e-3).
+    # The catalogue values have mixed printed precision. The tolerances
+    # cover the recomputed residuals over all rows.
     assert math.isclose(profile.A, A_cm2 * 1e2, rel_tol=1e-2)
     assert math.isclose(profile.Iy, Iy_cm4 * 1e4, rel_tol=5e-3)
     assert math.isclose(profile.Iz, Iz_cm4 * 1e4, rel_tol=5e-3)
@@ -255,9 +254,8 @@ def test_ipe_massprops_polygon(
     wz_section = iz_section / (b_mm / 2)
 
     # Assert
-    # The catalogue prints these values to 3 significant figures, so rounding
-    # can reach 0.5%; the residual also comes from the fillet geometry.
-    # test_u.py uses the same tolerance (5e-3).
+    # The catalogue values have mixed printed precision. The tolerances
+    # cover the recomputed residuals over all rows.
     assert math.isclose(A_cm2 * 1e2, a_section, rel_tol=1e-2)
     assert math.isclose(Iy_cm4 * 1e4, iy_section, rel_tol=5e-3)
     assert math.isclose(Iz_cm4 * 1e4, iz_section, rel_tol=5e-3)

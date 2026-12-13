@@ -17,10 +17,10 @@ class IPE(BaseProfile):
 
     The IPE AA (80-240), IPE A (80-600) and IPE O (180-600) profiles are
     included as well. Their dimensions are taken from the ArcelorMittal Long
-    Carbon Europe "Sales Programme" (2007 edition) and are in accordance with
-    the mill standard of the producer. They are selected with names such as
-    'IPEAA80', 'IPEA80' and 'IPEO180'. A numeric name always refers to the
-    plain IPE series, e.g. 80 gives 'IPE80'.
+    Carbon Europe "Sales Programme" and are in accordance with the mill
+    standard of the producer. They are selected with names such as 'IPEAA80',
+    'IPEA80' and 'IPEO180'. A numeric name always refers to the plain IPE
+    series, e.g. 80 gives 'IPE80'.
     """
 
     parameters = {
