@@ -1158,7 +1158,7 @@ class BeamSectionCalculator(SectionCalculator):
                 in the bisection for the yield and ultimate curvatures, and
                 as $|\Delta N|$ for accepting the equilibrium at each step
                 (see find_equilibrium_fixed_curvature). NOTE: in future PR,
-                this will be uniformly used as $|\Delta_N/|$ for all the steps,
+                this will be uniformly used as $|\Delta_N|$ for all the steps,
                 and the bisection will be done on $|\Delta_N|$ instead of
                 $|\Delta N_a - \Delta N_b|$.
 
