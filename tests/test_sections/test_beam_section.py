@@ -2710,3 +2710,44 @@ def test_find_bracket_start_outside_range(eps_0_a):
             eps_0_min,
             eps_0_max,
         )
+
+
+def test_parallel_sargin_marin():
+    """Test calculating the bending strength with a parallel constitutive law
+    where one of the laws make use of the __marin__ method on the base class.
+
+    This is a regression test for #402.
+    """
+    # Arrange
+    fck = 35
+    width = 200
+    height = 500
+    cover = 50
+    concrete = ConcreteEC2_2004(fck=fck, constitutive_law='sargin')
+    tension = ElasticFragileTension(
+        fct=concrete.fctm, Ec=concrete.constitutive_law.get_tangent(0)
+    )
+    parallel = Parallel([concrete.constitutive_law, tension])
+    concrete = ConcreteEC2_2004(fck=fck, constitutive_law=parallel)
+    reinforcement = ReinforcementEC2_2004(
+        fyk=500, ftk=500, Es=200e3, epsuk=5e-2
+    )
+    geometry = RectangularGeometry(width, height, concrete)
+    geometry = add_reinforcement_line(
+        geometry,
+        (-width / 2 + cover, -height / 2 + cover),
+        (width / 2 - cover, -height / 2 + cover),
+        16,
+        reinforcement,
+        2,
+    )
+
+    section_marin = BeamSection(geometry, integrator='marin')
+
+    # Act
+    bending_strength_marin = (
+        section_marin.section_calculator.calculate_bending_strength()
+    )
+
+    # Assert
+    assert bending_strength_marin is not None
