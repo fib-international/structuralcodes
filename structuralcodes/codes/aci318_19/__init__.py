@@ -70,6 +70,13 @@ from ._strength_reduction import (
     phi_torsion,
     section_classification,
 )
+from ._stud_rails import (
+    StudCheck,
+    StudRail,
+    check_stud_rails,
+    required_stud_rail,
+    vs_two_way,
+)
 from ._two_way_shear import alpha_s, vc_two_way
 from ._units import (
     FT_TO_MM,
@@ -134,6 +141,11 @@ __all__ = [
     'shear_critical_section_offset',
     'alpha_s',
     'vc_two_way',
+    'StudRail',
+    'StudCheck',
+    'check_stud_rails',
+    'vs_two_way',
+    'required_stud_rail',
     'PunchingDemand',
     'punching_demand',
     'vc_outer',
