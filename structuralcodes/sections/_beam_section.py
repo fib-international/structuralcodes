@@ -406,7 +406,7 @@ class BeamSectionCalculator(SectionCalculator):
         strain = [eps_0, -chi_min, 0]
         return (y_n, y_p, strain)
 
-    def find_equilibrium_fixed_pivot(
+    def _find_equilibrium_fixed_pivot(
         self,
         geom: CompoundGeometry,
         n: float,
@@ -500,7 +500,7 @@ class BeamSectionCalculator(SectionCalculator):
                 dn_a = dn_c
             it += 1
         if it >= max_iter:
-            msg = 'BeamSectionCalculator::find_equilibrium_fixed_pivot\n\t'
+            msg = 'BeamSectionCalculator::_find_equilibrium_fixed_pivot\n\t'
             msg += 'Maximum number of iterations reached.'
             msg += f' Last iteration reached a unbalance of {dn_c:.3e}'
             warnings.warn(
@@ -579,7 +579,7 @@ class BeamSectionCalculator(SectionCalculator):
           quickly when it is not.
 
         The starting point eps_0_a is not clipped here: it must be already
-        inside the admissible range (find_equilibrium_fixed_curvature clips
+        inside the admissible range (_find_equilibrium_fixed_curvature clips
         the solution of the previous step before calling this method).
 
         Returns:
@@ -631,7 +631,7 @@ class BeamSectionCalculator(SectionCalculator):
             step = min(2 * step, max_step)
         return None
 
-    def find_equilibrium_fixed_curvature(
+    def _find_equilibrium_fixed_curvature(
         self,
         geom: CompoundGeometry,
         n: float,
@@ -708,7 +708,7 @@ class BeamSectionCalculator(SectionCalculator):
         eps_0_min, eps_0_max = self._eps0_admissible_bounds(geom, curv)
         if eps_0_min > eps_0_max:
             msg = (
-                'BeamSectionCalculator::find_equilibrium_fixed_curvature\n\t'
+                'BeamSectionCalculator::_find_equilibrium_fixed_curvature\n\t'
                 f'The curvature {curv:.6e} exceeds the ultimate curvature: no '
                 'strain profile exists where all materials are within their '
                 'ultimate strains.'
@@ -739,7 +739,7 @@ class BeamSectionCalculator(SectionCalculator):
         )
         if bracket is None:
             msg = (
-                'BeamSectionCalculator::find_equilibrium_fixed_curvature\n\t'
+                'BeamSectionCalculator::_find_equilibrium_fixed_curvature\n\t'
                 f'No equilibrium can be found for curvature {curv:.6e}: '
                 'the unbalance does not change sign in the admissible range '
                 f'eps_0 = [{eps_0_min:.6e}, {eps_0_max:.6e}] '
@@ -765,14 +765,14 @@ class BeamSectionCalculator(SectionCalculator):
         )
         dn_c = _dn(eps_0_c)
         if not info.converged:
-            msg = 'BeamSectionCalculator::find_equilibrium_fixed_curvature'
+            msg = 'BeamSectionCalculator::_find_equilibrium_fixed_curvature'
             msg += '\n\tMaximum number of iterations reached. '
             msg += f' Last iteration reached a unbalance of {dn_c:.3e}'
             warnings.warn(message=msg, category=NoConvergenceWarning)
         elif abs(dn_c) > tol:
             # The bracket collapsed on a point where dN jumps across zero
             msg = (
-                'BeamSectionCalculator::find_equilibrium_fixed_curvature\n\t'
+                'BeamSectionCalculator::_find_equilibrium_fixed_curvature\n\t'
                 f'No equilibrium can be found for curvature {curv:.6e}: '
                 f'dN jumps across zero at eps_0 = {eps_0_c:.6e} '
                 f'(unbalance {dn_c:.3e}).'
@@ -989,7 +989,7 @@ class BeamSectionCalculator(SectionCalculator):
 
         # Find the strain distribution corresponding to failure and equilibrium
         # with external axial force
-        strain = self.find_equilibrium_fixed_pivot(
+        strain = self._find_equilibrium_fixed_pivot(
             rotated_geom, n, max_iter=max_iter, tol=tol
         )
         # Compute the internal forces with this strain distribution
@@ -1040,7 +1040,7 @@ class BeamSectionCalculator(SectionCalculator):
         # the message
         with warnings.catch_warnings(record=True) as w:
             warnings.simplefilter('always', NoConvergenceWarning)
-            strain = self.find_equilibrium_fixed_pivot(
+            strain = self._find_equilibrium_fixed_pivot(
                 rotated_geom, n, max_iter=max_iter, tol=tol
             )
             chi_ultimate = strain[1]
@@ -1065,7 +1065,7 @@ class BeamSectionCalculator(SectionCalculator):
         # the message
         with warnings.catch_warnings(record=True) as w:
             warnings.simplefilter('always', NoConvergenceWarning)
-            strain = self.find_equilibrium_fixed_pivot(
+            strain = self._find_equilibrium_fixed_pivot(
                 rotated_geom, n, yielding=True, max_iter=max_iter, tol=tol
             )
             chi_yield = strain[1]
@@ -1157,7 +1157,7 @@ class BeamSectionCalculator(SectionCalculator):
                 (default = 1e-2). It is used as $|\Delta N_a - \Delta N_b|$
                 in the bisection for the yield and ultimate curvatures, and
                 as $|\Delta N|$ for accepting the equilibrium at each step
-                (see find_equilibrium_fixed_curvature). NOTE: in future PR,
+                (see _find_equilibrium_fixed_curvature). NOTE: in future PR,
                 this will be uniformly used as $|\Delta_N|$ for all the steps,
                 and the bisection will be done on $|\Delta_N|$ instead of
                 $|\Delta N_a - \Delta N_b|$.
@@ -1229,7 +1229,7 @@ class BeamSectionCalculator(SectionCalculator):
                         * (curv - chi[i - 1])
                         / (chi[i - 1] - chi[i - 2])
                     )
-                strain = self.find_equilibrium_fixed_curvature(
+                strain = self._find_equilibrium_fixed_curvature(
                     rotated_geom,
                     n,
                     curv,

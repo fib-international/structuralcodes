@@ -2664,7 +2664,7 @@ def test_fixed_curvature_synthetic_closest_zero(
     section, calc = _synthetic_calculator(monkeypatch, dn_func)
     with warnings.catch_warnings():
         warnings.simplefilter('error', NoConvergenceWarning)
-        eps_0 = calc.find_equilibrium_fixed_curvature(
+        eps_0 = calc._find_equilibrium_fixed_curvature(
             section.geometry, 0.0, -1e-5, eps_0_start
         )[0]
     assert math.isclose(eps_0, expected, abs_tol=1e-9)
@@ -2686,7 +2686,7 @@ def test_fixed_curvature_synthetic_no_equilibrium(monkeypatch, dn_func):
     """
     section, calc = _synthetic_calculator(monkeypatch, dn_func)
     with pytest.warns(NoConvergenceWarning):
-        calc.find_equilibrium_fixed_curvature(
+        calc._find_equilibrium_fixed_curvature(
             section.geometry, 0.0, -1e-5, 0.0
         )
 

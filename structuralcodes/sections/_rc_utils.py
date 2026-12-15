@@ -112,7 +112,7 @@ def calculate_elastic_cracked_properties(
 
     curv = -1e-5  # Any curvature should return the same mechanical properties.
     # Find the equilibrium with fixed curvature
-    eps = elastic_section.section_calculator.find_equilibrium_fixed_curvature(
+    eps = elastic_section.section_calculator._find_equilibrium_fixed_curvature(
         rotated_geometry, 0, curv, 0
     )[0]
     z_na = -eps / curv  # distance to neutral fibre
