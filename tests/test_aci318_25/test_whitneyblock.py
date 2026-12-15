@@ -66,16 +66,16 @@ class TestGetUltimateStrain:
     """Tests for get_ultimate_strain method."""
 
     def test_ultimate_strain(self, wb):
-        """Ultimate strain returns (eps_cu, 0.0)."""
+        """Cracked concrete does not limit tension strain."""
         eps_min, eps_max = wb.get_ultimate_strain()
         assert math.isclose(eps_min, -0.003, rel_tol=1e-10)
-        assert eps_max == 0.0
+        assert eps_max > 0.05
 
     def test_ultimate_strain_yielding(self, wb):
         """Yielding flag does not change result."""
         eps_min, eps_max = wb.get_ultimate_strain(yielding=True)
         assert math.isclose(eps_min, -0.003, rel_tol=1e-10)
-        assert eps_max == 0.0
+        assert eps_max > 0.05
 
 
 class TestGetTangent:

@@ -8,7 +8,7 @@ Functions for reinforcement material properties according to ACI 318-25, Chapter
 .. autofunction:: structuralcodes.codes.aci318_25.Es
 ```
 
-## Design yield strength
+## Unreduced yield strength
 
 ```{eval-rst}
 .. autofunction:: structuralcodes.codes.aci318_25.fy_design

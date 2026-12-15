@@ -52,7 +52,7 @@ class TestMinThickness:
     def test_fy_adjustment_gr80(self):
         """Sec. 7.3.1.1.1: Gr 80 thickness exceeds Gr 60 by fy factor."""
         h_base = SPAN / 20  # simply supported, no factor
-        fy_psi = FY_GR80 * 145.038
+        fy_psi = FY_GR80 / 0.006894757293168361
         factor = 0.4 + fy_psi / 100000.0
         expected = h_base * factor
         result = ows.min_thickness(SPAN, 'simply_supported', fy=FY_GR80)
@@ -86,31 +86,26 @@ class TestAsShrinkageTemperature:
 class TestMaxBarSpacingFlexure:
     """Tests for max_bar_spacing_flexure (Sec. 7.7.2.3)."""
 
-    def test_h150_governed_by_limit(self):
-        """h=150 mm: 3*150=450 == 450, so result is 450."""
-        assert math.isclose(
-            ows.max_bar_spacing_flexure(150.0), 450.0, rel_tol=1e-9
-        )
+    def test_crack_limit(self):
+        """40 ksi and 2 in. cover give 10 in. maximum."""
+        assert ows.max_bar_spacing_flexure(
+            200, fs=275.7902917, cover=50.8
+        ) == pytest.approx(254)
 
-    def test_h200_governed_by_limit(self):
-        """h=200 mm: 3*200=600 > 450, so result is capped at 450."""
-        assert math.isclose(
-            ows.max_bar_spacing_flexure(200.0), 450.0, rel_tol=1e-9
-        )
-
-
-# ---------------------------------------------------------------------------
-# TestMaxBarSpacingShrinkage
-# ---------------------------------------------------------------------------
+    def test_geometric_limit(self):
+        """Low steel stress leaves the geometric cap governing."""
+        assert ows.max_bar_spacing_flexure(
+            200, fs=120, cover=20
+        ) == pytest.approx(457.2)
 
 
 class TestMaxBarSpacingShrinkage:
     """Tests for max_bar_spacing_shrinkage (Sec. 7.7.6.2.1)."""
 
     def test_h100_governed_by_limit(self):
-        """h=100 mm: 5*100=500 > 450, so result is capped at 450."""
+        """h=100 mm: 5*100=500 exceeds 18 inches."""
         assert math.isclose(
-            ows.max_bar_spacing_shrinkage(100.0), 450.0, rel_tol=1e-9
+            ows.max_bar_spacing_shrinkage(100.0), 457.2, rel_tol=1e-9
         )
 
     def test_h80_governed_by_3h(self):
@@ -131,5 +126,12 @@ class TestShearCriticalSectionOffset:
     def test_returns_d(self):
         """Critical section offset equals the effective depth d."""
         assert math.isclose(
-            ows.shear_critical_section_offset(D), D, rel_tol=1e-9
+            ows.shear_critical_section_offset(
+                D,
+                reaction_compresses=True,
+                top_loading=True,
+                concentrated_load_between=False,
+            ),
+            D,
+            rel_tol=1e-9,
         )

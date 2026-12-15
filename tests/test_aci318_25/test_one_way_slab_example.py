@@ -24,7 +24,7 @@ from structuralcodes.materials.reinforcement import create_reinforcement
 from structuralcodes.materials.reinforcement._reinforcementACI318_25 import (
     ReinforcementACI318_25,
 )
-from structuralcodes.sections import BeamSection
+from structuralcodes.sections import ACISection, BeamSection
 
 FC = 27.58
 FY = 420.0
@@ -68,7 +68,7 @@ class TestPathAClosedForm:
         assert phi * Mn >= Mu
 
     def test_shear_check(self):
-        """Shear check confirms no stirrups required for the given Vu."""
+        """Check the factored shear against concrete resistance only."""
         d = 227.0
         rho_w = 0.009
 
@@ -76,7 +76,7 @@ class TestPathAClosedForm:
         phi_Vc = aci318_25.phi_shear() * Vc
 
         Vu = 30000.0  # N
-        assert not aci318_25.shear_reinforcement_required(Vu, phi_Vc)
+        assert not aci318_25.exceeds_concrete_shear_strength(Vu, phi_Vc)
 
 
 class TestPathBSectionIntegrator:
@@ -119,46 +119,32 @@ class TestCrossCheck:
     """Cross-check between paths."""
 
     def test_mn_agreement(self):
-        """Closed-form Mn and integrator Mn should agree within 5%."""
-        As = 400.0  # mm2
-        d = 227.0
-        h = 254.0
-
-        # Path A
-        Mn_closed = aci318_25.Mn_singly_reinforced(As, FY, FC, B, d)
-
-        # Path B
-        concrete = ConcreteACI318_25(
-            fck=FC, constitutive_law='parabolarectangle'
+        """Verify nominal force equilibrium at the prescribed strain."""
+        area = 128 * math.pi
+        nominal = aci318_25.Mn_singly_reinforced(area, FY, FC, B, 227)
+        concrete = create_concrete(
+            fck=FC, design_code='aci318_25', constitutive_law='whitneyblock'
         )
-        steel = ReinforcementACI318_25(
-            fyk=FY,
-            Es=200000,
-            ftk=550,
-            epsuk=0.05,
-            constitutive_law='elasticperfectlyplastic',
+        steel = create_reinforcement(fyk=FY, Es=200000, ftk=550, epsuk=0.05)
+        poly = Polygon([(0, 0), (B, 0), (B, 254), (0, 254)])
+        bars = [
+            PointGeometry(point=(x, 27), diameter=16, material=steel)
+            for x in (100, 205)
+        ]
+        geom = CompoundGeometry([SurfaceGeometry(poly, concrete), *bars])
+        section = BeamSection(geom, integrator='marin')
+        assert section.gross_properties.ea == pytest.approx(
+            poly.area * concrete.Ec + area * steel.Es
         )
-
-        poly = Polygon([(0, 0), (B, 0), (B, h), (0, h)])
-        surf = SurfaceGeometry(poly, concrete)
-        bar1 = PointGeometry(point=(100, 27), diameter=16, material=steel)
-        bar2 = PointGeometry(point=(205, 27), diameter=16, material=steel)
-        section_geo = CompoundGeometry([surf, bar1, bar2])
-
-        section = BeamSection(section_geo, integrator='marin')
         calc = section.section_calculator
-        strain = calc.find_equilibrium_fixed_pivot(
-            geom=section.geometry,
-            n=0,
-            yielding=True,
+        strain = calc.find_equilibrium_fixed_pivot(geom=geom, n=0)
+        n, my, _, _ = calc.integrator.integrate_strain_response_on_geometry(
+            geo=geom, strain=strain, integrate='stress'
         )
-        N, My, Mz, data = (
-            calc.integrator.integrate_strain_response_on_geometry(
-                geo=section.geometry,
-                strain=strain,
-                integrate='stress',
-            )
-        )
-        Mn_integrator = abs(My)
-
-        assert math.isclose(Mn_closed, Mn_integrator, rel_tol=0.05)
+        assert strain[0] + 254 * strain[1] == pytest.approx(-0.003)
+        assert strain[0] + 27 * strain[1] > FY / steel.Es + 0.003
+        assert abs(n) < 0.01
+        assert abs(my) == pytest.approx(nominal, rel=1e-6)
+        state = ACISection.from_geometry(geom).solve()
+        assert state.edition == '318-25'
+        assert state.Mx == pytest.approx(nominal, rel=1e-9)

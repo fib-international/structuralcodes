@@ -36,14 +36,18 @@ One-way shear strength functions according to ACI 318-25, Ch. 22.5.
 .. autofunction:: structuralcodes.codes.aci318_25.check_cross_section
 ```
 
-## Minimum shear reinforcement
+## Minimum shear reinforcement area and concrete resistance
+
+The force comparison checks concrete resistance only. Check the minimum transverse reinforcement trigger in Section 9.6.3.1 separately.
 
 ```{eval-rst}
+.. autofunction:: structuralcodes.codes.aci318_25.beam_min_shear_required
+
 .. autofunction:: structuralcodes.codes.aci318_25.Av_min_per_s
 ```
 
 ```{eval-rst}
-.. autofunction:: structuralcodes.codes.aci318_25.shear_reinforcement_required
+.. autofunction:: structuralcodes.codes.aci318_25.exceeds_concrete_shear_strength
 ```
 
 ## Maximum stirrup spacing

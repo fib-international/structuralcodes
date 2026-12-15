@@ -199,11 +199,11 @@ class TestShearReinforcementRequired:
 
     def test_required(self):
         """Vu above phi Vc."""
-        assert sh.shear_reinforcement_required(100e3, 90e3)
+        assert sh.exceeds_concrete_shear_strength(100e3, 90e3)
 
     def test_not_required(self):
         """Vu at or below phi Vc."""
-        assert not sh.shear_reinforcement_required(90e3, 90e3)
+        assert not sh.exceeds_concrete_shear_strength(90e3, 90e3)
 
 
 class TestMaxStirrupSpacing:

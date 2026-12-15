@@ -19,7 +19,7 @@ def _reset_design_code():
     set_design_code(None)
 
 
-FCK = 27.58  # 4000 psi in MPa
+FCK = 27.57902917267344  # 4000 psi in MPa
 
 
 class TestConstruction:
@@ -76,7 +76,7 @@ class TestProperties:
     def test_fr(self):
         """Test modulus of rupture computed from code function."""
         c = ConcreteACI318_25(fck=FCK)
-        expected = aci318_25.fr(FCK, lambda_s=1.0)
+        expected = aci318_25.fr(FCK, lambda_=1.0)
         assert math.isclose(c.fr, expected, rel_tol=1e-6)
 
     def test_fr_override(self):
@@ -85,14 +85,8 @@ class TestProperties:
         c = ConcreteACI318_25(fck=FCK, fr=custom_fr)
         assert math.isclose(c.fr, custom_fr)
 
-    def test_fct(self):
-        """Test splitting tensile strength."""
-        c = ConcreteACI318_25(fck=FCK)
-        expected = aci318_25.fct(FCK, lambda_s=1.0)
-        assert math.isclose(c.fct, expected, rel_tol=1e-6)
-
     def test_beta1(self):
-        """Test beta1 for fck <= 28 MPa."""
+        """Test beta1 for 4000 psi concrete."""
         c = ConcreteACI318_25(fck=FCK)
         assert math.isclose(c.beta1, 0.85, rel_tol=1e-6)
 

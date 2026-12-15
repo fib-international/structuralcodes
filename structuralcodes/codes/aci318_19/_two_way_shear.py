@@ -84,6 +84,8 @@ def vc_two_way(
         ValueError: If fc, d or bo is not positive, or if beta is less
             than 1.
     """
+    if not 0 < lambda_concrete <= 1:
+        raise ValueError('Lightweight factor must be in (0, 1]')
     if bo <= 0.0:
         raise ValueError(f'bo must be positive, got {bo}')
     if beta < 1.0:

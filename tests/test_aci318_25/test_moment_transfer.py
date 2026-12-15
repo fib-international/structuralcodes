@@ -9,6 +9,7 @@ x = -22 in.
 """
 
 import pytest
+from shapely.geometry import MultiLineString
 
 from structuralcodes.codes.aci318_25 import _moment_transfer as mt
 from structuralcodes.codes.aci318_25._critical_section import (
@@ -176,3 +177,88 @@ class TestVuMax:
         moment = -50e3 * 12.0 * LBF * IN
         vu = mt.vu_max(100e3 * LBF, edge, D, gamma_v_Msc_x=moment)
         assert vu / PSI == pytest.approx(63.37, rel=1e-4)
+
+
+class TestCornerColumn:
+    """Section with no axis of symmetry: the product term Jxy.
+
+    400 mm square column with the slab edges flush at its -x and -y faces,
+    d = 200 mm. The section is a side of 500 mm at x = 300 from y = -200 to
+    300 and a side of 500 mm at y = 300 from x = -200 to 300, bo = 1000 mm,
+    centroid at (175, 175).
+
+    Jc is the same in both directions:
+    200 x 500 x 125^2 + 200 x 500 x (375^2 - 375 x 125 + 125^2) / 3
+    + 200^3 x 500 / 12 = 5.5417e9 mm4.
+    Jxy = 2 x 200 x 500 x 125 x (-125) = -3.125e9 mm4.
+    Jx Jy - Jxy^2 = 2.0944e19 mm8.
+    """
+
+    M = 100e6  # N mm
+
+    @pytest.fixture
+    def corner(self):
+        """Critical section of the corner column."""
+        return critical_section_rectangular(
+            400.0, 400.0, 200.0, edge_distances={'-x': 0.0, '-y': 0.0}
+        )
+
+    def test_jc(self, corner):
+        """Jc = 5.5417e9 mm4 in both directions."""
+        assert mt.Jc(corner, 200.0, 'x') == pytest.approx(5.5417e9, rel=1e-4)
+        assert mt.Jc(corner, 200.0, 'y') == pytest.approx(5.5417e9, rel=1e-4)
+
+    def test_jxy(self, corner):
+        """Jxy = -3.125e9 mm4."""
+        assert mt.Jxy(corner, 200.0) == pytest.approx(-3.125e9, rel=1e-9)
+
+    def test_jxy_is_zero_with_an_axis_of_symmetry(self, interior, edge):
+        """Interior and edge sections have no product term."""
+        assert mt.Jxy(interior, D) == pytest.approx(0.0, abs=1e-6)
+        assert mt.Jxy(edge, D) == pytest.approx(0.0, abs=1e-6)
+
+    def test_moment_raising_stress_at_the_inner_corner(self, corner):
+        """Mx = +100 kN m, Vu = 0.
+
+        Slope along x: 100e6 x 5.5417e9 / 2.0944e19 = 0.026459 MPa/mm.
+        Slope along y: 100e6 x 3.125e9 / 2.0944e19 = 0.014921 MPa/mm.
+        At the corner (300, 300), 125 mm from the centroid both ways:
+        (0.026459 + 0.014921) x 125 = 5.172 MPa. Mx c / Jc alone gives
+        100e6 x 125 / 5.5417e9 = 2.256 MPa.
+        """
+        vu = mt.vu_extrema(0.0, corner, 200.0, gamma_v_Msc_x=self.M).maximum
+        assert vu == pytest.approx(5.172, rel=1e-3)
+
+    def test_moment_raising_stress_at_the_free_end(self, corner):
+        """Mx = -100 kN m, Vu = 0.
+
+        At the free end (-200, 300), -375 mm and +125 mm from the centroid:
+        0.026459 x 375 - 0.014921 x 125 = 8.057 MPa. Mx c / Jc alone gives
+        100e6 x 375 / 5.5417e9 = 6.767 MPa, 19% less.
+        """
+        vu = mt.vu_max(0.0, corner, 200.0, gamma_v_Msc_x=-self.M)
+        assert vu == pytest.approx(8.057, rel=1e-3)
+
+    def test_stress_is_in_equilibrium_with_the_moments(self, corner):
+        """The distribution returns Mx about one axis and zero about the other.
+
+        The slopes a along x and b along y are recovered from the two
+        maxima, then a Jx + b Jxy must equal Mx and a Jxy + b Jy must
+        be zero.
+        """
+        j = mt.Jc(corner, 200.0, 'x')
+        jxy = mt.Jxy(corner, 200.0)
+        # Maximum for +M is at (300, 300): (a + b) x 125.
+        # Maximum for -M is at (-200, 300): 375 a - 125 b.
+        s1 = mt.vu_extrema(0.0, corner, 200.0, gamma_v_Msc_x=self.M).maximum
+        s2 = mt.vu_max(0.0, corner, 200.0, gamma_v_Msc_x=-self.M)
+        a = (s1 + s2) / 500.0
+        b = s1 / 125.0 - a
+        assert a * j + b * jxy == pytest.approx(self.M, rel=1e-9)
+        assert a * jxy + b * j == pytest.approx(0.0, abs=1e-6 * self.M)
+
+    def test_section_on_one_line_raises(self):
+        """A single side cannot resist moment in its own plane."""
+        line = MultiLineString([[(0.0, 0.0), (300.0, 300.0)]])
+        with pytest.raises(ValueError):
+            mt.vu_max(0.0, line, 200.0, gamma_v_Msc_x=self.M)

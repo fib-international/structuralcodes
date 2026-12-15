@@ -9,7 +9,7 @@ printed in the Code.
 
 import typing as t
 
-from ._shear import _sqrt_fc, lambda_s
+from ._shear import SizeEffect, _sqrt_fc, lambda_s
 
 # Sec. 22.6.3.1: limit on sqrt(f'c) for two-way shear, in psi
 _SQRT_FC_LIMIT_PSI = 100.0
@@ -50,6 +50,8 @@ def vc_two_way(
     beta: float,
     alpha_s: float,
     lambda_concrete: float = 1.0,
+    *,
+    size_effect: SizeEffect = '318-19',
 ) -> float:
     """Two-way shear stress strength of a member without shear reinforcement.
 
@@ -68,6 +70,7 @@ def vc_two_way(
         how the two editions print Eq. (22.5.5.1.3).
 
     Args:
+        size_effect: '318-19' (default) or '318-25-printed'.
         fc (float): Specified compressive strength of concrete in MPa.
         d (float): Effective depth of the member in mm.
         bo (float): Perimeter of the critical section in mm.
@@ -84,6 +87,8 @@ def vc_two_way(
         ValueError: If fc, d or bo is not positive, or if beta is less
             than 1.
     """
+    if not 0 < lambda_concrete <= 1:
+        raise ValueError('Lightweight factor must be in (0, 1]')
     if bo <= 0.0:
         raise ValueError(f'bo must be positive, got {bo}')
     if beta < 1.0:
@@ -93,7 +98,7 @@ def vc_two_way(
     coefficient = min(4.0, 2.0 + 4.0 / beta, 2.0 + alpha_s * d / bo)
     return (
         coefficient
-        * lambda_s(d)
+        * lambda_s(d, size_effect=size_effect)
         * lambda_concrete
         * _sqrt_fc(fc, _SQRT_FC_LIMIT_PSI)
     )

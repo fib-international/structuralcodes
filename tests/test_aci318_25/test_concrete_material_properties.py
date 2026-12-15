@@ -12,24 +12,13 @@ from structuralcodes.codes.aci318_25 import (
 class TestEc:
     """Tests for the modulus of elasticity Ec (Table 19.2.2.1)."""
 
-    def test_normalweight_4000psi(self):
-        """4000 psi = 27.58 MPa, wc = 2320 kg/m3 (normalweight)."""
-        fc = 27.58
-        wc = 2320.0
-        expected = (wc**1.5) * 0.043 * math.sqrt(fc)
-        assert math.isclose(cmp.Ec(fc, wc), expected, rel_tol=1e-6)
-
-    def test_normalweight_28mpa(self):
-        """Fc = 28 MPa, default wc."""
-        expected = (2320.0**1.5) * 0.043 * math.sqrt(28.0)
-        assert math.isclose(cmp.Ec(28.0), expected, rel_tol=1e-6)
-
-    def test_custom_wc(self):
-        """Custom unit weight wc = 1800 kg/m3."""
-        fc = 30.0
-        wc = 1800.0
-        expected = (wc**1.5) * 0.043 * math.sqrt(fc)
-        assert math.isclose(cmp.Ec(fc, wc), expected, rel_tol=1e-6)
+    @pytest.mark.parametrize('pcf', [90, 115, 145, 160])
+    def test_density_formula(self, pcf):
+        """Check Eq. 19.2.2.1(a) at 4000 psi, including both limits."""
+        psi = 0.006894757293168361
+        wc = pcf * 16.01846337396014
+        expected = 33 * pcf**1.5 * math.sqrt(4000)
+        assert cmp.Ec(4000 * psi, wc) / psi == pytest.approx(expected)
 
     def test_invalid_fc_zero(self):
         """Fc = 0 should raise ValueError."""
@@ -56,18 +45,18 @@ class TestFr:
     """Tests for the modulus of rupture fr (Eq. 19.2.3.1)."""
 
     def test_normalweight(self):
-        """Normalweight concrete, lambda_s = 1.0."""
+        """Normalweight concrete, lambda_ = 1.0."""
         fc = 28.0
-        expected = 0.62 * 1.0 * math.sqrt(fc)
+        expected = 3.2953365134
         assert math.isclose(cmp.fr(fc), expected, rel_tol=1e-6)
 
     def test_lightweight(self):
-        """Lightweight concrete, lambda_s = 0.75."""
+        """Lightweight concrete, lambda_ = 0.75."""
         fc = 28.0
-        lambda_s = 0.75
-        expected = 0.62 * lambda_s * math.sqrt(fc)
+        lambda_ = 0.75
+        expected = 2.4715023851
         assert math.isclose(
-            cmp.fr(fc, lambda_s=lambda_s), expected, rel_tol=1e-6
+            cmp.fr(fc, lambda_=lambda_), expected, rel_tol=1e-6
         )
 
     def test_invalid_fc(self):
@@ -76,14 +65,14 @@ class TestFr:
             cmp.fr(0.0)
 
     def test_invalid_lambda_zero(self):
-        """lambda_s = 0 should raise ValueError (must be > 0)."""
+        """lambda_ = 0 should raise ValueError (must be > 0)."""
         with pytest.raises(ValueError):
-            cmp.fr(28.0, lambda_s=0.0)
+            cmp.fr(28.0, lambda_=0.0)
 
     def test_invalid_lambda_above_one(self):
-        """lambda_s > 1 should raise ValueError."""
+        """lambda_ > 1 should raise ValueError."""
         with pytest.raises(ValueError):
-            cmp.fr(28.0, lambda_s=1.1)
+            cmp.fr(28.0, lambda_=1.1)
 
 
 class TestBeta1:
@@ -93,8 +82,9 @@ class TestBeta1:
         'fc, expected',
         [
             (21.0, 0.85),
-            (27.58, 0.85),
-            (34.47, 0.85 - 0.05 * (34.47 - 28) / 7),
+            (27.57902917267344, 0.85),
+            (34.47378646584, 0.80),
+            (48.26330105218, 0.70),
             (55.16, 0.65),
             (68.95, 0.65),
         ],
@@ -123,21 +113,6 @@ class TestAlpha1:
     def test_value(self):
         """Stress block intensity must be 0.85."""
         assert cmp.alpha1() == 0.85
-
-
-class TestFct:
-    """Tests for the splitting tensile strength fct (Sec. 19.2.4.3)."""
-
-    def test_normalweight(self):
-        """Normalweight concrete, lambda_s = 1.0."""
-        fc = 28.0
-        expected = 0.56 * 1.0 * math.sqrt(fc)
-        assert math.isclose(cmp.fct(fc), expected, rel_tol=1e-6)
-
-    def test_invalid_fc(self):
-        """Fc <= 0 should raise ValueError."""
-        with pytest.raises(ValueError):
-            cmp.fct(0.0)
 
 
 class TestLambdaFactor:

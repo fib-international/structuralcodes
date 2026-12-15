@@ -182,7 +182,7 @@ def critical_section_rectangular(
         parts.extend(
             piece
             for piece in pieces
-            if isinstance(piece, LineString) and piece.length > 0.0
+            if isinstance(piece, LineString) and piece.length > 1e-12 * extent
         )
     if not parts:
         raise ValueError('No part of the critical section remains.')

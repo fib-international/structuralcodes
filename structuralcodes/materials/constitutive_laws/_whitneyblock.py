@@ -17,9 +17,8 @@ class WhitneyBlock(ConstitutiveLaw):
     stress distribution used in ACI 318 and other codes (CSA A23.3, AS 3600)
     for computing nominal flexural strength.
 
-    It is NOT a physical stress-strain relationship. It is a code-calibrated
-    design idealization that produces the same resultant force and moment as
-    the actual nonlinear concrete stress distribution at nominal strength.
+    The stress block approximates the concrete compression resultant
+    at nominal strength. It is unsuitable for a material response history.
     The specific parameters (stress intensity, depth factor, ultimate strain)
     are code-dependent and are supplied by the material class via the
     constitutive law factory pattern
@@ -32,9 +31,9 @@ class WhitneyBlock(ConstitutiveLaw):
     - Stress = fc for strains between eps_cu*(1-beta1) and eps_cu
     - Stress = 0 for strains between 0 and eps_cu*(1-beta1)
 
-    This representation allows both the Marin and Fiber integrators to
-    consume the Whitney block without any modification to the section
-    analysis pipeline.
+    Use only at the prescribed extreme concrete strain. For section
+    strength use ACISection, which accounts for displaced concrete and
+    solves directly for the neutral axis. This law has no elastic range.
 
     Args:
         fc: Stress block intensity, typically alpha1 * f'c (MPa).
@@ -111,7 +110,9 @@ class WhitneyBlock(ConstitutiveLaw):
         yielding: bool = False,  # noqa: ARG002
     ) -> t.Tuple[float, float]:
         """Return the ultimate strain (negative and positive)."""
-        return (self._eps_cu, 0.0)
+        # As in ParabolaRectangle, cracked concrete imposes no tensile
+        # strain limit on the steel in the fixed-pivot solver.
+        return (self._eps_cu, 100.0)
 
     def __marin__(
         self, strain: t.Tuple[float, float]
@@ -126,8 +127,8 @@ class WhitneyBlock(ConstitutiveLaw):
         coeff = []
         if strain[1] == 0:
             # Uniform strain equal to strain[0]
-            strain[0] = self.preprocess_strains_with_limits(strain[0])
-            if self._eps_cu <= strain[0] <= self._eps_transition:
+            uniform = self.preprocess_strains_with_limits(strain[0])
+            if self._eps_cu <= uniform <= self._eps_transition:
                 # In the active (constant stress) zone
                 strains = None
                 coeff.append((self._fc,))

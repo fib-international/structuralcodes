@@ -75,7 +75,7 @@ class TestConstruction:
         """Test construction from ASTM A615 Grade 100."""
         r = ReinforcementACI318_25.from_grade('100')
         assert math.isclose(r.fyk, 690.0)
-        assert math.isclose(r.ftk, 860.0)
+        assert math.isclose(r.ftk, 790.0)
 
     def test_from_grade_invalid(self):
         """Test that an invalid grade raises ValueError."""
@@ -92,9 +92,9 @@ class TestProperties:
         assert r.gamma_s == 1.0
 
     def test_gamma_s_custom(self):
-        """Test custom gamma_s override."""
-        r = _make_gr60(gamma_s=0.9)
-        assert math.isclose(r.gamma_s, 0.9)
+        """Reject an unintended increase in steel strength."""
+        with pytest.raises(ValueError, match='gamma_s'):
+            _make_gr60(gamma_s=0.9)
 
     def test_fyd(self):
         """Test design yield strength = fyk / gamma_s = 420 / 1.0."""

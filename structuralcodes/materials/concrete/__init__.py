@@ -5,6 +5,7 @@ import typing as t
 from structuralcodes.codes import _use_design_code
 
 from ._concrete import Concrete
+from ._concreteACI318_19 import ConcreteACI318_19
 from ._concreteACI318_25 import ConcreteACI318_25
 from ._concreteEC2_2004 import ConcreteEC2_2004
 from ._concreteEC2_2023 import ConcreteEC2_2023
@@ -13,6 +14,7 @@ from ._concreteMC2010 import ConcreteMC2010
 __all__ = [
     'create_concrete',
     'Concrete',
+    'ConcreteACI318_19',
     'ConcreteACI318_25',
     'ConcreteMC2010',
     'ConcreteEC2_2023',
@@ -20,6 +22,7 @@ __all__ = [
 ]
 
 CONCRETES: t.Dict[str, Concrete] = {
+    'ACI 318-19': ConcreteACI318_19,
     'ACI 318-25': ConcreteACI318_25,
     'fib Model Code 2010': ConcreteMC2010,
     'EUROCODE 2 1992-1-1:2004': ConcreteEC2_2004,

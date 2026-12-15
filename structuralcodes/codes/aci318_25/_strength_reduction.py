@@ -1,39 +1,23 @@
 """Strength reduction factors according to ACI 318-25, Chapter 21."""
 
+import math
 import typing as t
 
+from ..aci318_19._strength_reduction import (
+    phi_bearing,
+    phi_shear,
+    phi_torsion,
+    section_classification,
+)
+from ..aci318_19._strength_reduction import phi_flexure as _table_phi
 
-def phi_shear() -> float:
-    """Strength reduction factor for shear.
-
-    ACI 318-25, Table 21.2.1(b).
-
-    Returns:
-        float: Strength reduction factor phi = 0.75.
-    """
-    return 0.75
-
-
-def phi_torsion() -> float:
-    """Strength reduction factor for torsion.
-
-    ACI 318-25, Table 21.2.1(c).
-
-    Returns:
-        float: Strength reduction factor phi = 0.75.
-    """
-    return 0.75
-
-
-def phi_bearing() -> float:
-    """Strength reduction factor for bearing on concrete.
-
-    ACI 318-25, Table 21.2.1(d).
-
-    Returns:
-        float: Strength reduction factor phi = 0.65.
-    """
-    return 0.65
+__all__ = [
+    'phi_flexure',
+    'phi_shear',
+    'phi_bearing',
+    'phi_torsion',
+    'section_classification',
+]
 
 
 def phi_flexure(
@@ -41,20 +25,24 @@ def phi_flexure(
     fy: float,
     Es: float = 200000.0,
     transverse: t.Literal['spiral', 'other'] = 'other',
+    *,
+    Pn: float = 0.0,
+    Pn_bal: t.Optional[float] = None,
+    fcAg: t.Optional[float] = None,
 ) -> float:
-    """Strength reduction factor for flexure and axial loads.
+    """Strength reduction factor for flexure and combined compression.
+
+    Supply all three force inputs in N for ACI 318-25 Sec. 21.2.2.3.
+    Pn is nominal compression, Pn_bal is balanced nominal compression and
+    fcAg is specified concrete strength times gross area. Omitting them
+    gives the strain table only, suitable for pure flexure.
 
     ACI 318-25, Table 21.2.2. The factor depends on the net tensile strain
     eps_t at the extreme tension steel layer, the yield strain eps_ty = fy/Es,
     and the type of transverse reinforcement.
 
-    Zones:
-    - Compression-controlled (eps_t <= eps_ty): phi = 0.65 (other) or 0.75
-      (spiral).
-    - Tension-controlled (eps_t >= eps_ty + 0.003): phi = 0.90.
-    - Transition: linearly interpolated between the two limits.
-      - other:   phi = 0.65 + 0.25 * (eps_t - eps_ty) / 0.003
-      - spiral:  phi = 0.75 + 0.15 * (eps_t - eps_ty) / 0.003
+    The transition from 0.65 (other) or 0.75 (spiral) to 0.90 is
+    linear from eps_ty through eps_ty + 0.003 before the axial cap.
 
     Args:
         eps_t (float): Net tensile strain at extreme tension steel layer
@@ -73,67 +61,21 @@ def phi_flexure(
     Raises:
         ValueError: If fy <= 0 or Es <= 0 or transverse is not valid.
     """
-    if fy <= 0:
-        raise ValueError(f'fy must be positive, got {fy}')
-    if Es <= 0:
-        raise ValueError(f'Es must be positive, got {Es}')
-    if transverse not in ('spiral', 'other'):
-        raise ValueError(
-            f"transverse must be 'spiral' or 'other', got {transverse!r}"
-        )
-
-    eps_ty = fy / Es
-    eps_tension = eps_ty + 0.003
-
-    if eps_t <= eps_ty:
-        # Compression-controlled zone
-        return 0.75 if transverse == 'spiral' else 0.65
-
-    if eps_t >= eps_tension:
-        # Tension-controlled zone
-        return 0.90
-
-    # Transition zone: linear interpolation
-    ratio = (eps_t - eps_ty) / 0.003
-    if transverse == 'spiral':
-        return 0.75 + 0.15 * ratio
-    return 0.65 + 0.25 * ratio
-
-
-def section_classification(
-    eps_t: float,
-    fy: float,
-    Es: float = 200000.0,
-) -> t.Literal['tension-controlled', 'transition', 'compression-controlled']:
-    """Classify a cross-section based on the net tensile strain.
-
-    ACI 318-25, Table 21.2.2. Uses eps_ty = fy/Es as the yield strain.
-
-    Args:
-        eps_t (float): Net tensile strain at extreme tension steel layer
-            (dimensionless). Positive in tension.
-        fy (float): Specified yield strength of reinforcement in MPa.
-            Must be > 0.
-        Es (float): Modulus of elasticity of reinforcement in MPa.
-            Defaults to 200000.0 per Section 20.2.2.2.
-
-    Returns:
-        Literal['tension-controlled', 'transition', 'compression-controlled']:
-        Section classification string.
-
-    Raises:
-        ValueError: If fy <= 0 or Es <= 0.
-    """
-    if fy <= 0:
-        raise ValueError(f'fy must be positive, got {fy}')
-    if Es <= 0:
-        raise ValueError(f'Es must be positive, got {Es}')
-
-    eps_ty = fy / Es
-    eps_tension = eps_ty + 0.003
-
-    if eps_t <= eps_ty:
-        return 'compression-controlled'
-    if eps_t >= eps_tension:
-        return 'tension-controlled'
-    return 'transition'
+    phi = _table_phi(eps_t, fy, Es, transverse)
+    phi_cc = 0.75 if transverse == 'spiral' else 0.65
+    if not math.isfinite(Pn):
+        raise ValueError('Pn must be finite')
+    if Pn > 0:
+        if (
+            Pn_bal is None
+            or fcAg is None
+            or fcAg <= 0
+            or not math.isfinite(Pn_bal)
+            or not math.isfinite(fcAg)
+        ):
+            raise ValueError('Compression requires Pn_bal and positive fcAg')
+        lower = 0.1 * fcAg
+        if lower <= Pn <= Pn_bal and Pn_bal > lower:
+            fraction = (Pn - lower) / (Pn_bal - lower)
+            phi = min(phi, 0.9 - (0.9 - phi_cc) * fraction)
+    return phi

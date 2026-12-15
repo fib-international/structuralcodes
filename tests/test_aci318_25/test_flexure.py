@@ -41,9 +41,9 @@ class TestStressBlockDepthDR:
     """Tests for stress_block_depth_dr."""
 
     def test_known_value(self):
-        """Verify a = (As*fy - As'*fy') / (0.85*fc*b) for As=800, As'=200."""
+        """Subtract displaced concrete in the yielded compression layer."""
         As, As_prime = 800.0, 200.0
-        expected = (As * FY - As_prime * FY) / (0.85 * FC * B)
+        expected = (As * FY - As_prime * (FY - 0.85 * FC)) / (0.85 * FC * B)
         result = fl.stress_block_depth_dr(As, As_prime, FY, FY, FC, B)
         assert math.isclose(result, expected, rel_tol=1e-9)
 
@@ -129,10 +129,18 @@ class TestMnDoublyReinforced:
     def test_formula(self):
         """Verify formula for As=800, As'=200, d'=40."""
         As, As_prime, d_prime = 800.0, 200.0, 40.0
-        a = fl.stress_block_depth_dr(As, As_prime, FY, FY, FC, B)
-        expected = (As * FY - As_prime * FY) * (
-            D - a / 2.0
-        ) + As_prime * FY * (D - d_prime)
+        # Elastic compression steel inside the block. Equilibrium gives
+        # a quadratic in c after multiplying through by c.
+        beta = 0.84999295967
+        k = 0.85 * FC * B * beta
+        q = As_prime * (600 - 0.85 * FC) - As * FY
+        c = (-q + math.sqrt(q * q + 4 * k * As_prime * 600 * d_prime)) / (
+            2 * k
+        )
+        assert beta * c > d_prime
+        expected = k * c * (D - beta * c / 2) + (As * FY - k * c) * (
+            D - d_prime
+        )
         result = fl.Mn_doubly_reinforced(
             As, As_prime, FY, FY, FC, B, D, d_prime
         )
@@ -163,24 +171,21 @@ class TestAsMinBeam:
     """Tests for As_min_beam (Sec. 9.6.1.2)."""
 
     def test_formula(self):
-        """Verify As_min = max(0.25*sqrt(fc)/fy, 1.4/fy) * bw * d."""
-        expected_ratio = max(0.25 * math.sqrt(FC) / FY, 1.4 / FY)
-        expected = expected_ratio * B * D
-        result = fl.As_min_beam(FC, FY, B, D)
-        assert math.isclose(result, expected, rel_tol=1e-9)
+        """The minimum 200 psi term governs at 4000 psi."""
+        assert fl.As_min_beam(FC, FY, B, D) == pytest.approx(
+            200 * 0.006894757293168361 * B * D / FY
+        )
 
-    def test_positive(self):
-        """Minimum beam steel area must be positive."""
-        assert fl.As_min_beam(FC, FY, B, D) > 0.0
+    def test_grade_100(self):
+        """Cap the denominator at 80 ksi."""
+        assert fl.As_min_beam(FC, 690, 300, 500) == pytest.approx(375)
 
-    def test_low_fc_governed_by_14_over_fy(self):
-        """For very low fc, the 1.4/fy term should govern."""
-        fc_low = 10.0  # MPa — gives 0.25*sqrt(10)/420 < 1.4/420
-        ratio_concrete = 0.25 * math.sqrt(fc_low) / FY
-        ratio_min = 1.4 / FY
-        assert ratio_concrete < ratio_min  # confirms 1.4/fy governs
-        result = fl.As_min_beam(fc_low, FY, B, D)
-        assert math.isclose(result, ratio_min * B * D, rel_tol=1e-9)
+    def test_root_term(self):
+        """The square-root term governs at 6400 psi."""
+        psi = 0.006894757293168361
+        assert fl.As_min_beam(
+            6400 * psi, 60000 * psi, 300, 500
+        ) == pytest.approx(600)
 
 
 class TestAsMaxCheck:

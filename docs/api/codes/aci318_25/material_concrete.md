@@ -14,12 +14,6 @@ Functions for concrete material properties according to ACI 318-25, Chapter 19.
 .. autofunction:: structuralcodes.codes.aci318_25.fr
 ```
 
-## Splitting tensile strength
-
-```{eval-rst}
-.. autofunction:: structuralcodes.codes.aci318_25.fct
-```
-
 ## Whitney stress block parameters
 
 ```{eval-rst}

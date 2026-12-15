@@ -25,8 +25,9 @@ class TestFyDesign:
         assert math.isclose(rmp.fy_design(420.0), 420.0, rel_tol=1e-9)
 
     def test_phi_0_9(self):
-        """With phi=0.9, result equals 0.9 * fy."""
-        assert math.isclose(rmp.fy_design(420.0, phi=0.9), 378.0, rel_tol=1e-9)
+        """Reject applying flexural phi to the yield strength."""
+        with pytest.raises(ValueError):
+            rmp.fy_design(420.0, phi=0.9)
 
     def test_invalid_fy_zero(self):
         """Fy = 0 should raise ValueError."""
@@ -84,7 +85,7 @@ class TestReinforcementGradeProps:
             ('40', 280.0, 420.0),
             ('60', 420.0, 550.0),
             ('80', 550.0, 690.0),
-            ('100', 690.0, 860.0),
+            ('100', 690.0, 790.0),
         ],
     )
     def test_grade_parametric(self, grade, fy, fu):

@@ -7,7 +7,6 @@ from ._concrete_material_properties import (
     alpha1,
     beta1,
     eps_cu,
-    fct,
     fr,
     lambda_factor,
 )
@@ -27,9 +26,12 @@ from ._flexure import (
 )
 from ._moment_transfer import (
     Jc,
+    Jxy,
+    ShearExtrema,
     critical_section_centroid,
     gamma_f,
     gamma_v,
+    vu_extrema,
     vu_max,
 )
 from ._one_way_slab import (
@@ -51,10 +53,11 @@ from ._shear import (
     Vc_simplified,
     Vn,
     Vs,
+    beam_min_shear_required,
     check_cross_section,
+    exceeds_concrete_shear_strength,
     lambda_s,
     max_stirrup_spacing,
-    shear_reinforcement_required,
 )
 from ._strength_reduction import (
     phi_bearing,
@@ -88,7 +91,6 @@ __all__ = [
     'alpha1',
     'beta1',
     'eps_cu',
-    'fct',
     'fr',
     'lambda_factor',
     'Es',
@@ -116,9 +118,10 @@ __all__ = [
     'Vc_simplified',
     'Vs',
     'Vn',
+    'beam_min_shear_required',
     'check_cross_section',
     'Av_min_per_s',
-    'shear_reinforcement_required',
+    'exceeds_concrete_shear_strength',
     'max_stirrup_spacing',
     'min_thickness',
     'As_shrinkage_temperature',
@@ -129,9 +132,12 @@ __all__ = [
     'vc_two_way',
     'critical_section_rectangular',
     'Jc',
+    'Jxy',
     'critical_section_centroid',
     'gamma_f',
     'gamma_v',
+    'ShearExtrema',
+    'vu_extrema',
     'vu_max',
     'PSI_TO_MPA',
     'KSI_TO_MPA',
