@@ -272,6 +272,7 @@
 <li class="toctree-l2"><a class="reference internal" href="theory/crs.html">Coordinate system and sign convention</a></li>
 <li class="toctree-l2"><a class="reference internal" href="theory/section_calculator.html">Section calculator</a></li>
 <li class="toctree-l2"><a class="reference internal" href="theory/section_integrator.html">Section integrators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory/constitutive_laws.html">Constitutive laws</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="contributing/index.html">Contributing</a></li>
@@ -313,15 +314,17 @@
           
 <section class="genindex-section">
   <h1 id="index">Index</h1>
-  <div class="genindex-jumpbox"><a href="#_"><strong>_</strong></a> | <a href="#A"><strong>A</strong></a> | <a href="#B"><strong>B</strong></a> | <a href="#C"><strong>C</strong></a> | <a href="#D"><strong>D</strong></a> | <a href="#E"><strong>E</strong></a> | <a href="#F"><strong>F</strong></a> | <a href="#G"><strong>G</strong></a> | <a href="#H"><strong>H</strong></a> | <a href="#I"><strong>I</strong></a> | <a href="#K"><strong>K</strong></a> | <a href="#L"><strong>L</strong></a> | <a href="#M"><strong>M</strong></a> | <a href="#N"><strong>N</strong></a> | <a href="#P"><strong>P</strong></a> | <a href="#R"><strong>R</strong></a> | <a href="#S"><strong>S</strong></a> | <a href="#T"><strong>T</strong></a> | <a href="#U"><strong>U</strong></a> | <a href="#V"><strong>V</strong></a> | <a href="#W"><strong>W</strong></a> | <a href="#X"><strong>X</strong></a> | <a href="#Y"><strong>Y</strong></a></div>
+  <div class="genindex-jumpbox"><a href="#_"><strong>_</strong></a> | <a href="#A"><strong>A</strong></a> | <a href="#B"><strong>B</strong></a> | <a href="#C"><strong>C</strong></a> | <a href="#D"><strong>D</strong></a> | <a href="#E"><strong>E</strong></a> | <a href="#F"><strong>F</strong></a> | <a href="#G"><strong>G</strong></a> | <a href="#H"><strong>H</strong></a> | <a href="#I"><strong>I</strong></a> | <a href="#K"><strong>K</strong></a> | <a href="#L"><strong>L</strong></a> | <a href="#M"><strong>M</strong></a> | <a href="#N"><strong>N</strong></a> | <a href="#O"><strong>O</strong></a> | <a href="#P"><strong>P</strong></a> | <a href="#R"><strong>R</strong></a> | <a href="#S"><strong>S</strong></a> | <a href="#T"><strong>T</strong></a> | <a href="#U"><strong>U</strong></a> | <a href="#V"><strong>V</strong></a> | <a href="#W"><strong>W</strong></a> | <a href="#X"><strong>X</strong></a> | <a href="#Y"><strong>Y</strong></a></div>
 </section>
 <section id="_" class="genindex-section">
   <h2>_</h2>
   <table style="width: 100%" class="indextable genindextable"><tr>
     <td style="width: 33%; vertical-align: top;"><ul>
-        <li><a href="api/geometry/geometry_creation.html#structuralcodes.geometry.CircularGeometry.__init__">__init__() (structuralcodes.geometry.CircularGeometry method)</a>
+        <li><a href="api/geometry/geometry_creation.html#structuralcodes.geometry.AnnularGeometry.__init__">__init__() (structuralcodes.geometry.AnnularGeometry method)</a>
 
         <ul>
+          <li><a href="api/geometry/geometry_creation.html#structuralcodes.geometry.CircularGeometry.__init__">(structuralcodes.geometry.CircularGeometry method)</a>
+</li>
           <li><a href="api/geometry/geometry_creation.html#structuralcodes.geometry.CompoundGeometry.__init__">(structuralcodes.geometry.CompoundGeometry method)</a>
 </li>
           <li><a href="api/geometry/geometry_creation.html#structuralcodes.geometry.Geometry.__init__">(structuralcodes.geometry.Geometry method)</a>
@@ -347,6 +350,8 @@
           <li><a href="api/materials/constitutive_laws.html#structuralcodes.materials.constitutive_laws.BilinearCompression.__init__">(structuralcodes.materials.constitutive_laws.BilinearCompression method)</a>
 </li>
           <li><a href="api/materials/constitutive_laws.html#structuralcodes.materials.constitutive_laws.Elastic.__init__">(structuralcodes.materials.constitutive_laws.Elastic method)</a>
+</li>
+          <li><a href="api/materials/constitutive_laws.html#structuralcodes.materials.constitutive_laws.ElasticFragileTension.__init__">(structuralcodes.materials.constitutive_laws.ElasticFragileTension method)</a>
 </li>
           <li><a href="api/materials/constitutive_laws.html#structuralcodes.materials.constitutive_laws.ElasticPlastic.__init__">(structuralcodes.materials.constitutive_laws.ElasticPlastic method)</a>
 </li>
@@ -452,6 +457,8 @@
         <li><a href="api/codes/mc2010/creep_shrinkage.html#structuralcodes.codes.mc2010.alpha_fcm">alpha_fcm() (in module structuralcodes.codes.mc2010)</a>
 </li>
         <li><a href="api/codes/ec2_2023/material_reinforcement.html#structuralcodes.codes.ec2_2023.alpha_s_th">alpha_s_th() (in module structuralcodes.codes.ec2_2023)</a>
+</li>
+        <li><a href="api/geometry/geometry_creation.html#structuralcodes.geometry.AnnularGeometry">AnnularGeometry (class in structuralcodes.geometry)</a>
 </li>
         <li><a href="api/geometry/geometry_creation.html#structuralcodes.geometry.CompoundGeometry.area">area (structuralcodes.geometry.CompoundGeometry property)</a>
 
@@ -799,6 +806,8 @@
 </li>
         <li><a href="api/materials/constitutive_laws.html#structuralcodes.materials.constitutive_laws.Elastic">Elastic (class in structuralcodes.materials.constitutive_laws)</a>
 </li>
+        <li><a href="api/materials/constitutive_laws.html#structuralcodes.materials.constitutive_laws.ElasticFragileTension">ElasticFragileTension (class in structuralcodes.materials.constitutive_laws)</a>
+</li>
         <li><a href="api/materials/basic_materials.html#structuralcodes.materials.basic.ElasticMaterial">ElasticMaterial (class in structuralcodes.materials.basic)</a>
 </li>
         <li><a href="api/materials/constitutive_laws.html#structuralcodes.materials.constitutive_laws.ElasticPlastic">ElasticPlastic (class in structuralcodes.materials.constitutive_laws)</a>
@@ -875,10 +884,10 @@
 </li>
         <li><a href="api/codes/ec2_2004/creep_shrinkage.html#structuralcodes.codes.ec2_2004.eps_cs">eps_cs() (in module structuralcodes.codes.ec2_2004)</a>
 </li>
-        <li><a href="api/codes/ec2_2023/creep_shrinkage.html#structuralcodes.codes.ec2_2023.eps_cs_50y">eps_cs_50y() (in module structuralcodes.codes.ec2_2023)</a>
-</li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/codes/ec2_2023/creep_shrinkage.html#structuralcodes.codes.ec2_2023.eps_cs_50y">eps_cs_50y() (in module structuralcodes.codes.ec2_2023)</a>
+</li>
         <li><a href="api/materials/concretes.html#structuralcodes.materials.concrete.ConcreteEC2_2004.eps_cu1">eps_cu1 (structuralcodes.materials.concrete.ConcreteEC2_2004 property)</a>
 
         <ul>
@@ -1085,10 +1094,10 @@
 </li>
         <li><a href="api/codes/mc2010/material_concrete.html#structuralcodes.codes.mc2010.fctkmax">fctkmax() (in module structuralcodes.codes.mc2010)</a>
 </li>
-        <li><a href="api/materials/concretes.html#structuralcodes.materials.concrete.ConcreteMC2010.fctkmin">fctkmin (structuralcodes.materials.concrete.ConcreteMC2010 property)</a>
-</li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/materials/concretes.html#structuralcodes.materials.concrete.ConcreteMC2010.fctkmin">fctkmin (structuralcodes.materials.concrete.ConcreteMC2010 property)</a>
+</li>
         <li><a href="api/codes/mc2010/material_concrete.html#structuralcodes.codes.mc2010.fctkmin">fctkmin() (in module structuralcodes.codes.mc2010)</a>
 </li>
         <li><a href="api/materials/concretes.html#structuralcodes.materials.concrete.ConcreteEC2_2004.fctm">fctm (structuralcodes.materials.concrete.ConcreteEC2_2004 property)</a>
@@ -1117,10 +1126,6 @@
           <li><a href="api/sections/section_calculator.html#structuralcodes.core._section_results.NMMInteractionDomainResult.field_num">(structuralcodes.core._section_results.NMMInteractionDomainResult attribute)</a>
 </li>
         </ul></li>
-        <li><a href="api/sections/section_calculator.html#structuralcodes.sections.BeamSectionCalculator.find_equilibrium_fixed_curvature">find_equilibrium_fixed_curvature() (structuralcodes.sections.BeamSectionCalculator method)</a>
-</li>
-        <li><a href="api/sections/section_calculator.html#structuralcodes.sections.BeamSectionCalculator.find_equilibrium_fixed_pivot">find_equilibrium_fixed_pivot() (structuralcodes.sections.BeamSectionCalculator method)</a>
-</li>
         <li><a href="api/codes/ec2_2023/material_reinforcement.html#structuralcodes.codes.ec2_2023.fpd">fpd() (in module structuralcodes.codes.ec2_2023)</a>
 </li>
         <li><a href="api/geometry/geometry_creation.html#structuralcodes.geometry.CompoundGeometry.from_geometry">from_geometry() (structuralcodes.geometry.CompoundGeometry static method)</a>
@@ -1273,8 +1278,6 @@
           <li><a href="api/geometry/profiles.html#structuralcodes.geometry.profiles.W.get_polygon">(structuralcodes.geometry.profiles.W class method)</a>
 </li>
         </ul></li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="api/materials/base_materials.html#structuralcodes.core.base.ConstitutiveLaw.get_secant">get_secant() (structuralcodes.core.base.ConstitutiveLaw method)</a>
 </li>
         <li><a href="api/materials/base_materials.html#structuralcodes.core.base.ConstitutiveLaw.get_stress">get_stress() (structuralcodes.core.base.ConstitutiveLaw method)</a>
@@ -1283,6 +1286,8 @@
           <li><a href="api/materials/constitutive_laws.html#structuralcodes.materials.constitutive_laws.BilinearCompression.get_stress">(structuralcodes.materials.constitutive_laws.BilinearCompression method)</a>
 </li>
           <li><a href="api/materials/constitutive_laws.html#structuralcodes.materials.constitutive_laws.Elastic.get_stress">(structuralcodes.materials.constitutive_laws.Elastic method)</a>
+</li>
+          <li><a href="api/materials/constitutive_laws.html#structuralcodes.materials.constitutive_laws.ElasticFragileTension.get_stress">(structuralcodes.materials.constitutive_laws.ElasticFragileTension method)</a>
 </li>
           <li><a href="api/materials/constitutive_laws.html#structuralcodes.materials.constitutive_laws.ElasticPlastic.get_stress">(structuralcodes.materials.constitutive_laws.ElasticPlastic method)</a>
 </li>
@@ -1299,12 +1304,16 @@
           <li><a href="api/materials/constitutive_laws.html#structuralcodes.materials.constitutive_laws.UserDefined.get_stress">(structuralcodes.materials.constitutive_laws.UserDefined method)</a>
 </li>
         </ul></li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="api/materials/base_materials.html#structuralcodes.core.base.ConstitutiveLaw.get_tangent">get_tangent() (structuralcodes.core.base.ConstitutiveLaw method)</a>
 
         <ul>
           <li><a href="api/materials/constitutive_laws.html#structuralcodes.materials.constitutive_laws.BilinearCompression.get_tangent">(structuralcodes.materials.constitutive_laws.BilinearCompression method)</a>
 </li>
           <li><a href="api/materials/constitutive_laws.html#structuralcodes.materials.constitutive_laws.Elastic.get_tangent">(structuralcodes.materials.constitutive_laws.Elastic method)</a>
+</li>
+          <li><a href="api/materials/constitutive_laws.html#structuralcodes.materials.constitutive_laws.ElasticFragileTension.get_tangent">(structuralcodes.materials.constitutive_laws.ElasticFragileTension method)</a>
 </li>
           <li><a href="api/materials/constitutive_laws.html#structuralcodes.materials.constitutive_laws.ElasticPlastic.get_tangent">(structuralcodes.materials.constitutive_laws.ElasticPlastic method)</a>
 </li>
@@ -1327,6 +1336,8 @@
           <li><a href="api/materials/constitutive_laws.html#structuralcodes.materials.constitutive_laws.BilinearCompression.get_ultimate_strain">(structuralcodes.materials.constitutive_laws.BilinearCompression method)</a>
 </li>
           <li><a href="api/materials/constitutive_laws.html#structuralcodes.materials.constitutive_laws.Elastic.get_ultimate_strain">(structuralcodes.materials.constitutive_laws.Elastic method)</a>
+</li>
+          <li><a href="api/materials/constitutive_laws.html#structuralcodes.materials.constitutive_laws.ElasticFragileTension.get_ultimate_strain">(structuralcodes.materials.constitutive_laws.ElasticFragileTension method)</a>
 </li>
           <li><a href="api/materials/constitutive_laws.html#structuralcodes.materials.constitutive_laws.ElasticPlastic.get_ultimate_strain">(structuralcodes.materials.constitutive_laws.ElasticPlastic method)</a>
 </li>
@@ -1351,9 +1362,11 @@
 </li>
         <li><a href="api/geometry/geometry_creation.html#structuralcodes.geometry.CompoundGeometry.group_filter">group_filter() (structuralcodes.geometry.CompoundGeometry method)</a>
 </li>
-        <li><a href="api/geometry/geometry_creation.html#structuralcodes.geometry.CircularGeometry.group_label">group_label (structuralcodes.geometry.CircularGeometry property)</a>
+        <li><a href="api/geometry/geometry_creation.html#structuralcodes.geometry.AnnularGeometry.group_label">group_label (structuralcodes.geometry.AnnularGeometry property)</a>
 
         <ul>
+          <li><a href="api/geometry/geometry_creation.html#structuralcodes.geometry.CircularGeometry.group_label">(structuralcodes.geometry.CircularGeometry property)</a>
+</li>
           <li><a href="api/geometry/geometry_creation.html#structuralcodes.geometry.PointGeometry.group_label">(structuralcodes.geometry.PointGeometry property)</a>
 </li>
           <li><a href="api/geometry/geometry_creation.html#structuralcodes.geometry.RectangularGeometry.group_label">(structuralcodes.geometry.RectangularGeometry property)</a>
@@ -1485,6 +1498,10 @@
         </ul></li>
         <li><a href="api/materials/constitutive_laws.html#structuralcodes.materials.constitutive_laws.InitialStrain">InitialStrain (class in structuralcodes.materials.constitutive_laws)</a>
 </li>
+        <li><a href="api/geometry/geometry_creation.html#structuralcodes.geometry.AnnularGeometry.inner_diameter">inner_diameter (structuralcodes.geometry.AnnularGeometry property)</a>
+</li>
+        <li><a href="api/geometry/geometry_creation.html#structuralcodes.geometry.AnnularGeometry.inner_radius">inner_radius (structuralcodes.geometry.AnnularGeometry property)</a>
+</li>
         <li><a href="api/sections/section_integrator.html#structuralcodes.sections.FiberIntegrator.integrate_modulus">integrate_modulus() (structuralcodes.sections.FiberIntegrator method)</a>
 
         <ul>
@@ -1545,10 +1562,10 @@
 </li>
         <li><a href="api/geometry/profiles.html#structuralcodes.geometry.profiles.L.iy">iy (structuralcodes.geometry.profiles.L property)</a>
 </li>
-        <li><a href="api/geometry/profiles.html#structuralcodes.geometry.profiles.LI.Iy">Iy (structuralcodes.geometry.profiles.LI property)</a>
-</li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/geometry/profiles.html#structuralcodes.geometry.profiles.LI.Iy">Iy (structuralcodes.geometry.profiles.LI property)</a>
+</li>
         <li><a href="api/geometry/profiles.html#structuralcodes.geometry.profiles.LI.iy">iy (structuralcodes.geometry.profiles.LI property)</a>
 </li>
         <li><a href="api/geometry/profiles.html#structuralcodes.geometry.profiles.U.Iy">Iy (structuralcodes.geometry.profiles.U property)</a>
@@ -1834,6 +1851,8 @@
         <ul>
           <li><a href="api/materials/base_materials.html#structuralcodes.core.base.Material.name">(structuralcodes.core.base.Material property)</a>
 </li>
+          <li><a href="api/geometry/geometry_creation.html#structuralcodes.geometry.AnnularGeometry.name">(structuralcodes.geometry.AnnularGeometry property)</a>
+</li>
           <li><a href="api/geometry/geometry_creation.html#structuralcodes.geometry.Geometry.name">(structuralcodes.geometry.Geometry property)</a>
 </li>
           <li><a href="api/materials/basic_materials.html#structuralcodes.materials.basic.ElasticMaterial.name">(structuralcodes.materials.basic.ElasticMaterial property)</a>
@@ -1873,6 +1892,20 @@
           <li><a href="api/sections/section_calculator.html#structuralcodes.core._section_results.NMMInteractionDomainResult.num_theta">(structuralcodes.core._section_results.NMMInteractionDomainResult attribute)</a>
 </li>
         </ul></li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="O" class="genindex-section">
+  <h2>O</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/geometry/geometry_creation.html#structuralcodes.geometry.AnnularGeometry.outer_diameter">outer_diameter (structuralcodes.geometry.AnnularGeometry property)</a>
+</li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/geometry/geometry_creation.html#structuralcodes.geometry.AnnularGeometry.outer_radius">outer_radius (structuralcodes.geometry.AnnularGeometry property)</a>
+</li>
     </ul></td>
   </tr></table>
 </section>
@@ -2255,6 +2288,8 @@
         </ul></li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/geometry/geometry_creation.html#structuralcodes.geometry.AnnularGeometry.thickness">thickness (structuralcodes.geometry.AnnularGeometry property)</a>
+</li>
         <li><a href="api/sections/section_calculator.html#structuralcodes.core._section_results.StrainProfileResult.to_list">to_list() (structuralcodes.core._section_results.StrainProfileResult method)</a>
 </li>
         <li><a href="api/geometry/geometry_creation.html#structuralcodes.geometry.CompoundGeometry.translate">translate() (structuralcodes.geometry.CompoundGeometry method)</a>

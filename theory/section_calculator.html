@@ -274,6 +274,7 @@
 <li class="toctree-l2"><a class="reference internal" href="crs.html">Coordinate system and sign convention</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Section calculator</a></li>
 <li class="toctree-l2"><a class="reference internal" href="section_integrator.html">Section integrators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="constitutive_laws.html">Constitutive laws</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../contributing/index.html">Contributing</a></li>
@@ -360,11 +361,11 @@ z^* &amp;= -y \sin\theta + z \cos\theta
 \end{aligned}
 \end{split}\]</div>
 </div>
-<p>In the rotated system <span class="math notranslate nohighlight">\((y^*, z^*)\)</span> the bending is unixial, therefore the strain field is expressed in the rotated system as:</p>
+<p>In the rotated system <span class="math notranslate nohighlight">\((y^*, z^*)\)</span> the bending is uniaxial, therefore the strain field is expressed in the rotated system as:</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
 \[
-\varepsilon(y^*) = \varepsilon_0 + \kappa^* \, z^*  
+\varepsilon(z^*) = \varepsilon_0 + \kappa^* \, z^*  
 \]</div>
 </div>
 <p>where:</p>
@@ -415,17 +416,17 @@ z^* &amp;= -y \sin\theta + z \cos\theta
 <p>The algorithm developed can be summarized as follows:</p>
 <ol class="arabic">
 <li><p><strong>Rotate the section</strong>: the section is rotated by the given angle theta. In this new CRS <em><span class="math notranslate nohighlight">\(y^*z^*\)</span></em>, the problem becomes uniaxial bending about the <em><span class="math notranslate nohighlight">\(y^*\)</span></em> axis</p></li>
-<li><p><strong>Axial load check</strong>: verify if axial load is within the admissible range of axial loads (in tension and compression). This ensures the section can withstand the applied aixal load without failure.</p></li>
-<li><p><strong>Ultimate strain profile</strong>: find a strain profile that reaches the utimate strain for at least one of the materials. The found strain profile must guarantee equilibrium with external axial load. This is computed with an iterative algorithm based on bisection method.</p>
+<li><p><strong>Axial load check</strong>: verify if axial load is within the admissible range of axial loads (in tension and compression). This ensures the section can withstand the applied axial load without failure.</p></li>
+<li><p><strong>Ultimate strain profile</strong>: find a strain profile that reaches the ultimate strain for at least one of the materials. The found strain profile must guarantee equilibrium with external axial load. This is computed with an iterative algorithm based on bisection method.</p>
 <p>a. The internal axial load, defined by the balanced failure condition (i.e., the simultaneous reaching of ultimate strain in both the stretched and compressed materials), is evaluated by integrating the strain profile.</p>
 <p>b. If the internal axial load is greater than the external axial load, the neutral axis needs to be lowered, indicating excessive tension in the section. If the internal axial load is lower, the neutral axis should be raised to reduce compression.</p>
-<p>c. The strain profile is then adjusted by changing the curvature, pivoting on either the top or bottom chord. The goal is to balance the axial load and reach a solution that satisfies equilibrium. This is done solving the equation <span class="math notranslate nohighlight">\(\Delta N(\chi_{y^*})=0\)</span> where <span class="math notranslate nohighlight">\(\Delta N(\chi_{y^*})=N_{ext}-N_{int}(\chi_{y^*})\)</span>. For instance the function could be something like depicted in the following picture.</p>
+<p>c. The strain profile is then adjusted by changing the curvature, pivoting on either the top or bottom chord. The goal is to balance the axial load and reach a solution that satisfies equilibrium. This is done solving the equation <span class="math notranslate nohighlight">\(\Delta N(\chi_{y^*})=0\)</span> where <span class="math notranslate nohighlight">\(\Delta N(\chi_{y^*})=N_{int}(\chi_{y^*})-N_{ext}\)</span>. For instance the function could be something like depicted in the following picture.</p>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils" id="theory-fig-dn-chi">
 <div class="sd-row docutils">
 <div class="sd-col sd-d-flex-column caption-text sd-text-center docutils">
 <img alt="../_images/FiguredN_chi_light.png" class="only-light align-center" src="../_images/FiguredN_chi_light.png" />
 <img alt="../_images/FiguredN_chi_dark.png" class="only-dark align-center" src="../_images/FiguredN_chi_dark.png" />
-<p>The function <span class="math notranslate nohighlight">\(\Delta N(\chi_y^*)\)</span> the searched curvature is the intersection with the horizontal axis (i.e. when <span class="math notranslate nohighlight">\(\Delta N(\chi_y^*) = 0\)</span>).</p>
+<p>The function <span class="math notranslate nohighlight">\(\Delta N(\chi_{y^*})\)</span> the searched curvature is the intersection with the horizontal axis (i.e. when <span class="math notranslate nohighlight">\(\Delta N(\chi_{y^*}) = 0\)</span>).</p>
 </div>
 </div>
 </div>
@@ -451,33 +452,69 @@ z^* &amp;= -y \sin\theta + z \cos\theta
 <p>The algorithm works with the following steps:</p>
 <ol class="arabic simple">
 <li><p><strong>Rotate the section</strong>: the section is rotated by the given angle theta. In this new CRS <em><span class="math notranslate nohighlight">\(y^*z^*\)</span></em>, the problem becomes uniaxial bending about the <em><span class="math notranslate nohighlight">\(y^*\)</span></em> axis.</p></li>
-<li><p><strong>Axial load check</strong>: verify if axial load is within the admissible range of axial loads (in tension and compression). This ensures the section can withstand the applied aixal load without failure.</p></li>
+<li><p><strong>Axial load check</strong>: verify if axial load is within the admissible range of axial loads (in tension and compression). This ensures the section can withstand the applied axial load without failure.</p></li>
 <li><p><strong>If not provided, compute array of curvatures</strong>: if curvatures are not provided, the array of curvatures is computed. First the yield and ultimate curvatures are computed and the array of curvatures is computed with some points before yielding, and other points from yielding to ultimate condition. Ultimate curvature represents the last value computed automatically. If the user wants to go beyond that point, he should provide a custom curvatures array. For more information, refert to the <a class="reference internal" href="../api/sections/section_calculator.html#api-section-calculator"><span class="std std-ref">api</span></a>.</p></li>
-<li><p><strong>For each curvature value compute moment</strong>: for each value of the curvature, the algorithms finds the strain profile that is in equlibrium with external axial force and computes the corresponding value of moment.
-To do so, the algorithm proceeds iterativelly, for a fixed value of curvature, solving the equation <span class="math notranslate nohighlight">\(\Delta N(\varepsilon_0)=0\)</span> where <span class="math notranslate nohighlight">\(\Delta N(\varepsilon_0)=N_{ext}-N_{int}(\varepsilon_0)\)</span> and <span class="math notranslate nohighlight">\(\varepsilon_0\)</span> is the axial strain at coordinates <span class="math notranslate nohighlight">\((0, 0)\)</span> of the section. The iterative solution is performed with a bisection algorithm applied to the range <span class="math notranslate nohighlight">\([\varepsilon_{0,A}, \varepsilon_{0,B}]\)</span> where <span class="math notranslate nohighlight">\(\varepsilon_{0,A}\)</span> is the axial strain from the last step and <span class="math notranslate nohighlight">\(\varepsilon_{0,B}\)</span> is found by a quick <a class="reference internal" href="#theory-pre-find-range"><span class="std std-ref">pre-computation algorithm</span></a> whose aim is finding the range where there is one solution. The bisection algorithm is then applied and the variable <span class="math notranslate nohighlight">\(\varepsilon_0\)</span> is detemined within a fixed tolerance.</p></li>
+<li><p><strong>For each curvature value compute moment</strong>: for each value of the curvature, the algorithm finds the strain profile that is in equilibrium with the external axial force and computes the corresponding value of moment.
+To do so, for a fixed value of curvature <span class="math notranslate nohighlight">\(\chi\)</span> the strain is <span class="math notranslate nohighlight">\(\varepsilon(z^*) = \varepsilon_0 + \chi\, z^*\)</span>, where <span class="math notranslate nohighlight">\(\varepsilon_0\)</span> is the axial strain at coordinates <span class="math notranslate nohighlight">\((0, 0)\)</span> of the section, and the equation <span class="math notranslate nohighlight">\(\Delta N(\varepsilon_0)=0\)</span> is solved, where <span class="math notranslate nohighlight">\(\Delta N(\varepsilon_0)=N_{int}(\varepsilon_0)-N_{ext}\)</span>. The solution is searched only in the range of <span class="math notranslate nohighlight">\(\varepsilon_0\)</span> where all materials are within their ultimate strains: first a bracket <span class="math notranslate nohighlight">\([\varepsilon_{0,l}, \varepsilon_{0,r}]\)</span> containing the zero closest to the solution of the previous step is found, then the zero is computed with Brent’s method (see <a class="reference internal" href="#theory-find-equilibrium-fixed-curvature"><span class="std std-ref">below</span></a>).
+If for a value of curvature no equilibrium can be found (e.g. the curvature is beyond the ultimate one or, for constitutive laws with softening and high compression, beyond a limit point), a <code class="docutils literal notranslate"><span class="pre">NoConvergenceWarning</span></code> is raised and the analysis is stopped at the last converged step.</p></li>
 </ol>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p class="rubric" id="find-the-range-to-which-apply-bisection"><span id="theory-pre-find-range"></span>Find the range to which apply bisection</p>
-<p>Starting with <span class="math notranslate nohighlight">\(\varepsilon_{0,A}\)</span> and the corresponding value of <span class="math notranslate nohighlight">\(\Delta N(\varepsilon_{0,A})\)</span>, the value <span class="math notranslate nohighlight">\(\varepsilon_{0,B}'\)</span> is found using a fast pre-find algorithm. This algorithm uses the following exponential law for evaluating the tentative value of <span class="math notranslate nohighlight">\(\varepsilon_{0,B,i}\)</span>:</p>
+<p class="rubric" id="find-the-equilibrium-for-a-fixed-curvature"><span id="theory-find-equilibrium-fixed-curvature"></span>Find the equilibrium for a fixed curvature</p>
+<p><strong>Admissible range of <span class="math notranslate nohighlight">\(\varepsilon_0\)</span>.</strong> For a fixed curvature the strain is linear over the section, so for each geometry <span class="math notranslate nohighlight">\(g\)</span> (surface or point) with ultimate strains <span class="math notranslate nohighlight">\(\varepsilon_{u,g}^-\)</span> and <span class="math notranslate nohighlight">\(\varepsilon_{u,g}^+\)</span> it is sufficient to check its extreme coordinates <span class="math notranslate nohighlight">\(z^*_{g,min}\)</span> and <span class="math notranslate nohighlight">\(z^*_{g,max}\)</span>. The admissible range is the intersection of the ranges of all the geometries:</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
-\[\varepsilon_{0,B,i} = \varepsilon_{0,B,i-1} + \delta \cdot r^i\]</div>
+\[\varepsilon_{0,min} = \max_{g} \max_{z^* \in \{z^*_{g,min},\, z^*_{g,max}\}} \left(\varepsilon_{u,g}^- - \chi\, z^*\right) \qquad \varepsilon_{0,max} = \min_{g} \min_{z^* \in \{z^*_{g,min},\, z^*_{g,max}\}} \left(\varepsilon_{u,g}^+ - \chi\, z^*\right)\]</div>
 </div>
-<p>where <span class="math notranslate nohighlight">\(\delta = 1e-3\)</span> and <span class="math notranslate nohighlight">\(r = 2\)</span>.</p>
-<p>In this way, <span class="math notranslate nohighlight">\(\varepsilon_{0,B}\)</span> increases in fast way within very few iterations (generally 2-3 iterations are enough).</p>
-<p>The value of <span class="math notranslate nohighlight">\(\Delta N(\varepsilon_{0,B,i})\)</span> is computed and whenever <span class="math notranslate nohighlight">\(\Delta N(\varepsilon_{0,A}) \cdot \Delta N(\varepsilon_{0,B,i}) &lt; 0\)</span> the algorithm stops having found the range <span class="math notranslate nohighlight">\([\varepsilon_{0,A}, \varepsilon_{0,B}]\)</span> where the bisection algorithm is applied. The use of this algorithm permits to find a good range where bisection algorithm is applied in an efficient way without too many iterations.</p>
-<p>Graphically this can be seen in the figure <a class="reference internal" href="#theory-fig-dn-eps0"><span class="std std-ref">below</span></a>, where the function <span class="math notranslate nohighlight">\(\Delta N(\varepsilon_0)\)</span> is plotted indicating the value <span class="math notranslate nohighlight">\(\varepsilon_{0,A}\)</span> from the previous step and the two iterations needed to find <span class="math notranslate nohighlight">\(\varepsilon_{0,B}'\)</span>.</p>
+<p>Outside this range at least one material has failed. Restricting the search to <span class="math notranslate nohighlight">\([\varepsilon_{0,min}, \varepsilon_{0,max}]\)</span> excludes, for instance, the spurious solutions found when the reinforcement is broken and the section is completely in tension (<span class="math notranslate nohighlight">\(\Delta N = 0\)</span> with zero moment), and the discontinuities of <span class="math notranslate nohighlight">\(\Delta N(\varepsilon_0)\)</span> due to the rupture of a material, which are located at the bounds of the range. If <span class="math notranslate nohighlight">\(\varepsilon_{0,min} &gt; \varepsilon_{0,max}\)</span> the curvature exceeds the ultimate one and no equilibrium exists.</p>
+<p>The figure <a class="reference internal" href="#theory-fig-admissible-range">below</a> shows the admissible range for a step of the plastic branch of the moment-curvature of a rectangular section (<span class="math notranslate nohighlight">\(N = 0\)</span>). For a fixed curvature all the strain profiles are parallel lines (b): moving the profile, i.e. changing <span class="math notranslate nohighlight">\(\varepsilon_0\)</span>, the first limit reached on the compressed side is the ultimate strain of concrete at the top edge (<span class="math notranslate nohighlight">\(\varepsilon_{0,min}\)</span>), and on the tension side the ultimate strain of the reinforcement (<span class="math notranslate nohighlight">\(\varepsilon_{0,max}\)</span>). Each extreme fibre allows an interval of <span class="math notranslate nohighlight">\(\varepsilon_0\)</span> (c), and the admissible range is the intersection of these intervals.</p>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils" id="theory-fig-admissible-range">
+<div class="sd-row docutils">
+<div class="sd-col sd-d-flex-column caption-text sd-text-center docutils">
+<img alt="../_images/FigureAdmissibleRange_light.png" class="only-light align-center" src="../_images/FigureAdmissibleRange_light.png" />
+<img alt="../_images/FigureAdmissibleRange_dark.png" class="only-dark align-center" src="../_images/FigureAdmissibleRange_dark.png" />
+<p>Admissible range of <span class="math notranslate nohighlight">\(\varepsilon_0\)</span> for a fixed curvature. (a) Section. (b) Strain profiles with the same curvature: the bands are the strains allowed in each extreme fibre (the concrete has no limit in tension), the shaded area contains all the admissible profiles. (c) Interval of <span class="math notranslate nohighlight">\(\varepsilon_0\)</span> allowed by each fibre and their intersection, which contains the solution of the step.</p>
+</div>
+</div>
+</div>
+<p><strong>Starting point and bounds.</strong> The solution of the previous step <span class="math notranslate nohighlight">\(\varepsilon_{0,A}\)</span>, clipped to the admissible range, is the starting point. <span class="math notranslate nohighlight">\(\Delta N\)</span> is computed at <span class="math notranslate nohighlight">\(\varepsilon_{0,A}\)</span> and at the two bounds: if one of these values is already in equilibrium (within the tolerance on <span class="math notranslate nohighlight">\(|\Delta N|\)</span>) it is the solution. This is the case of the last step of a moment-curvature computed automatically: at the ultimate curvature one material is exactly at its ultimate strain, so the solution lies on a bound of the admissible range.</p>
+<p><strong>Bracket search.</strong> Starting from <span class="math notranslate nohighlight">\(\varepsilon_{0,A}\)</span> the range is explored in both directions, alternating the sides, until a change of sign of <span class="math notranslate nohighlight">\(\Delta N\)</span> is found. The steps start from <span class="math notranslate nohighlight">\(\delta\)</span> and grow exponentially:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\varepsilon_{0,i} = \varepsilon_{0,i-1} \pm \min\left(\delta \cdot 2^{i-1},\ \Delta_{max}\right) \qquad \Delta_{max} = \max\left(\frac{\varepsilon_{0,max}-\varepsilon_{0,min}}{100},\ \delta\right)\]</div>
+</div>
+<p>where <span class="math notranslate nohighlight">\(\delta\)</span> is the estimate of the change of <span class="math notranslate nohighlight">\(\varepsilon_0\)</span> obtained from the two previous steps, scaled with the increment of curvature:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\delta = \left| \left(\varepsilon_{0,j-1} - \varepsilon_{0,j-2}\right) \frac{\chi_j - \chi_{j-1}}{\chi_{j-1} - \chi_{j-2}} \right|\]</div>
+</div>
+<p>(<span class="math notranslate nohighlight">\(\delta = 10^{-4}\)</span> for the first two steps). In this way:</p>
+<ul class="simple">
+<li><p>the bracket is found with few evaluations, since the solution is generally close to the one of the previous step;</p></li>
+<li><p>the zero closest to <span class="math notranslate nohighlight">\(\varepsilon_{0,A}\)</span> is found, on whichever side it is. This can be relevant for constitutive laws with softening (e.g. Sargin and Popovics) and high compression, where <span class="math notranslate nohighlight">\(\Delta N(\varepsilon_0)\)</span> could be not monotic having more than one zero in the admissible range: following the zero closest to the previous solution keeps the analysis on the same branch;</p></li>
+</ul>
+<p>If no change of sign is found in the whole admissible range, no equilibrium exists for the given curvature and a <code class="docutils literal notranslate"><span class="pre">NoConvergenceWarning</span></code> is raised.</p>
+<p>The figure <a class="reference internal" href="#theory-fig-find-bracket">below</a> shows the bracket search at the third step of the moment-curvature of a rectangular section 250 x 500 mm (<span class="math notranslate nohighlight">\(f_{ck} = 45\)</span> MPa, two bars of diameter 16 mm at the bottom, <span class="math notranslate nohighlight">\(\varepsilon_{uk} = 4\%\)</span>) with <span class="math notranslate nohighlight">\(N = -1000\)</span> kN. Here the estimate <span class="math notranslate nohighlight">\(\delta\)</span> is much smaller than the actual move of the solution, so the evaluations alternate on the two sides of <span class="math notranslate nohighlight">\(\varepsilon_{0,A}\)</span> (1, 2, 3, …) with steps <span class="math notranslate nohighlight">\(\delta\)</span>, <span class="math notranslate nohighlight">\(2\delta\)</span>, <span class="math notranslate nohighlight">\(4\delta\)</span>, … until the first change of sign is found, between the points 7 and 9 on the right side. Brent’s method then finds the zero inside this bracket with a few evaluations.</p>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils" id="theory-fig-find-bracket">
+<div class="sd-row docutils">
+<div class="sd-col sd-d-flex-column caption-text sd-text-center docutils">
+<img alt="../_images/FigureFindBracket_light.png" class="only-light align-center" src="../_images/FigureFindBracket_light.png" />
+<img alt="../_images/FigureFindBracket_dark.png" class="only-dark align-center" src="../_images/FigureFindBracket_dark.png" />
+<p>Bracket search for a fixed curvature. Left: <span class="math notranslate nohighlight">\(\Delta N(\varepsilon_0)\)</span> in the whole admissible range. Right: zoom on the search; the points are numbered in the order of evaluation (orange: increasing <span class="math notranslate nohighlight">\(\varepsilon_0\)</span>, green: decreasing <span class="math notranslate nohighlight">\(\varepsilon_0\)</span>) and the arrows show the step from the previous point on the same side.</p>
+</div>
+</div>
+</div>
+<p><strong>Brent’s method.</strong> Once the bracket is found, the zero is computed with Brent’s method (<code class="docutils literal notranslate"><span class="pre">scipy.optimize.brentq</span></code>). At each iteration it keeps a bracket of the solution and tries a step with inverse quadratic interpolation (or with the secant method), falling back to a bisection step when the interpolation is not reliable. For the piecewise smooth function <span class="math notranslate nohighlight">\(\Delta N(\varepsilon_0)\)</span> it converges in a few iterations, never losing the bracket. If the bracket collapses on a point where <span class="math notranslate nohighlight">\(\Delta N\)</span> jumps across zero without an equilibrium (e.g. a brittle material that suddenly stops carrying stress), the residual <span class="math notranslate nohighlight">\(|\Delta N|\)</span> remains larger than the tolerance and a <code class="docutils literal notranslate"><span class="pre">NoConvergenceWarning</span></code> is raised.</p>
+<p>Graphically this can be seen in the figure <a class="reference internal" href="#theory-fig-dn-eps0"><span class="std std-ref">below</span></a>, where the function <span class="math notranslate nohighlight">\(\Delta N(\varepsilon_0)\)</span> is plotted for a step of the plastic branch of a moment-curvature. In this case <span class="math notranslate nohighlight">\(\varepsilon_{0,A}\)</span> is outside the admissible range (with the new curvature the concrete would exceed its ultimate strain) and the search starts from <span class="math notranslate nohighlight">\(\varepsilon_{0,min}\)</span>.</p>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils" id="theory-fig-dn-eps0">
 <div class="sd-row docutils">
 <div class="sd-col sd-d-flex-column caption-text sd-text-center docutils">
 <img alt="../_images/FiguredN_eps_0_light.png" class="only-light align-center" src="../_images/FiguredN_eps_0_light.png" />
 <img alt="../_images/FiguredN_eps_0_dark.png" class="only-dark align-center" src="../_images/FiguredN_eps_0_dark.png" />
-<p>The function <span class="math notranslate nohighlight">\(\Delta N(\varepsilon_0)\)</span> during <span class="math notranslate nohighlight">\(i\)</span>-th step of moment-curvature computation: application of the pre-find algorithm to select the range where bisection is applied.</p>
+<p>The function <span class="math notranslate nohighlight">\(\Delta N(\varepsilon_0)\)</span> during the <span class="math notranslate nohighlight">\(i\)</span>-th step of moment-curvature computation. Left: admissible range of <span class="math notranslate nohighlight">\(\varepsilon_0\)</span> and values at the bounds. Right: the previous solution <span class="math notranslate nohighlight">\(\varepsilon_{0,A}\)</span> is outside the admissible range, so the search starts from <span class="math notranslate nohighlight">\(\varepsilon_{0,min}\)</span>; the first point of the bracket search already gives a change of sign, and Brent’s method finds the solution inside the bracket.</p>
 </div>
 </div>
 </div>
-<p>Then, the usual bisection algorithm is adopted to find the value <span class="math notranslate nohighlight">\(\varepsilon_0\)</span> for which <span class="math notranslate nohighlight">\(\Delta N(\varepsilon_0) = N_{ext} - N_{int}(\varepsilon_0)\)</span> is sufficiently near to 0.</p>
 </div>
 </section>
 <section id="compute-nm-interaction-domain">
@@ -511,12 +548,40 @@ This is represented by the following image that shows for a rectangular RC secti
 <ol class="arabic simple" start="4">
 <li><p><strong>Rotate back to original <span class="math notranslate nohighlight">\(yz\)</span> coordinate system</strong>: the pair of values <span class="math notranslate nohighlight">\((N, M_y^*)\)</span> is rotated back obtaining the triplet <span class="math notranslate nohighlight">\((N, M_y, M_z)\)</span></p></li>
 </ol>
-</section>
-<section id="compute-nmm-interaction-domain">
-<span id="theory-nmm-domain"></span><h2>Compute NMM interaction domain<a class="headerlink" href="#compute-nmm-interaction-domain" title="Link to this heading">¶</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Axial force limits and load eccentricity</strong></p>
+<p><a class="reference internal" href="../api/sections/section_calculator.html#structuralcodes.sections.BeamSectionCalculator.calculate_limit_axial_load" title="structuralcodes.sections.BeamSectionCalculator.calculate_limit_axial_load"><code class="xref py py-func docutils literal notranslate"><span class="pre">calculate_limit_axial_load</span></code></a>
+computes <span class="math notranslate nohighlight">\(N_{\min}\)</span> and <span class="math notranslate nohighlight">\(N_{\max}\)</span> by integrating the stresses for two uniform
+strain states with zero curvature about both section axes. Rotating or
+translating the reference system leaves these strains and the resulting axial
+forces unchanged. The moments are evaluated about the chosen load origin and
+therefore change when the origin is translated.</p>
+<p>The figure compares the same reinforced concrete section with the origin at
+the centroid and with the origin 500 mm below it. An axial force acting through
+the offset origin follows <span class="math notranslate nohighlight">\(M_y=0\)</span> in the offset reference system. In the
+centred reference system, the same force follows <span class="math notranslate nohighlight">\(M_y=Ne\)</span>, where
+<span class="math notranslate nohighlight">\(e=-500\,\mathrm{mm}\)</span> is the signed distance along <span class="math notranslate nohighlight">\(z\)</span> from the centroid to the
+line of action. The green dots mark the intersections with the interaction
+boundaries. Each vertically aligned pair gives the same axial capacity in
+both reference systems, labelled <span class="math notranslate nohighlight">\(N_{\mathrm{min}}(e)\)</span> and
+<span class="math notranslate nohighlight">\(N_{\mathrm{max}}(e)\)</span>. Both capacities lie between the uniform-strain
+limits <span class="math notranslate nohighlight">\(N_{\min}\)</span> and <span class="math notranslate nohighlight">\(N_{\max}\)</span>.</p>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row docutils">
+<div class="sd-col sd-d-flex-column caption-text sd-text-center docutils">
+<img alt="Centred and offset N–M domains with common axial limits and labelled axial capacities." class="only-light align-center" src="../_images/Figure_axial_load_limits_light.png" />
+<img alt="Centred and offset N–M domains with common axial limits and labelled axial capacities." class="only-dark align-center" src="../_images/Figure_axial_load_limits_dark.png" />
+<p>Centred and offset N–M domains with common axial limits and labelled axial capacities.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="docutils">
+<p class="rubric" id="compute-nmm-interaction-domain"><span id="theory-nmm-domain"></span>Compute NMM interaction domain</p>
 <p>With this algorithm, StructuralCodes computes the full three dimensional <span class="math notranslate nohighlight">\(N\)</span>-<span class="math notranslate nohighlight">\(M_y\)</span>-<span class="math notranslate nohighlight">\(M_z\)</span> interaction domain.</p>
 <p>To do so, the algorithm loops different values of angle <span class="math notranslate nohighlight">\(\theta_i\)</span> of neutral axes respect axis <span class="math notranslate nohighlight">\(y\)</span>, going from <span class="math notranslate nohighlight">\(0\)</span> to <span class="math notranslate nohighlight">\(2\pi\)</span> (the number of discretizations can be customized with the parameter <code class="docutils literal notranslate"><span class="pre">num_theta</span></code> whose default value is equal to 32).
-For each value of the angle <span class="math notranslate nohighlight">\(\theta_i\)</span>, the algorithm proceeds as the case of unixial bending (<a class="reference internal" href="#theory-nm-domain"><span class="std std-ref">here</span></a>).
+For each value of the angle <span class="math notranslate nohighlight">\(\theta_i\)</span>, the algorithm proceeds as the case of uniaxial bending (<a class="reference internal" href="#theory-nm-domain"><span class="std std-ref">here</span></a>).
 The final result is represented by the data structure collecting for all points the triplet <span class="math notranslate nohighlight">\((N, M_y, M_z)\)</span> and the corresponding ultimate strain profile.</p>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils" id="theory-figure-nmm">
 <div class="sd-row docutils">
@@ -524,6 +589,7 @@ The final result is represented by the data structure collecting for all points 
 <img alt="../_images/Figure_domain_nmm_light.png" class="only-light align-center" src="../_images/Figure_domain_nmm_light.png" />
 <img alt="../_images/Figure_domain_nmm_dark.png" class="only-dark align-center" src="../_images/Figure_domain_nmm_dark.png" />
 <p>Left: ultimate domain NMM. Right: corresponding points in terms of N, <span class="math notranslate nohighlight">\(\chi_y\)</span>, <span class="math notranslate nohighlight">\(\chi_z\)</span>.</p>
+</div>
 </div>
 </div>
 </div>
@@ -694,7 +760,7 @@ to the pointwise axial strain according to <a class="reference internal" href="#
 <p>According to such convention a positive <span class="math notranslate nohighlight">\(\chi_y\)</span> stretches top fibers and compresses bottom fibers (i.e. hogging), so when multiplying positive <span class="math notranslate nohighlight">\(z\)</span> coordinates (points towars top edge) the final strain is positive. A negative <span class="math notranslate nohighlight">\(\chi_y\)</span> stretches instead bottom fibers (i.e. sagging), so when multiplying positive <span class="math notranslate nohighlight">\(z\)</span> coordinates (points towards top edge) the final strain is negative.</p>
 <p>A similar consideration can be made for the other curvature <span class="math notranslate nohighlight">\(\chi_z\)</span></p>
 </div>
-<p>The stress <span class="math notranslate nohighlight">\(\sigma(y,z)\)</span> can be related to the strain <span class="math notranslate nohighlight">\(\varepsilon(y,z)\)</span> through the consitutive law (in general non-linear), according to:</p>
+<p>The stress <span class="math notranslate nohighlight">\(\sigma(y,z)\)</span> can be related to the strain <span class="math notranslate nohighlight">\(\varepsilon(y,z)\)</span> through the constitutive law (in general non-linear), according to:</p>
 <div class="math-wrapper docutils container" id="equation-eq-stress-strain">
 <div class="math notranslate nohighlight" id="equation-eq-stress-strain">
 <span class="eqno">(4)<a class="headerlink" href="#equation-eq-stress-strain" title="Link to this equation">¶</a></span>\[\sigma(y,z) = f[\varepsilon(y,z)] = f[\varepsilon_0 + \chi_y \cdot z - \chi_z \cdot y]\]</div>
@@ -984,7 +1050,6 @@ S_y &amp; I_{yz} &amp; I_{zz}
 <li><a class="reference internal" href="#compute-bending-strength">Compute bending strength</a></li>
 <li><a class="reference internal" href="#compute-moment-curvature-relation">Compute Moment-curvature relation</a></li>
 <li><a class="reference internal" href="#compute-nm-interaction-domain">Compute NM interaction domain</a></li>
-<li><a class="reference internal" href="#compute-nmm-interaction-domain">Compute NMM interaction domain</a></li>
 <li><a class="reference internal" href="#compute-mm-interaction-domain">Compute MM interaction domain</a></li>
 <li><a class="reference internal" href="#compute-strain-profile-for-given-external-forces">Compute strain profile for given external forces</a></li>
 </ul>

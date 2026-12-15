@@ -1,0 +1,893 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Contributing" href="../contributing/index.html" /><link rel="prev" title="Section integrators" href="section_integrator.html" />
+
+    <!-- Generated with Sphinx 8.0.2 and Furo 2024.08.06 -->
+        <title>Constitutive laws - StructuralCodes documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=354aac6f" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=302659d7" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=eda8dd78" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f8f8f8;
+  --color-code-foreground: black;
+  --color-caption-text: #666666;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-caption-text: #A1A1A1;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-caption-text: #A1A1A1;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc">
+<label class="overlay sidebar-overlay" for="__navigation">
+  <div class="visually-hidden">Hide navigation sidebar</div>
+</label>
+<label class="overlay toc-overlay" for="__toc">
+  <div class="visually-hidden">Hide table of contents sidebar</div>
+</label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <div class="visually-hidden">Toggle site navigation sidebar</div>
+        <i class="icon"><svg><use href="#svg-menu"></use></svg></i>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">StructuralCodes documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle">
+          <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <div class="visually-hidden">Toggle table of contents sidebar</div>
+        <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../_static/structuralcodeslogo-300.png" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../_static/structuralcodeslogo-300.png" alt="Dark Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">StructuralCodes documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Content</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart/index.html">Quickstart</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../usage/index.html">Usage guide</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><div class="visually-hidden">Toggle navigation of Usage guide</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../usage/materials/index.html">Materials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../usage/geometries/index.html">Geometries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../usage/sections/index.html">Sections</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../api/index.html">API reference</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><div class="visually-hidden">Toggle navigation of API reference</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../api/library_structure.html">Library structure</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/codes/index.html">Design codes</a><input class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><div class="visually-hidden">Toggle navigation of Design codes</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/codes/general.html">General functions</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/codes/ec2_2004/index.html">Eurocode 2 (2004)</a><input class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><div class="visually-hidden">Toggle navigation of Eurocode 2 (2004)</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/codes/ec2_2004/material_concrete.html">Material properties for concrete</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/codes/ec2_2004/material_reinforcement.html">Material properties for reinforcement steel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/codes/ec2_2004/shear.html">Shear capacity</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/codes/ec2_2004/cracks.html">Crack width calculation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/codes/ec2_2004/creep_shrinkage.html">Creep and shrinkage</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/codes/ec2_2023/index.html">Eurocode 2 (2023)</a><input class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><div class="visually-hidden">Toggle navigation of Eurocode 2 (2023)</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/codes/ec2_2023/material_concrete.html">Material properties for concrete</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/codes/ec2_2023/material_reinforcement.html">Material properties for reinforcement steel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/codes/ec2_2023/cracks.html">Crack width calculation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/codes/ec2_2023/deflections.html">Deflection calculation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/codes/ec2_2023/creep_shrinkage.html">Creep and shrinkage</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/codes/mc2010/index.html">fib Model Code 2010</a><input class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><div class="visually-hidden">Toggle navigation of fib Model Code 2010</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/codes/mc2010/material_concrete.html">Material properties for concrete</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/codes/mc2010/material_reinforcement.html">Material properties for reinforcement steel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/codes/mc2010/shear.html">Shear, punching and torsion</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/codes/mc2010/creep_shrinkage.html">Creep and shrinkage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/codes/mc2010/bond_reinforcement.html">Bond of embedded steel reinforcement</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/materials/index.html">Materials</a><input class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><div class="visually-hidden">Toggle navigation of Materials</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/materials/basic_materials.html">Basic materials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/materials/concretes.html">Concrete materials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/materials/reinforcement_steels.html">Reinforcement steel materials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/materials/constitutive_laws.html">Constitutive laws</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/materials/base_materials.html">Base material classes</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/geometry/index.html">Geometry</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><div class="visually-hidden">Toggle navigation of Geometry</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/geometry/geometry_creation.html">Geometry creation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/geometry/profiles.html">Profiles</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/sections/index.html">Sections</a><input class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><div class="visually-hidden">Toggle navigation of Sections</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/sections/section_creation.html">Section creation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/sections/section_integrator.html">Section integrator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/sections/section_calculator.html">Section calculator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/sections/misc_functions.html">Miscellaneous functions</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">Theory reference</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><div class="visually-hidden">Toggle navigation of Theory reference</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="crs.html">Coordinate system and sign convention</a></li>
+<li class="toctree-l2"><a class="reference internal" href="section_calculator.html">Section calculator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="section_integrator.html">Section integrators</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Constitutive laws</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../versioning/index.html">Versioning</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/fib-international/structuralcodes/blob/main/docs/theory/constitutive_laws.md?plain=true" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/fib-international/structuralcodes/edit/main/docs/theory/constitutive_laws.md" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle">
+              <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <div class="visually-hidden">Toggle table of contents sidebar</div>
+            <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section class="tex2jax_ignore mathjax_ignore" id="constitutive-laws">
+<span id="theory-constitutive-laws"></span><h1>Constitutive laws<a class="headerlink" href="#constitutive-laws" title="Link to this heading">¶</a></h1>
+<section id="general-concept">
+<h2>General concept<a class="headerlink" href="#general-concept" title="Link to this heading">¶</a></h2>
+<p>A uniaxial constitutive law in StructuralCodes gives the stress <span class="math notranslate nohighlight">\(\sigma\)</span> for a given strain <span class="math notranslate nohighlight">\(\varepsilon\)</span>. Following the <a class="reference internal" href="crs.html#theory-sign-convention"><span class="std std-ref">sign convention</span></a>, stress and strain are positive in tension and negative in compression.</p>
+<div class="math-wrapper docutils container" id="equation-eq-constitutive-stress">
+<div class="math notranslate nohighlight" id="equation-eq-constitutive-stress">
+<span class="eqno">(1)<a class="headerlink" href="#equation-eq-constitutive-stress" title="Link to this equation">¶</a></span>\[\sigma(\varepsilon) = f(\varepsilon)\]</div>
+</div>
+<p>The tangent modulus <span class="math notranslate nohighlight">\(E_{\mathrm{t}}\)</span> is the slope of the stress–strain curve on a differentiable branch.</p>
+<div class="math-wrapper docutils container" id="equation-eq-constitutive-tangent">
+<div class="math notranslate nohighlight" id="equation-eq-constitutive-tangent">
+<span class="eqno">(2)<a class="headerlink" href="#equation-eq-constitutive-tangent" title="Link to this equation">¶</a></span>\[E_{\mathrm{t}}(\varepsilon) = \frac{\mathrm{d}\sigma}{\mathrm{d}\varepsilon}.\]</div>
+</div>
+<p>The secant modulus <span class="math notranslate nohighlight">\(E_{\mathrm{s}}\)</span> is obtained by dividing the stress by the strain. At zero strain, the implementation returns the tangent as the secant modulus.</p>
+<div class="math-wrapper docutils container" id="equation-eq-constitutive-moduli">
+<div class="math notranslate nohighlight" id="equation-eq-constitutive-moduli">
+<span class="eqno">(3)<a class="headerlink" href="#equation-eq-constitutive-moduli" title="Link to this equation">¶</a></span>\[\begin{split}E_{\mathrm{s}}(\varepsilon) =
+\begin{cases}
+\sigma(\varepsilon)/\varepsilon, &amp; \varepsilon \ne 0, \\
+E_{\mathrm{t}}(0), &amp; \varepsilon = 0.
+\end{cases}\end{split}\]</div>
+</div>
+<p>At a branch junction, the value returned by the tangent method follows the convention of the individual law. Some laws also snap strains close to a reported ultimate strain to that limit before evaluating the response.</p>
+<p>The laws below implement the common uniaxial interface, which can also be used to introduce new laws. See the <a class="reference internal" href="../api/materials/constitutive_laws.html#api-constitutive-laws"><span class="std std-ref">constitutive laws API</span></a> for the class interfaces.</p>
+</section>
+<section id="linear-elastic">
+<span id="theory-constitutive-elastic"></span><h2>Linear elastic<a class="headerlink" href="#linear-elastic" title="Link to this heading">¶</a></h2>
+<p>The <a class="reference internal" href="../api/materials/constitutive_laws.html#structuralcodes.materials.constitutive_laws.Elastic" title="structuralcodes.materials.constitutive_laws.Elastic"><code class="xref py py-class docutils literal notranslate"><span class="pre">Elastic</span></code></a> law has a constant elastic modulus <span class="math notranslate nohighlight">\(E\)</span> in tension and compression.</p>
+<div class="math-wrapper docutils container" id="equation-eq-constitutive-elastic">
+<div class="math notranslate nohighlight" id="equation-eq-constitutive-elastic">
+<span class="eqno">(4)<a class="headerlink" href="#equation-eq-constitutive-elastic" title="Link to this equation">¶</a></span>\[\sigma(\varepsilon) = E\varepsilon.\]</div>
+</div>
+<div class="math-wrapper docutils container" id="equation-eq-constitutive-elastic-tangent">
+<div class="math notranslate nohighlight" id="equation-eq-constitutive-elastic-tangent">
+<span class="eqno">(5)<a class="headerlink" href="#equation-eq-constitutive-elastic-tangent" title="Link to this equation">¶</a></span>\[E_{\mathrm{t}}(\varepsilon) = E.\]</div>
+</div>
+<p>Ultimate strains can be specified for section calculations. The stress–strain curve extends linearly through these limits.</p>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils" id="figure-theory-law-elastic">
+<div class="sd-row docutils">
+<div class="sd-col sd-d-flex-column caption-text sd-text-center docutils">
+<img alt="Linear elastic response in compression and tension." class="only-light align-center" src="../_images/Figure_law_elastic_light.png" />
+<img alt="Linear elastic response in compression and tension." class="only-dark align-center" src="../_images/Figure_law_elastic_dark.png" />
+<p>Linear elastic response in compression and tension with <span class="math notranslate nohighlight">\(E=200\,\mathrm{GPa}\)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="elastic-plastic">
+<span id="theory-constitutive-elastic-plastic"></span><h2>Elastic-plastic<a class="headerlink" href="#elastic-plastic" title="Link to this heading">¶</a></h2>
+<p>The <a class="reference internal" href="../api/materials/constitutive_laws.html#structuralcodes.materials.constitutive_laws.ElasticPlastic" title="structuralcodes.materials.constitutive_laws.ElasticPlastic"><code class="xref py py-class docutils literal notranslate"><span class="pre">ElasticPlastic</span></code></a> law is symmetric in tension and compression. The initial slope is the elastic modulus <span class="math notranslate nohighlight">\(E\)</span>. Yielding starts at the strain magnitude <span class="math notranslate nohighlight">\(\varepsilon_y=f_y/E\)</span>, where <span class="math notranslate nohighlight">\(f_y\)</span> is the yield strength. The post-yield slope is the hardening modulus <span class="math notranslate nohighlight">\(E_h\)</span>. In the stress function below, <span class="math notranslate nohighlight">\(\varepsilon_u\)</span> is the specified ultimate strain magnitude, or <span class="math notranslate nohighlight">\(\infty\)</span> if <code class="docutils literal notranslate"><span class="pre">eps_su</span></code> is omitted.</p>
+<div class="math-wrapper docutils container" id="equation-eq-constitutive-elastic-plastic">
+<div class="math notranslate nohighlight" id="equation-eq-constitutive-elastic-plastic">
+<span class="eqno">(6)<a class="headerlink" href="#equation-eq-constitutive-elastic-plastic" title="Link to this equation">¶</a></span>\[\begin{split}\sigma(\varepsilon) =
+\begin{cases}
+E\varepsilon, &amp; |\varepsilon| \le \varepsilon_y, \\
+\operatorname{sgn}(\varepsilon)
+\bigl[f_y + E_h(|\varepsilon|-\varepsilon_y)\bigr],
+&amp; \varepsilon_y &lt; |\varepsilon| \le \varepsilon_u, \\
+0, &amp; |\varepsilon| &gt; \varepsilon_u.
+\end{cases}\end{split}\]</div>
+</div>
+<p>The tangent is <span class="math notranslate nohighlight">\(E\)</span> up to and including yield, <span class="math notranslate nohighlight">\(E_h\)</span> after yield up to and including the ultimate strain, and zero beyond it. With <span class="math notranslate nohighlight">\(E_h=0\)</span>, the law is elastic-perfectly plastic. When <code class="docutils literal notranslate"><span class="pre">eps_su</span></code> is omitted, the law reports <span class="math notranslate nohighlight">\(\pm 2\varepsilon_y\)</span> as the ultimate strains for section calculations.</p>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils" id="figure-theory-law-elastic-plastic">
+<div class="sd-row docutils">
+<div class="sd-col sd-d-flex-column caption-text sd-text-center docutils">
+<img alt="Elastic-plastic response with linear hardening and with perfect plasticity." class="only-light align-center" src="../_images/Figure_law_elastic_plastic_light.png" />
+<img alt="Elastic-plastic response with linear hardening and with perfect plasticity." class="only-dark align-center" src="../_images/Figure_law_elastic_plastic_dark.png" />
+<p>Elastic-plastic response with <span class="math notranslate nohighlight">\(E=200\,\mathrm{GPa}\)</span>, <span class="math notranslate nohighlight">\(f_y=450\,\mathrm{MPa}\)</span>, and <span class="math notranslate nohighlight">\(\varepsilon_u=0.01\)</span> for both curves. The hardening modulus is <span class="math notranslate nohighlight">\(E_h\approx12.90\,\mathrm{GPa}\)</span> for the linear hardening curve, giving <span class="math notranslate nohighlight">\(\sigma(\varepsilon_u)=550\,\mathrm{MPa}\)</span>, and <span class="math notranslate nohighlight">\(E_h=0\)</span> for the perfectly-plastic curve.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="bilinear-compression">
+<span id="theory-constitutive-bilinear-compression"></span><h2>Bilinear compression<a class="headerlink" href="#bilinear-compression" title="Link to this heading">¶</a></h2>
+<p>The <a class="reference internal" href="../api/materials/constitutive_laws.html#structuralcodes.materials.constitutive_laws.BilinearCompression" title="structuralcodes.materials.constitutive_laws.BilinearCompression"><code class="xref py py-class docutils literal notranslate"><span class="pre">BilinearCompression</span></code></a> law is elastic-perfectly plastic in compression. With the signed compressive strength <span class="math notranslate nohighlight">\(f_c&lt;0\)</span>, the strain at the start of the plateau <span class="math notranslate nohighlight">\(\varepsilon_c&lt;0\)</span>, and the ultimate strain <span class="math notranslate nohighlight">\(\varepsilon_{cu}\le\varepsilon_c\)</span>, the elastic modulus is <span class="math notranslate nohighlight">\(E_c=f_c/\varepsilon_c\)</span>.</p>
+<div class="math-wrapper docutils container" id="equation-eq-constitutive-bilinear-compression">
+<div class="math notranslate nohighlight" id="equation-eq-constitutive-bilinear-compression">
+<span class="eqno">(7)<a class="headerlink" href="#equation-eq-constitutive-bilinear-compression" title="Link to this equation">¶</a></span>\[\begin{split}\sigma(\varepsilon) =
+\begin{cases}
+E_c\varepsilon, &amp; \varepsilon_c &lt; \varepsilon \le 0, \\
+f_c, &amp; \varepsilon_{cu} \le \varepsilon \le \varepsilon_c, \\
+0, &amp; \text{otherwise}.
+\end{cases}\end{split}\]</div>
+</div>
+<p>Within the elastic branch the tangent is <span class="math notranslate nohighlight">\(E_c\)</span>. It is zero on the plateau, in tension, and beyond the ultimate strain. At the branch endpoints, a scalar call returns the elastic tangent at zero and zero at <span class="math notranslate nohighlight">\(\varepsilon_c\)</span>. An array call returns zero at zero strain and the elastic tangent at <span class="math notranslate nohighlight">\(\varepsilon_c\)</span>.</p>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils" id="figure-theory-law-bilinear-compression">
+<div class="sd-row docutils">
+<div class="sd-col sd-d-flex-column caption-text sd-text-center docutils">
+<img alt="Linear compression branch followed by a constant-stress plateau." class="only-light align-center" src="../_images/Figure_law_bilinear_compression_light.png" />
+<img alt="Linear compression branch followed by a constant-stress plateau." class="only-dark align-center" src="../_images/Figure_law_bilinear_compression_dark.png" />
+<p>Bilinear compression with <span class="math notranslate nohighlight">\(f_c=-30\,\mathrm{MPa}\)</span>, <span class="math notranslate nohighlight">\(\varepsilon_c=-0.0018\)</span>, and <span class="math notranslate nohighlight">\(\varepsilon_{cu}=-0.0035\)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="parabola-rectangle">
+<span id="theory-constitutive-parabola-rectangle"></span><h2>Parabola-rectangle<a class="headerlink" href="#parabola-rectangle" title="Link to this heading">¶</a></h2>
+<p>The <a class="reference internal" href="../api/materials/constitutive_laws.html#structuralcodes.materials.constitutive_laws.ParabolaRectangle" title="structuralcodes.materials.constitutive_laws.ParabolaRectangle"><code class="xref py py-class docutils literal notranslate"><span class="pre">ParabolaRectangle</span></code></a> law uses a power function from zero strain to the peak strain <span class="math notranslate nohighlight">\(\varepsilon_0&lt;0\)</span>, followed by a plateau at the signed compressive strength <span class="math notranslate nohighlight">\(f_c&lt;0\)</span> down to the ultimate strain <span class="math notranslate nohighlight">\(\varepsilon_u\le\varepsilon_0\)</span>. The exponent <span class="math notranslate nohighlight">\(n\)</span> defaults to <span class="math notranslate nohighlight">\(2\)</span>, which gives a parabola.</p>
+<div class="math-wrapper docutils container" id="equation-eq-constitutive-parabola-rectangle">
+<div class="math notranslate nohighlight" id="equation-eq-constitutive-parabola-rectangle">
+<span class="eqno">(8)<a class="headerlink" href="#equation-eq-constitutive-parabola-rectangle" title="Link to this equation">¶</a></span>\[\begin{split}\sigma(\varepsilon) =
+\begin{cases}
+f_c\bigl[1-(1-\varepsilon/\varepsilon_0)^n\bigr],
+&amp; \varepsilon_0 \le \varepsilon \le 0, \\
+f_c, &amp; \varepsilon_u \le \varepsilon &lt; \varepsilon_0, \\
+0, &amp; \text{otherwise}.
+\end{cases}\end{split}\]</div>
+</div>
+<p>On the first branch, the tangent is</p>
+<div class="math-wrapper docutils container" id="equation-eq-constitutive-parabola-rectangle-tangent">
+<div class="math notranslate nohighlight" id="equation-eq-constitutive-parabola-rectangle-tangent">
+<span class="eqno">(9)<a class="headerlink" href="#equation-eq-constitutive-parabola-rectangle-tangent" title="Link to this equation">¶</a></span>\[E_{\mathrm{t}}(\varepsilon)
+= \frac{n f_c}{\varepsilon_0}(1-\varepsilon/\varepsilon_0)^{n-1},
+\qquad \varepsilon_0 \le \varepsilon \le 0.\]</div>
+</div>
+<p>The tangent is zero elsewhere.</p>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils" id="figure-theory-law-parabola-rectangle">
+<div class="sd-row docutils">
+<div class="sd-col sd-d-flex-column caption-text sd-text-center docutils">
+<img alt="Parabola-rectangle response with exponent 2." class="only-light align-center" src="../_images/Figure_law_parabola_rectangle_light.png" />
+<img alt="Parabola-rectangle response with exponent 2." class="only-dark align-center" src="../_images/Figure_law_parabola_rectangle_dark.png" />
+<p>Parabola-rectangle response with <span class="math notranslate nohighlight">\(f_c=-30\,\mathrm{MPa}\)</span>, <span class="math notranslate nohighlight">\(\varepsilon_0=-0.002\)</span>, <span class="math notranslate nohighlight">\(\varepsilon_u=-0.0035\)</span>, and <span class="math notranslate nohighlight">\(n=2\)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="sargin">
+<span id="theory-constitutive-sargin"></span><h2>Sargin<a class="headerlink" href="#sargin" title="Link to this heading">¶</a></h2>
+<p>The <a class="reference internal" href="../api/materials/constitutive_laws.html#structuralcodes.materials.constitutive_laws.Sargin" title="structuralcodes.materials.constitutive_laws.Sargin"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sargin</span></code></a> law uses a rational function for the ascending and descending branches of the concrete compression curve.<a class="footnote-reference brackets" href="#sargin-1971" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> Let <span class="math notranslate nohighlight">\(f_c&lt;0\)</span> be the signed compressive strength, <span class="math notranslate nohighlight">\(\varepsilon_{c1}&lt;0\)</span> the strain at peak stress, <span class="math notranslate nohighlight">\(\varepsilon_{cu1}\le\varepsilon_{c1}\)</span> the ultimate strain, and <span class="math notranslate nohighlight">\(k\)</span> the parameter controlling the shape of the curve. With <span class="math notranslate nohighlight">\(\eta=\varepsilon/\varepsilon_{c1}\)</span>, the stress and tangent below apply over <span class="math notranslate nohighlight">\(\varepsilon_{cu1} \le \varepsilon \le 0\)</span>.</p>
+<div class="math-wrapper docutils container" id="equation-eq-constitutive-sargin">
+<div class="math notranslate nohighlight" id="equation-eq-constitutive-sargin">
+<span class="eqno">(10)<a class="headerlink" href="#equation-eq-constitutive-sargin" title="Link to this equation">¶</a></span>\[\sigma(\varepsilon)
+= f_c\frac{k\eta-\eta^2}{1+(k-2)\eta}.\]</div>
+</div>
+<div class="math-wrapper docutils container" id="equation-eq-constitutive-sargin-tangent">
+<div class="math notranslate nohighlight" id="equation-eq-constitutive-sargin-tangent">
+<span class="eqno">(11)<a class="headerlink" href="#equation-eq-constitutive-sargin-tangent" title="Link to this equation">¶</a></span>\[E_{\mathrm{t}}(\varepsilon)
+= \frac{f_c}{\varepsilon_{c1}}
+  \frac{k-2\eta+(2-k)\eta^2}{[1+(k-2)\eta]^2}.\]</div>
+</div>
+<p>The initial tangent is <span class="math notranslate nohighlight">\(k f_c/\varepsilon_{c1}\)</span>, and <span class="math notranslate nohighlight">\(\eta=1\)</span> gives the peak compressive stress <span class="math notranslate nohighlight">\(f_c\)</span>. The stress and tangent are zero in tension and beyond <span class="math notranslate nohighlight">\(\varepsilon_{cu1}\)</span> in compression.</p>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils" id="figure-theory-law-sargin">
+<div class="sd-row docutils">
+<div class="sd-col sd-d-flex-column caption-text sd-text-center docutils">
+<img alt="Sargin compression curve with ascending and descending branches." class="only-light align-center" src="../_images/Figure_law_sargin_light.png" />
+<img alt="Sargin compression curve with ascending and descending branches." class="only-dark align-center" src="../_images/Figure_law_sargin_dark.png" />
+<p>Sargin compression curve with <span class="math notranslate nohighlight">\(f_c=-30\,\mathrm{MPa}\)</span>, <span class="math notranslate nohighlight">\(\varepsilon_{c1}=-0.0023\)</span>, <span class="math notranslate nohighlight">\(\varepsilon_{cu1}=-0.0035\)</span>, and <span class="math notranslate nohighlight">\(k=2.04\)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="popovics">
+<span id="theory-constitutive-popovics"></span><h2>Popovics<a class="headerlink" href="#popovics" title="Link to this heading">¶</a></h2>
+<p>The <a class="reference internal" href="../api/materials/constitutive_laws.html#structuralcodes.materials.constitutive_laws.Popovics" title="structuralcodes.materials.constitutive_laws.Popovics"><code class="xref py py-class docutils literal notranslate"><span class="pre">Popovics</span></code></a> law describes the concrete compression curve in terms of the signed compressive strength <span class="math notranslate nohighlight">\(f_c&lt;0\)</span>, the peak strain <span class="math notranslate nohighlight">\(\varepsilon_c&lt;0\)</span>, and the initial modulus <span class="math notranslate nohighlight">\(E_c\)</span>.<a class="footnote-reference brackets" href="#popovics-1973" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a> The secant modulus at the peak, <span class="math notranslate nohighlight">\(E_{\mathrm{p}}=f_c/\varepsilon_c\)</span>, defines the shape parameter <span class="math notranslate nohighlight">\(n\)</span>.</p>
+<div class="math-wrapper docutils container" id="equation-eq-constitutive-popovics-parameters">
+<div class="math notranslate nohighlight" id="equation-eq-constitutive-popovics-parameters">
+<span class="eqno">(12)<a class="headerlink" href="#equation-eq-constitutive-popovics-parameters" title="Link to this equation">¶</a></span>\[\eta = \frac{\varepsilon}{\varepsilon_c},
+\qquad
+n = \frac{E_c}{E_c-E_{\mathrm{p}}}.\]</div>
+</div>
+<p>The stress and tangent below apply on the compression branch <span class="math notranslate nohighlight">\(\varepsilon_{cu}\le\varepsilon\le 0\)</span>, where <span class="math notranslate nohighlight">\(\varepsilon_{cu}\le\varepsilon_c\)</span> is the ultimate strain.</p>
+<div class="math-wrapper docutils container" id="equation-eq-constitutive-popovics">
+<div class="math notranslate nohighlight" id="equation-eq-constitutive-popovics">
+<span class="eqno">(13)<a class="headerlink" href="#equation-eq-constitutive-popovics" title="Link to this equation">¶</a></span>\[\sigma(\varepsilon)
+= f_c\frac{n\eta}{n-1+\eta^n}.\]</div>
+</div>
+<div class="math-wrapper docutils container" id="equation-eq-constitutive-popovics-tangent">
+<div class="math notranslate nohighlight" id="equation-eq-constitutive-popovics-tangent">
+<span class="eqno">(14)<a class="headerlink" href="#equation-eq-constitutive-popovics-tangent" title="Link to this equation">¶</a></span>\[E_{\mathrm{t}}(\varepsilon)
+= \frac{f_c}{\varepsilon_c}
+  \frac{n(n-1)(1-\eta^n)}{(n-1+\eta^n)^2}.\]</div>
+</div>
+<p>The stress and tangent are zero in tension and beyond <span class="math notranslate nohighlight">\(\varepsilon_{cu}\)</span> in compression. If <span class="math notranslate nohighlight">\(E_c\)</span> is omitted, the implementation uses the relation <span class="math notranslate nohighlight">\(E_c=5000\sqrt{|f_c|}\)</span> from Mander et al. <a class="footnote-reference brackets" href="#mander-1988" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>, with <span class="math notranslate nohighlight">\(f_c\)</span> and <span class="math notranslate nohighlight">\(E_c\)</span> expressed in MPa.</p>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils" id="figure-theory-law-popovics">
+<div class="sd-row docutils">
+<div class="sd-col sd-d-flex-column caption-text sd-text-center docutils">
+<img alt="Popovics compression curve with ascending and descending branches." class="only-light align-center" src="../_images/Figure_law_popovics_light.png" />
+<img alt="Popovics compression curve with ascending and descending branches." class="only-dark align-center" src="../_images/Figure_law_popovics_dark.png" />
+<p>Popovics compression curve with <span class="math notranslate nohighlight">\(f_c=-30\,\mathrm{MPa}\)</span>, <span class="math notranslate nohighlight">\(\varepsilon_c=-0.002\)</span>, and <span class="math notranslate nohighlight">\(\varepsilon_{cu}=-0.0035\)</span>. The default relation gives <span class="math notranslate nohighlight">\(E_c\approx27.39\,\mathrm{GPa}\)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="user-defined">
+<span id="theory-constitutive-user-defined"></span><h2>User defined<a class="headerlink" href="#user-defined" title="Link to this heading">¶</a></h2>
+<p>The <a class="reference internal" href="../api/materials/constitutive_laws.html#structuralcodes.materials.constitutive_laws.UserDefined" title="structuralcodes.materials.constitutive_laws.UserDefined"><code class="xref py py-class docutils literal notranslate"><span class="pre">UserDefined</span></code></a> law interpolates a series of stress–strain points <span class="math notranslate nohighlight">\((\varepsilon_i,\sigma_i)\)</span> ordered by increasing strain. For a curve supplied from the origin into tension, the implementation reflects those points through the origin to construct the compression branch.</p>
+<div class="math-wrapper docutils container" id="equation-eq-constitutive-user-defined">
+<div class="math notranslate nohighlight" id="equation-eq-constitutive-user-defined">
+<span class="eqno">(15)<a class="headerlink" href="#equation-eq-constitutive-user-defined" title="Link to this equation">¶</a></span>\[\begin{split}\begin{aligned}
+m_i &amp;= \frac{\sigma_{i+1}-\sigma_i}{\varepsilon_{i+1}-\varepsilon_i}, \\
+\sigma(\varepsilon) &amp;= \sigma_i + m_i(\varepsilon-\varepsilon_i),
+\qquad \varepsilon_i \le \varepsilon \le \varepsilon_{i+1}.
+\end{aligned}\end{split}\]</div>
+</div>
+<p>The tangent is the segment slope <span class="math notranslate nohighlight">\(m_i\)</span>. At an interior point it is the slope of the segment on the lower-strain side. At the first and last interpolation points, the tangent is taken from the adjacent segment.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">flag</span></code> parameter controls the response beyond the original endpoints. For an end segment, let <span class="math notranslate nohighlight">\((\varepsilon_b,\sigma_b)\)</span> be the corresponding endpoint and <span class="math notranslate nohighlight">\(m_b\)</span> the slope of the adjacent segment.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">flag</span></code></p></th>
+<th class="head"><p>Stress beyond the endpoint</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">0</span></code> (default)</p></td>
+<td><p>Zero</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\sigma_b\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\sigma_b + m_b(\varepsilon-\varepsilon_b)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">3</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\sigma_b + (\sigma_b/\varepsilon_b)(\varepsilon-\varepsilon_b)\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For flags <code class="docutils literal notranslate"><span class="pre">1</span></code>–<code class="docutils literal notranslate"><span class="pre">3</span></code>, the added segment at each end runs to <span class="math notranslate nohighlight">\(100\varepsilon_b\)</span>. Beyond the resulting interpolation range, both stress and tangent are zero. The reported ultimate strains are the original endpoints by default and can be set independently using <code class="docutils literal notranslate"><span class="pre">eps_u</span></code> initializing the object.</p>
+<p>The example below uses a smaller positive slope beyond the first change in stiffness on each side of the origin. The stress magnitude therefore continues to increase with strain magnitude in both compression and tension. All four flags give the same curve between the supplied endpoints. Their differences appear in the extensions.</p>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils" id="figure-theory-law-user-defined">
+<div class="sd-row docutils">
+<div class="sd-col sd-d-flex-column caption-text sd-text-center docutils">
+<img alt="A piecewise linear curve with hardening in compression and tension. The four flags give zero stress, constant stress, last tangent, or last secant beyond each endpoint." class="only-light align-center" src="../_images/Figure_law_user_defined_light.png" />
+<img alt="A piecewise linear curve with hardening in compression and tension. The four flags give zero stress, constant stress, last tangent, or last secant beyond each endpoint." class="only-dark align-center" src="../_images/Figure_law_user_defined_dark.png" />
+<p>Hardening in compression and tension with strain–stress points <span class="math notranslate nohighlight">\((-0.004,-36)\)</span>, <span class="math notranslate nohighlight">\((-0.002,-30)\)</span>, <span class="math notranslate nohighlight">\((0,0)\)</span>, <span class="math notranslate nohighlight">\((0.0015,24)\)</span>, and <span class="math notranslate nohighlight">\((0.0035,32)\)</span>, with stress in MPa. The four <code class="docutils literal notranslate"><span class="pre">flag</span></code> settings control the extensions beyond the first and last points.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="initial-strain">
+<span id="theory-constitutive-initial-strain"></span><h2>Initial strain<a class="headerlink" href="#initial-strain" title="Link to this heading">¶</a></h2>
+<p>The <a class="reference internal" href="../api/materials/constitutive_laws.html#structuralcodes.materials.constitutive_laws.InitialStrain" title="structuralcodes.materials.constitutive_laws.InitialStrain"><code class="xref py py-class docutils literal notranslate"><span class="pre">InitialStrain</span></code></a> law wraps an existing law and assigns an initial strain <span class="math notranslate nohighlight">\(\varepsilon_{\mathrm{init}}\)</span>. When strain compatibility is enforced, the wrapped law is evaluated at the sum of the imposed strain and the initial strain.</p>
+<div class="math-wrapper docutils container" id="equation-eq-constitutive-initial-strain">
+<div class="math notranslate nohighlight" id="equation-eq-constitutive-initial-strain">
+<span class="eqno">(16)<a class="headerlink" href="#equation-eq-constitutive-initial-strain" title="Link to this equation">¶</a></span>\[\sigma(\varepsilon)
+= \sigma_{\mathrm{w}}(\varepsilon+\varepsilon_{\mathrm{init}}).\]</div>
+</div>
+<div class="math-wrapper docutils container" id="equation-eq-constitutive-initial-strain-tangent">
+<div class="math notranslate nohighlight" id="equation-eq-constitutive-initial-strain-tangent">
+<span class="eqno">(17)<a class="headerlink" href="#equation-eq-constitutive-initial-strain-tangent" title="Link to this equation">¶</a></span>\[E_{\mathrm{t}}(\varepsilon)
+= E_{\mathrm{t,w}}(\varepsilon+\varepsilon_{\mathrm{init}}).\]</div>
+</div>
+<p>With strain compatibility released, as for an unbonded tendon, the pointwise stress remains at its initial value <span class="math notranslate nohighlight">\(\sigma_{\mathrm{w}}(\varepsilon_{\mathrm{init}})\)</span>. The tangent method returns <span class="math notranslate nohighlight">\(10^{-6}E_{\mathrm{t,w}}(0)\)</span> in this case. Both reported ultimate strains of the wrapped law are shifted by <span class="math notranslate nohighlight">\(-\varepsilon_{\mathrm{init}}\)</span>.</p>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils" id="figure-theory-law-initial-strain">
+<div class="sd-row docutils">
+<div class="sd-col sd-d-flex-column caption-text sd-text-center docutils">
+<img alt="An elastic law with a positive initial strain, with strain compatibility enforced and released." class="only-light align-center" src="../_images/Figure_law_initial_strain_light.png" />
+<img alt="An elastic law with a positive initial strain, with strain compatibility enforced and released." class="only-dark align-center" src="../_images/Figure_law_initial_strain_dark.png" />
+<p>Linear elastic law with <span class="math notranslate nohighlight">\(E=200\,\mathrm{GPa}\)</span> and initial strain <span class="math notranslate nohighlight">\(\varepsilon_{\mathrm{init}}=0.0015\)</span>. The two initial-strain curves show the response with strain compatibility enforced and released.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="elastic-fragile-tension">
+<span id="theory-constitutive-elastic-fragile-tension"></span><h2>Elastic-fragile tension<a class="headerlink" href="#elastic-fragile-tension" title="Link to this heading">¶</a></h2>
+<p>The <a class="reference internal" href="../api/materials/constitutive_laws.html#structuralcodes.materials.constitutive_laws.ElasticFragileTension" title="structuralcodes.materials.constitutive_laws.ElasticFragileTension"><code class="xref py py-class docutils literal notranslate"><span class="pre">ElasticFragileTension</span></code></a> law represents the tensile response of concrete up to cracking. The tensile strength <span class="math notranslate nohighlight">\(f_{ct}\)</span> and the elastic modulus <span class="math notranslate nohighlight">\(E_c\)</span> define the cracking strain <span class="math notranslate nohighlight">\(\varepsilon_{ct}=f_{ct}/E_c\)</span>.</p>
+<div class="math-wrapper docutils container" id="equation-eq-constitutive-elastic-fragile-tension">
+<div class="math notranslate nohighlight" id="equation-eq-constitutive-elastic-fragile-tension">
+<span class="eqno">(18)<a class="headerlink" href="#equation-eq-constitutive-elastic-fragile-tension" title="Link to this equation">¶</a></span>\[\begin{split}\sigma(\varepsilon) =
+\begin{cases}
+E_c\varepsilon, &amp; 0 &lt; \varepsilon \le \varepsilon_{ct}, \\
+0, &amp; \text{otherwise}.
+\end{cases}\end{split}\]</div>
+</div>
+<div class="math-wrapper docutils container" id="equation-eq-constitutive-elastic-fragile-tension-tangent">
+<div class="math notranslate nohighlight" id="equation-eq-constitutive-elastic-fragile-tension-tangent">
+<span class="eqno">(19)<a class="headerlink" href="#equation-eq-constitutive-elastic-fragile-tension-tangent" title="Link to this equation">¶</a></span>\[\begin{split}E_{\mathrm{t}}(\varepsilon) =
+\begin{cases}
+E_c, &amp; 0 &lt; \varepsilon \le \varepsilon_{ct}, \\
+0, &amp; \text{otherwise}.
+\end{cases}\end{split}\]</div>
+</div>
+<p>The stress reaches <span class="math notranslate nohighlight">\(f_{ct}\)</span> at <span class="math notranslate nohighlight">\(\varepsilon_{ct}\)</span> and drops to zero immediately beyond it. Both stress and tangent are zero at the origin and in compression. A concrete compression law can be added using the <a class="reference internal" href="#theory-constitutive-parallel"><span class="std std-ref">parallel law</span></a>.</p>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils" id="figure-theory-law-elastic-fragile-tension">
+<div class="sd-row docutils">
+<div class="sd-col sd-d-flex-column caption-text sd-text-center docutils">
+<img alt="Elastic response in tension up to cracking. The open marker shows the zero-stress limit immediately after cracking." class="only-light align-center" src="../_images/Figure_law_elastic_fragile_tension_light.png" />
+<img alt="Elastic response in tension up to cracking. The open marker shows the zero-stress limit immediately after cracking." class="only-dark align-center" src="../_images/Figure_law_elastic_fragile_tension_dark.png" />
+<p>Elastic response in tension with <span class="math notranslate nohighlight">\(E_c=30\,\mathrm{GPa}\)</span> and <span class="math notranslate nohighlight">\(f_{ct}=3\,\mathrm{MPa}\)</span>, giving <span class="math notranslate nohighlight">\(\varepsilon_{ct}=0.0001\)</span>. The open marker shows the zero-stress limit immediately after cracking.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="parallel">
+<span id="theory-constitutive-parallel"></span><h2>Parallel<a class="headerlink" href="#parallel" title="Link to this heading">¶</a></h2>
+<section id="general-concepts">
+<h3>General concepts<a class="headerlink" href="#general-concepts" title="Link to this heading">¶</a></h3>
+<p>Two springs attached to the same rigid bar undergo the same displacement <span class="math notranslate nohighlight">\(u\)</span>. Each spring develops a force proportional to its own stiffness, and the applied force <span class="math notranslate nohighlight">\(F\)</span> is the sum of the two spring forces.</p>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils" id="figure-theory-law-parallel-springs">
+<div class="sd-row docutils">
+<div class="sd-col sd-d-flex-column caption-text sd-text-center docutils">
+<img alt="Two springs share a fixed support and a rigid bar. The displacement arrow runs from the dashed initial bar position to the displaced bar. The force arrow starts at the displaced bar." class="only-light align-center" src="../_images/Figure_law_parallel_springs_light.png" />
+<img alt="Two springs share a fixed support and a rigid bar. The displacement arrow runs from the dashed initial bar position to the displaced bar. The force arrow starts at the displaced bar." class="only-dark align-center" src="../_images/Figure_law_parallel_springs_dark.png" />
+<p>Two springs in parallel carry the applied force <span class="math notranslate nohighlight">\(F\)</span> together. The displacement <span class="math notranslate nohighlight">\(u\)</span> is measured from the dashed initial position of the common bar to its displaced position.</p>
+</div>
+</div>
+</div>
+<div class="math-wrapper docutils container" id="equation-eq-constitutive-parallel-springs">
+<div class="math notranslate nohighlight" id="equation-eq-constitutive-parallel-springs">
+<span class="eqno">(20)<a class="headerlink" href="#equation-eq-constitutive-parallel-springs" title="Link to this equation">¶</a></span>\[F = F_1 + F_2 = K_1 u + K_2 u = (K_1+K_2)u,
+\qquad K_{\mathrm{eq}} = K_1+K_2.\]</div>
+</div>
+<p>The <a class="reference internal" href="../api/materials/constitutive_laws.html#structuralcodes.materials.constitutive_laws.Parallel" title="structuralcodes.materials.constitutive_laws.Parallel"><code class="xref py py-class docutils literal notranslate"><span class="pre">Parallel</span></code></a> law applies the same principle to uniaxial constitutive laws. It evaluates each component at the same strain <span class="math notranslate nohighlight">\(\varepsilon\)</span> and adds the stress and tangent contributions with weights <span class="math notranslate nohighlight">\(w_i\)</span>.</p>
+<div class="math-wrapper docutils container" id="equation-eq-constitutive-parallel">
+<div class="math notranslate nohighlight" id="equation-eq-constitutive-parallel">
+<span class="eqno">(21)<a class="headerlink" href="#equation-eq-constitutive-parallel" title="Link to this equation">¶</a></span>\[\sigma(\varepsilon) = \sum_{i=1}^{N} w_i \sigma_i(\varepsilon).\]</div>
+</div>
+<div class="math-wrapper docutils container" id="equation-eq-constitutive-parallel-tangent">
+<div class="math notranslate nohighlight" id="equation-eq-constitutive-parallel-tangent">
+<span class="eqno">(22)<a class="headerlink" href="#equation-eq-constitutive-parallel-tangent" title="Link to this equation">¶</a></span>\[E_{\mathrm{t}}(\varepsilon) = \sum_{i=1}^{N} w_i E_{\mathrm{t},i}(\varepsilon).\]</div>
+</div>
+<p>The weights default to <span class="math notranslate nohighlight">\(1\)</span>, which gives a direct sum of the component stresses and tangents. The implementation uses supplied weights as given. For a composite of perfectly bonded components with cross-sectional areas <span class="math notranslate nohighlight">\(A_i\)</span>, the total axial force is <span class="math notranslate nohighlight">\(\sum_i A_i \sigma_i\)</span>. To express that force as stress referred to an area <span class="math notranslate nohighlight">\(A_{\mathrm{ref}}\)</span>, set <span class="math notranslate nohighlight">\(w_i=A_i/A_{\mathrm{ref}}\)</span>. The weights sum to <span class="math notranslate nohighlight">\(1\)</span> when the reference area is the sum of the component areas.</p>
+<div class="admonition attention" id="attention-ultimate-strain-parallel">
+<p class="admonition-title">Attention</p>
+<p>Note that in the current implementation the ultimate strains of the parallel material are defined as the smallest lower ultimate strain and the largest upper ultimate strain among its components.</p>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils" id="figure-theory-law-parallel-ultimate-strain">
+<div class="sd-row docutils">
+<div class="sd-col sd-d-flex-column caption-text sd-text-center docutils">
+<img alt="Two tensile elastic-plastic curves and their equally weighted parallel curve, which drops at the first material's ultimate strain and reaches zero beyond the second." class="only-light align-center" src="../_images/Figure_law_parallel_ultimate_strain_light.png" />
+<img alt="Two tensile elastic-plastic curves and their equally weighted parallel curve, which drops at the first material's ultimate strain and reaches zero beyond the second." class="only-dark align-center" src="../_images/Figure_law_parallel_ultimate_strain_dark.png" />
+<p>The individual material curves are shown up to their respective ultimate strain.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="two-elastic-plastic-materials">
+<h3>Two elastic-plastic materials<a class="headerlink" href="#two-elastic-plastic-materials" title="Link to this heading">¶</a></h3>
+<p>Consider two <a class="reference internal" href="#theory-constitutive-elastic-plastic"><span class="std std-ref">elastic-plastic laws</span></a> at the same tensile strain, with the following properties.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Material</p></th>
+<th class="head text-right"><p>Elastic modulus <span class="math notranslate nohighlight">\(E\)</span> [GPa]</p></th>
+<th class="head text-right"><p>Yield strength <span class="math notranslate nohighlight">\(f_y\)</span> [MPa]</p></th>
+<th class="head text-right"><p>Hardening modulus <span class="math notranslate nohighlight">\(E_h\)</span> [GPa]</p></th>
+<th class="head text-right"><p>Yield strain <span class="math notranslate nohighlight">\(\varepsilon_y\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td class="text-right"><p>200</p></td>
+<td class="text-right"><p>300</p></td>
+<td class="text-right"><p>5</p></td>
+<td class="text-right"><p>0.0015</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td class="text-right"><p>100</p></td>
+<td class="text-right"><p>350</p></td>
+<td class="text-right"><p>15</p></td>
+<td class="text-right"><p>0.0035</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Material 1 yields first. Between the two yield strains, the combined tangent is <span class="math notranslate nohighlight">\(w_1 E_{h,1}+w_2 E_2\)</span> because material 1 is hardening while material 2 is still elastic. After both materials yield, the tangent is <span class="math notranslate nohighlight">\(w_1 E_{h,1}+w_2 E_{h,2}\)</span>. The weights change the combined slopes while the strain at which each component yields is set by its own law.</p>
+<p>For equal weights <span class="math notranslate nohighlight">\((0.50,0.50)\)</span>, the three successive tangent moduli are <span class="math notranslate nohighlight">\(150\)</span>, <span class="math notranslate nohighlight">\(52.5\)</span>, and <span class="math notranslate nohighlight">\(10\,\mathrm{GPa}\)</span>. With weights <span class="math notranslate nohighlight">\((0.75,0.25)\)</span>, they are <span class="math notranslate nohighlight">\(175\)</span>, <span class="math notranslate nohighlight">\(28.75\)</span>, and <span class="math notranslate nohighlight">\(7.5\,\mathrm{GPa}\)</span>. Giving more weight to material 1 raises the initial stiffness and reduces the stiffness after yield because this material has the higher elastic modulus and the lower hardening modulus.</p>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils" id="figure-theory-law-parallel-elastic-plastic">
+<div class="sd-row docutils">
+<div class="sd-col sd-d-flex-column caption-text sd-text-center docutils">
+<img alt="Tensile stress–strain curves for two elastic-plastic materials and their parallel combinations at weights 0.50 and 0.50, and 0.75 and 0.25." class="only-light align-center" src="../_images/Figure_law_parallel_elastic_plastic_light.png" />
+<img alt="Tensile stress–strain curves for two elastic-plastic materials and their parallel combinations at weights 0.50 and 0.50, and 0.75 and 0.25." class="only-dark align-center" src="../_images/Figure_law_parallel_elastic_plastic_dark.png" />
+<p>Two elastic-plastic materials in parallel with weights <span class="math notranslate nohighlight">\((w_1,w_2)=(0.50,0.50)\)</span> and <span class="math notranslate nohighlight">\((0.75,0.25)\)</span>. Material 1 uses <span class="math notranslate nohighlight">\(E_1=200\,\mathrm{GPa}\)</span>, <span class="math notranslate nohighlight">\(f_{y,1}=300\,\mathrm{MPa}\)</span>, and <span class="math notranslate nohighlight">\(E_{h,1}=5\,\mathrm{GPa}\)</span>. Material 2 uses <span class="math notranslate nohighlight">\(E_2=100\,\mathrm{GPa}\)</span>, <span class="math notranslate nohighlight">\(f_{y,2}=350\,\mathrm{MPa}\)</span>, and <span class="math notranslate nohighlight">\(E_{h,2}=15\,\mathrm{GPa}\)</span>. Neither material has a specified ultimate strain.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="separate-tension-and-compression-branches">
+<h3>Separate tension and compression branches<a class="headerlink" href="#separate-tension-and-compression-branches" title="Link to this heading">¶</a></h3>
+<p>A specific application of parallel material is to combine a compression law for concrete (e.g. <a class="reference internal" href="#theory-constitutive-parabola-rectangle"><span class="std std-ref">ParabolaRectangle</span></a>) with a tensile law for concrete (e.g. <a class="reference internal" href="#theory-constitutive-elastic-fragile-tension"><span class="std std-ref">ElasticFragileTension</span></a>). With unit weights, each component supplies the stress on its own side of the origin, giving a single curve with distinct tension and compression branches.</p>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils" id="figure-theory-law-parallel">
+<div class="sd-row docutils">
+<div class="sd-col sd-d-flex-column caption-text sd-text-center docutils">
+<img alt="Parabola-rectangle compression and elastic-fragile tension acting in parallel. The inset enlarges the tensile branch." class="only-light align-center" src="../_images/Figure_law_parallel_light.png" />
+<img alt="Parabola-rectangle compression and elastic-fragile tension acting in parallel. The inset enlarges the tensile branch." class="only-dark align-center" src="../_images/Figure_law_parallel_dark.png" />
+<p>Parabola-rectangle compression with <span class="math notranslate nohighlight">\(f_c=-30\,\mathrm{MPa}\)</span>, <span class="math notranslate nohighlight">\(\varepsilon_0=-0.002\)</span>, <span class="math notranslate nohighlight">\(\varepsilon_u=-0.0035\)</span>, and <span class="math notranslate nohighlight">\(n=2\)</span>, combined with elastic-fragile tension with <span class="math notranslate nohighlight">\(E_c=30\,\mathrm{GPa}\)</span> and <span class="math notranslate nohighlight">\(f_{ct}=3\,\mathrm{MPa}\)</span>. Both weights are <span class="math notranslate nohighlight">\(1\)</span>. The inset enlarges the tensile branch.</p>
+</div>
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>As noted <a class="reference internal" href="#attention-ultimate-strain-parallel"><span class="std std-ref">here</span></a>, the ultimate strain for a parallel material is defined as the highest ultimate strain of the individual wrapped materials. For this reason, if assessing a plain concrete section, the <a class="reference internal" href="../api/materials/constitutive_laws.html#structuralcodes.materials.constitutive_laws.Parallel" title="structuralcodes.materials.constitutive_laws.Parallel"><code class="xref py py-class docutils literal notranslate"><span class="pre">Parallel</span></code></a> constitutive law should be defined providing as positive ultimate strain the value of <span class="math notranslate nohighlight">\(\varepsilon_{ct}\)</span> as shown in the following code snippet:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">compr_law</span> <span class="o">=</span> <span class="n">ParabolaRectangle</span><span class="p">(</span><span class="o">-</span><span class="n">fc</span><span class="p">)</span>  <span class="c1"># concrete in compression</span>
+<span class="n">tens_law</span> <span class="o">=</span> <span class="n">ElasticFragileTension</span><span class="p">(</span><span class="n">ft</span><span class="p">,</span> <span class="n">E_pr</span><span class="p">)</span>  <span class="c1"># concrete in tension</span>
+<span class="n">const_law</span> <span class="o">=</span> <span class="n">Parallel</span><span class="p">(</span>
+    <span class="p">[</span><span class="n">compr_law</span><span class="p">,</span> <span class="n">tens_law</span><span class="p">],</span>
+    <span class="n">eps_u</span><span class="o">=</span><span class="p">(</span><span class="n">compr_law</span><span class="o">.</span><span class="n">get_ultimate_strain</span><span class="p">()[</span><span class="mi">0</span><span class="p">],</span> <span class="n">tens_law</span><span class="o">.</span><span class="n">get_ultimate_strain</span><span class="p">()[</span><span class="mi">1</span><span class="p">]),</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Ultimate strain: </span><span class="si">{</span><span class="n">const_law</span><span class="o">.</span><span class="n">get_ultimate_strain</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="longitudinal-stiffness-of-a-fiber-reinforced-polymer">
+<h3>Longitudinal stiffness of a fiber-reinforced polymer<a class="headerlink" href="#longitudinal-stiffness-of-a-fiber-reinforced-polymer" title="Link to this heading">¶</a></h3>
+<p>Consider continuous, aligned fibers bonded to a polymer matrix and loaded along the fiber direction. In the equal-strain model, each phase is represented by a <a class="reference internal" href="#theory-constitutive-elastic"><span class="std std-ref">linear elastic law</span></a>. For fibers and matrix extending over the same length, their volume fractions equal their area fractions. Using these fractions as weights gives the longitudinal rule of mixtures.<a class="footnote-reference brackets" href="#parallel-rule-of-mixtures" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a></p>
+<div class="math-wrapper docutils container" id="equation-eq-constitutive-parallel-rule-of-mixtures">
+<div class="math notranslate nohighlight" id="equation-eq-constitutive-parallel-rule-of-mixtures">
+<span class="eqno">(23)<a class="headerlink" href="#equation-eq-constitutive-parallel-rule-of-mixtures" title="Link to this equation">¶</a></span>\[\begin{split}\begin{aligned}
+w_f &amp;= V_f,\qquad w_m = V_m = 1-V_f, \\
+E_L &amp;= V_f E_f + (1-V_f)E_m.
+\end{aligned}\end{split}\]</div>
+</div>
+<div class="math-wrapper docutils container" id="equation-eq-constitutive-parallel-longitudinal-stress">
+<div class="math notranslate nohighlight" id="equation-eq-constitutive-parallel-longitudinal-stress">
+<span class="eqno">(24)<a class="headerlink" href="#equation-eq-constitutive-parallel-longitudinal-stress" title="Link to this equation">¶</a></span>\[\sigma_L(\varepsilon) = E_L\varepsilon.\]</div>
+</div>
+<p>For illustrative moduli <span class="math notranslate nohighlight">\(E_f=230\,\mathrm{GPa}\)</span> and <span class="math notranslate nohighlight">\(E_m=3\,\mathrm{GPa}\)</span>, the slope of each composite stress–strain curve returned by <code class="docutils literal notranslate"><span class="pre">Parallel</span></code> is its longitudinal modulus <span class="math notranslate nohighlight">\(E_L\)</span>. The same values follow from the rule of mixtures.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>Fiber volume fraction <span class="math notranslate nohighlight">\(V_f\)</span></p></th>
+<th class="head text-right"><p>Weights <span class="math notranslate nohighlight">\((w_f,w_m)\)</span></p></th>
+<th class="head text-right"><p><span class="math notranslate nohighlight">\(E_L\)</span> from <code class="docutils literal notranslate"><span class="pre">Parallel</span></code> [GPa]</p></th>
+<th class="head text-right"><p>Rule of mixtures [GPa]</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>40%</p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\((0.40,0.60)\)</span></p></td>
+<td class="text-right"><p>93.8</p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(0.40(230)+0.60(3)=93.8\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>50%</p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\((0.50,0.50)\)</span></p></td>
+<td class="text-right"><p>116.5</p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(0.50(230)+0.50(3)=116.5\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils" id="figure-theory-law-parallel-frp">
+<div class="sd-row docutils">
+<div class="sd-col sd-d-flex-column caption-text sd-text-center docutils">
+<img alt="Longitudinal stress–strain curves for fiber, matrix, and composites containing 40 and 50 percent fiber by volume." class="only-light align-center" src="../_images/Figure_law_parallel_frp_light.png" />
+<img alt="Longitudinal stress–strain curves for fiber, matrix, and composites containing 40 and 50 percent fiber by volume." class="only-dark align-center" src="../_images/Figure_law_parallel_frp_dark.png" />
+<p>Longitudinal stress–strain curves for the fiber with <span class="math notranslate nohighlight">\(E_f=230\,\mathrm{GPa}\)</span>, the matrix with <span class="math notranslate nohighlight">\(E_m=3\,\mathrm{GPa}\)</span>, and the two composites. Weights <span class="math notranslate nohighlight">\((w_f,w_m)=(0.40,0.60)\)</span> and <span class="math notranslate nohighlight">\((0.50,0.50)\)</span> give <span class="math notranslate nohighlight">\(E_L=93.8\,\mathrm{GPa}\)</span> and <span class="math notranslate nohighlight">\(116.5\,\mathrm{GPa}\)</span>, respectively.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+</section>
+<hr class="footnotes docutils" />
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="sargin-1971" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>Sargin, M. (1971). <a class="reference external" href="https://books.google.ca/books/about/Stress_strain_relationships_for_concrete.html?id=FN7ZAAAAIAAJ"><em>Stress-strain relationships for concrete and the analysis of structural concrete sections</em></a>. Study No. 4, Solid Mechanics Division, University of Waterloo, Ontario, Canada.</p>
+</aside>
+<aside class="footnote brackets" id="popovics-1973" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">2</a><span class="fn-bracket">]</span></span>
+<p>Popovics, S. (1973). <a class="reference external" href="https://doi.org/10.1016/0008-8846%2873%2990096-3">A numerical approach to the complete stress-strain curve of concrete</a>. <em>Cement and Concrete Research</em>, 3(5), 583–599.</p>
+</aside>
+<aside class="footnote brackets" id="mander-1988" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">3</a><span class="fn-bracket">]</span></span>
+<p>Mander, J. B., Priestley, M. J. N., and Park, R. (1988). <a class="reference external" href="https://doi.org/10.1061/%28ASCE%290733-9445%281988%29114%3A8%281804%29">Theoretical stress-strain model for confined concrete</a>. <em>Journal of Structural Engineering</em>, 114(8), 1804–1826.</p>
+</aside>
+<aside class="footnote brackets" id="parallel-rule-of-mixtures" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">4</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://ntrs.nasa.gov/citations/19660001965">Experiments to determine elastic moduli for filament-wound cylinders</a>, NASA Technical Reports Server.</p>
+</aside>
+</aside>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="../contributing/index.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Contributing</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="section_integrator.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Section integrators</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, fib International
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            <div class="icons">
+              <a class="muted-link " href="https://github.com/fib-international/structuralcodes" aria-label="GitHub">
+                <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path>
+                </svg>
+            </a>
+              
+            </div>
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Constitutive laws</a><ul>
+<li><a class="reference internal" href="#general-concept">General concept</a></li>
+<li><a class="reference internal" href="#linear-elastic">Linear elastic</a></li>
+<li><a class="reference internal" href="#elastic-plastic">Elastic-plastic</a></li>
+<li><a class="reference internal" href="#bilinear-compression">Bilinear compression</a></li>
+<li><a class="reference internal" href="#parabola-rectangle">Parabola-rectangle</a></li>
+<li><a class="reference internal" href="#sargin">Sargin</a></li>
+<li><a class="reference internal" href="#popovics">Popovics</a></li>
+<li><a class="reference internal" href="#user-defined">User defined</a></li>
+<li><a class="reference internal" href="#initial-strain">Initial strain</a></li>
+<li><a class="reference internal" href="#elastic-fragile-tension">Elastic-fragile tension</a></li>
+<li><a class="reference internal" href="#parallel">Parallel</a><ul>
+<li><a class="reference internal" href="#general-concepts">General concepts</a></li>
+<li><a class="reference internal" href="#two-elastic-plastic-materials">Two elastic-plastic materials</a></li>
+<li><a class="reference internal" href="#separate-tension-and-compression-branches">Separate tension and compression branches</a></li>
+<li><a class="reference internal" href="#longitudinal-stiffness-of-a-fiber-reinforced-polymer">Longitudinal stiffness of a fiber-reinforced polymer</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/scripts/furo.js?v=5fa4622c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    </body>
+</html>

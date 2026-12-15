@@ -274,6 +274,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../theory/crs.html">Coordinate system and sign convention</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../theory/section_calculator.html">Section calculator</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../theory/section_integrator.html">Section integrators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/constitutive_laws.html">Constitutive laws</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../contributing/index.html">Contributing</a></li>
@@ -1094,6 +1095,83 @@ object.</p>
 
 </dd></dl>
 
+<dl class="py class">
+<dt class="sig sig-object py" id="structuralcodes.geometry.AnnularGeometry">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">structuralcodes.geometry.</span></span><span class="sig-name descname"><span class="pre">AnnularGeometry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">outer_diameter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inner_diameter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">material</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../materials/base_materials.html#structuralcodes.core.base.Material" title="structuralcodes.core.base._material.Material"><span class="pre">Material</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_points</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">20</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">concrete</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">origin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ArrayLike</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">group_label</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/fib-international/structuralcodes/tree/main/structuralcodes\geometry\_annular.py#L18-L112"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#structuralcodes.geometry.AnnularGeometry" title="Link to this definition">¶</a></dt>
+<dd><p>This is a wrapper class for defining a <cite>SurfaceGeometry</cite> of annular
+shape with a homogeneous material.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="structuralcodes.geometry.AnnularGeometry.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">outer_diameter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inner_diameter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">material</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../materials/base_materials.html#structuralcodes.core.base.Material" title="structuralcodes.core.base._material.Material"><span class="pre">Material</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_points</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">20</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">concrete</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">origin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ArrayLike</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">group_label</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/fib-international/structuralcodes/tree/main/structuralcodes\geometry\_annular.py#L26-L87"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#structuralcodes.geometry.AnnularGeometry.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Initialize a AnnularGeometry.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>outer_diameter</strong> (<em>float</em>) – The external diameter of the geometry.</p></li>
+<li><p><strong>inner_diameter</strong> (<em>float</em>) – The internal diameter of the geometry.</p></li>
+<li><p><strong>material</strong> (<a class="reference internal" href="../materials/base_materials.html#structuralcodes.core.base.Material" title="structuralcodes.core.base.Material"><em>Material</em></a>) – A Material class applied to the geometry.</p></li>
+<li><p><strong>n_points</strong> (<em>int</em>) – The number of points used to discretize the
+circle as a shapely <cite>Polygon</cite> (default = 20). Note that the
+number of points is rounded to the nearest multiple of 4.</p></li>
+<li><p><strong>concrete</strong> (<em>bool</em>) – Flag to indicate if the geometry is concrete.</p></li>
+<li><p><strong>origin</strong> (<em>Optional</em><em>(</em><em>ArrayLike</em><em>)</em>) – The center point of the annulus.
+(0.0, 0.0) is used as default.</p></li>
+<li><p><strong>name</strong> (<em>Optional</em><em>(</em><em>str</em><em>)</em>) – The name to be given to the object.</p></li>
+<li><p><strong>group_label</strong> (<em>Optional</em><em>(</em><em>str</em><em>)</em>) – A label for grouping several objects.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The AnnularGeometry is simply a wrapper for a SurfaceGeometry
+object.</p>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="structuralcodes.geometry.AnnularGeometry.outer_radius">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">outer_radius</span></span><a class="headerlink" href="#structuralcodes.geometry.AnnularGeometry.outer_radius" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the outer radius of the annular geometry.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="structuralcodes.geometry.AnnularGeometry.outer_diameter">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">outer_diameter</span></span><a class="headerlink" href="#structuralcodes.geometry.AnnularGeometry.outer_diameter" title="Link to this definition">¶</a></dt>
+<dd><p>Return outer diameter of the annular geometry.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="structuralcodes.geometry.AnnularGeometry.inner_radius">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">inner_radius</span></span><a class="headerlink" href="#structuralcodes.geometry.AnnularGeometry.inner_radius" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the inner radius of the annular geometry.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="structuralcodes.geometry.AnnularGeometry.inner_diameter">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">inner_diameter</span></span><a class="headerlink" href="#structuralcodes.geometry.AnnularGeometry.inner_diameter" title="Link to this definition">¶</a></dt>
+<dd><p>Return inner diameter of the annular geometry.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="structuralcodes.geometry.AnnularGeometry.thickness">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">thickness</span></span><a class="headerlink" href="#structuralcodes.geometry.AnnularGeometry.thickness" title="Link to this definition">¶</a></dt>
+<dd><p>Return the thickness of the annular geometry.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="structuralcodes.geometry.AnnularGeometry.name">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#structuralcodes.geometry.AnnularGeometry.name" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the name of the Geometry.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="structuralcodes.geometry.AnnularGeometry.group_label">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">group_label</span></span><a class="headerlink" href="#structuralcodes.geometry.AnnularGeometry.group_label" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the group_label.</p>
+</dd></dl>
+
+</dd></dl>
+
 </section>
 <section id="functions-for-adding-reinforcement">
 <h2>Functions for adding reinforcement<a class="headerlink" href="#functions-for-adding-reinforcement" title="Link to this heading">¶</a></h2>
@@ -1386,6 +1464,17 @@ with a global counter to create a unique name for the geometry.</p></li>
 <li><a class="reference internal" href="#structuralcodes.geometry.CircularGeometry.radius"><code class="docutils literal notranslate"><span class="pre">CircularGeometry.radius</span></code></a></li>
 <li><a class="reference internal" href="#structuralcodes.geometry.CircularGeometry.diameter"><code class="docutils literal notranslate"><span class="pre">CircularGeometry.diameter</span></code></a></li>
 <li><a class="reference internal" href="#structuralcodes.geometry.CircularGeometry.group_label"><code class="docutils literal notranslate"><span class="pre">CircularGeometry.group_label</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#structuralcodes.geometry.AnnularGeometry"><code class="docutils literal notranslate"><span class="pre">AnnularGeometry</span></code></a><ul>
+<li><a class="reference internal" href="#structuralcodes.geometry.AnnularGeometry.__init__"><code class="docutils literal notranslate"><span class="pre">AnnularGeometry.__init__()</span></code></a></li>
+<li><a class="reference internal" href="#structuralcodes.geometry.AnnularGeometry.outer_radius"><code class="docutils literal notranslate"><span class="pre">AnnularGeometry.outer_radius</span></code></a></li>
+<li><a class="reference internal" href="#structuralcodes.geometry.AnnularGeometry.outer_diameter"><code class="docutils literal notranslate"><span class="pre">AnnularGeometry.outer_diameter</span></code></a></li>
+<li><a class="reference internal" href="#structuralcodes.geometry.AnnularGeometry.inner_radius"><code class="docutils literal notranslate"><span class="pre">AnnularGeometry.inner_radius</span></code></a></li>
+<li><a class="reference internal" href="#structuralcodes.geometry.AnnularGeometry.inner_diameter"><code class="docutils literal notranslate"><span class="pre">AnnularGeometry.inner_diameter</span></code></a></li>
+<li><a class="reference internal" href="#structuralcodes.geometry.AnnularGeometry.thickness"><code class="docutils literal notranslate"><span class="pre">AnnularGeometry.thickness</span></code></a></li>
+<li><a class="reference internal" href="#structuralcodes.geometry.AnnularGeometry.name"><code class="docutils literal notranslate"><span class="pre">AnnularGeometry.name</span></code></a></li>
+<li><a class="reference internal" href="#structuralcodes.geometry.AnnularGeometry.group_label"><code class="docutils literal notranslate"><span class="pre">AnnularGeometry.group_label</span></code></a></li>
 </ul>
 </li>
 </ul>

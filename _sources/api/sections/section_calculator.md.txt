@@ -22,8 +22,6 @@
     .. automethod:: calculate_strain_profile
 
     .. automethod:: get_balanced_failure_strain
-    .. automethod:: find_equilibrium_fixed_pivot
-    .. automethod:: find_equilibrium_fixed_curvature
 
 ```
 

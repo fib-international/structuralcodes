@@ -274,6 +274,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../theory/crs.html">Coordinate system and sign convention</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../theory/section_calculator.html">Section calculator</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../theory/section_integrator.html">Section integrators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/constitutive_laws.html">Constitutive laws</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../contributing/index.html">Contributing</a></li>
@@ -431,6 +432,74 @@
 </figcaption>
 </figure>
 </div>
+<section id="limit-axial-load-at-a-given-eccentricity">
+<span id="usage-sections-eccentric-axial-load"></span><h3>Limit axial load at a given eccentricity<a class="headerlink" href="#limit-axial-load-at-a-given-eccentricity" title="Link to this heading">¶</a></h3>
+<p><a class="reference internal" href="../../api/sections/section_calculator.html#structuralcodes.sections.BeamSectionCalculator.calculate_limit_axial_load" title="structuralcodes.sections.BeamSectionCalculator.calculate_limit_axial_load"><code class="xref py py-meth docutils literal notranslate"><span class="pre">.calculate_limit_axial_load()</span></code></a> returns the limits for a uniform strain over the section. They do not depend on the reference system, nor on where the axial force acts. An axial force <span class="math notranslate nohighlight">\(N\)</span> that acts at an eccentricity <span class="math notranslate nohighlight">\(e\)</span> from the origin along <span class="math notranslate nohighlight">\(z\)</span> is equivalent to the same force in the origin together with a moment <span class="math notranslate nohighlight">\(M_{\textrm{y}} = N e\)</span>, since <a class="reference internal" href="../../theory/crs.html#theory-fig-geometry-not-in-origin"><span class="std std-ref">loads act in the origin</span></a>. The limit axial loads at that eccentricity can therefore be read from the interaction domain in either of two equivalent ways:</p>
+<ol class="arabic simple">
+<li><p>Keep the section with its centroid in the origin, and find where the line <span class="math notranslate nohighlight">\(M_{\textrm{y}} = N e\)</span> leaves the domain.</p></li>
+<li><p>Translate the geometry so that the point where the force acts is in the origin, and find where the domain of the translated section crosses <span class="math notranslate nohighlight">\(M_{\textrm{y}} = 0\)</span>.</p></li>
+</ol>
+<p>The two examples below do this for a rectangular section with the force acting 150 mm above the centroid, the <a class="reference internal" href="#code-usage-limit-axial-load-eccentricity-method-1">first</a> with method 1 and the <a class="reference internal" href="#code-usage-limit-axial-load-eccentricity-method-2">second</a> with method 2. Both give the same limits, about <span class="math notranslate nohighlight">\(-1926\)</span> kN in compression and <span class="math notranslate nohighlight">\(513\)</span> kN in tension, against <span class="math notranslate nohighlight">\(-3822\)</span> kN and <span class="math notranslate nohighlight">\(930\)</span> kN for a uniform strain. Notice that the complete domain is needed (<code class="docutils literal notranslate"><span class="pre">complete_domain=True</span></code>): with the force above the centroid, compression gives a negative <span class="math notranslate nohighlight">\(M_{\textrm{y}}\)</span> and tension a positive one, according to the <a class="reference internal" href="../../theory/crs.html#theory-sign-convention"><span class="std std-ref">sign convention</span></a>.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="code-usage-limit-axial-load-eccentricity-method-1">
+<summary class="sd-summary-title sd-card-header sd-bg-primary sd-bg-text-primary">
+<span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-code" viewBox="0 0 16 16" aria-hidden="true"><path d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L2.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06Z"></path></svg></span><span class="sd-summary-text">Syntax</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">Method 1. Find the limits on the domain of the section with its centroid in the origin.</span><a class="headerlink" href="#id4" title="Link to this code">¶</a></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">eccentricity</span> <span class="o">=</span> <span class="mi">150</span>  <span class="c1"># Load point above the centroid, in mm</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">crossings</span><span class="p">(</span><span class="n">nm</span><span class="p">,</span> <span class="n">e</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return the points where the line My = N * e crosses an NM domain.</span>
+
+<span class="sd">    The points on the boundary of the domain are sorted by axial force,</span>
+<span class="sd">    compression first.</span>
+<span class="sd">    """</span>
+    <span class="n">n_line</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">nm</span><span class="o">.</span><span class="n">n</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">nm</span><span class="o">.</span><span class="n">n</span><span class="o">.</span><span class="n">max</span><span class="p">()])</span>
+    <span class="n">line</span> <span class="o">=</span> <span class="n">LineString</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">((</span><span class="n">n_line</span><span class="p">,</span> <span class="n">e</span> <span class="o">*</span> <span class="n">n_line</span><span class="p">)))</span>
+    <span class="n">domain</span> <span class="o">=</span> <span class="n">Polygon</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">((</span><span class="n">nm</span><span class="o">.</span><span class="n">n</span><span class="p">,</span> <span class="n">nm</span><span class="o">.</span><span class="n">m_y</span><span class="p">)))</span><span class="o">.</span><span class="n">buffer</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">points</span> <span class="o">=</span> <span class="n">domain</span><span class="o">.</span><span class="n">exterior</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">sorted</span><span class="p">((</span><span class="n">p</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">y</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="s1">'geoms'</span><span class="p">,</span> <span class="p">[</span><span class="n">points</span><span class="p">]))</span>
+
+
+<span class="c1"># Method 1: keep the section in the centroid. A force N acting at</span>
+<span class="c1"># z = eccentricity is the same as N in the origin plus My = N * eccentricity,</span>
+<span class="c1"># so the limit is where the line My = N * eccentricity leaves the domain.</span>
+<span class="n">section</span> <span class="o">=</span> <span class="n">BeamSection</span><span class="p">(</span><span class="n">geometry</span><span class="o">=</span><span class="n">geom</span><span class="p">)</span>
+<span class="n">nm</span> <span class="o">=</span> <span class="n">section</span><span class="o">.</span><span class="n">section_calculator</span><span class="o">.</span><span class="n">calculate_nm_interaction_domain</span><span class="p">(</span>
+    <span class="n">complete_domain</span><span class="o">=</span><span class="kc">True</span>
+<span class="p">)</span>
+<span class="p">(</span><span class="n">n_comp_1</span><span class="p">,</span> <span class="n">m_comp_1</span><span class="p">),</span> <span class="p">(</span><span class="n">n_tens_1</span><span class="p">,</span> <span class="n">m_tens_1</span><span class="p">)</span> <span class="o">=</span> <span class="n">crossings</span><span class="p">(</span><span class="n">nm</span><span class="p">,</span> <span class="n">eccentricity</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="code-usage-limit-axial-load-eccentricity-method-2">
+<summary class="sd-summary-title sd-card-header sd-bg-primary sd-bg-text-primary">
+<span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-code" viewBox="0 0 16 16" aria-hidden="true"><path d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L2.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06Z"></path></svg></span><span class="sd-summary-text">Syntax</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-text">Method 2. Find the limits on the domain of the translated section, with the function from the first example.</span><a class="headerlink" href="#id5" title="Link to this code">¶</a></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Method 2: translate the geometry so that the load point is in the origin.</span>
+<span class="c1"># Loads act in the origin, so the limits are where the domain of the</span>
+<span class="c1"># translated section crosses My = 0.</span>
+<span class="n">section_translated</span> <span class="o">=</span> <span class="n">BeamSection</span><span class="p">(</span><span class="n">geometry</span><span class="o">=</span><span class="n">geom</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="n">dy</span><span class="o">=-</span><span class="n">eccentricity</span><span class="p">))</span>
+<span class="n">nm_translated</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">section_translated</span><span class="o">.</span><span class="n">section_calculator</span><span class="o">.</span><span class="n">calculate_nm_interaction_domain</span><span class="p">(</span>
+        <span class="n">complete_domain</span><span class="o">=</span><span class="kc">True</span>
+    <span class="p">)</span>
+<span class="p">)</span>
+<span class="p">(</span><span class="n">n_comp_2</span><span class="p">,</span> <span class="n">_</span><span class="p">),</span> <span class="p">(</span><span class="n">n_tens_2</span><span class="p">,</span> <span class="n">_</span><span class="p">)</span> <span class="o">=</span> <span class="n">crossings</span><span class="p">(</span><span class="n">nm_translated</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</details><figure class="align-default" id="id6">
+<span id="fig-usage-limit-axial-load-eccentricity"></span><a class="reference internal image-reference" href="../../_images/limit_axial_load_eccentricity.png"><img alt="../../_images/limit_axial_load_eccentricity.png" src="../../_images/limit_axial_load_eccentricity.png" style="width: 75%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The interaction domains of the section with its centroid in the origin and of the translated section, with the limit axial loads at the given eccentricity, computed with the two examples <a class="reference internal" href="#code-usage-limit-axial-load-eccentricity-method-1">above</a>.</span><a class="headerlink" href="#id6" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
 </section>
 <section id="inspecting-further-with-results-objects">
 <h2>Inspecting further with results objects<a class="headerlink" href="#inspecting-further-with-results-objects" title="Link to this heading">¶</a></h2>
@@ -449,8 +518,8 @@
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="code-usage-beam-section-result-strength">
 <summary class="sd-summary-title sd-card-header sd-bg-primary sd-bg-text-primary">
 <span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-code" viewBox="0 0 16 16" aria-hidden="true"><path d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L2.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06Z"></path></svg></span><span class="sd-summary-text">Syntax</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
-<div class="literal-block-wrapper docutils container" id="id4">
-<div class="code-block-caption"><span class="caption-text">Create the detailed result datastructure.</span><a class="headerlink" href="#id4" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id7">
+<div class="code-block-caption"><span class="caption-text">Create the detailed result datastructure.</span><a class="headerlink" href="#id7" title="Link to this code">¶</a></div>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Calculate the bending strength</span>
 <span class="n">bending_strength</span> <span class="o">=</span> <span class="n">section</span><span class="o">.</span><span class="n">section_calculator</span><span class="o">.</span><span class="n">calculate_bending_strength</span><span class="p">()</span>
 <span class="c1"># Create the detailed_results data structure</span>
@@ -463,8 +532,8 @@
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="code-usage-beam-section-result-strength-plot">
 <summary class="sd-summary-title sd-card-header sd-bg-primary sd-bg-text-primary">
 <span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-code" viewBox="0 0 16 16" aria-hidden="true"><path d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L2.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06Z"></path></svg></span><span class="sd-summary-text">Syntax</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
-<div class="literal-block-wrapper docutils container" id="id5">
-<div class="code-block-caption"><span class="caption-text">Create a plot of strain and stress fields for bending strength.</span><a class="headerlink" href="#id5" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id8">
+<div class="code-block-caption"><span class="caption-text">Create a plot of strain and stress fields for bending strength.</span><a class="headerlink" href="#id8" title="Link to this code">¶</a></div>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Visualize bending strength strain field</span>
 <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">bending_strength</span><span class="o">.</span><span class="n">detailed_result</span><span class="o">.</span><span class="n">surface_data</span><span class="p">)</span>
 <span class="n">fig_strain</span><span class="p">,</span> <span class="n">ax_strain</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
@@ -508,26 +577,26 @@
 </div>
 </div>
 </div>
-</details><figure class="align-default" id="id6">
+</details><figure class="align-default" id="id9">
 <span id="fig-usage-strain-field"></span><a class="reference internal image-reference" href="../../_images/strain_field.png"><img alt="../../_images/strain_field.png" src="../../_images/strain_field.png" style="width: 75%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">The strain field plotted with the code <a class="reference internal" href="#code-usage-beam-section-result-strength-plot">above</a>.</span><a class="headerlink" href="#id6" title="Link to this image">¶</a></p>
+<p><span class="caption-text">The strain field plotted with the code <a class="reference internal" href="#code-usage-beam-section-result-strength-plot">above</a>.</span><a class="headerlink" href="#id9" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
-<figure class="align-default" id="id7">
+<figure class="align-default" id="id10">
 <span id="fig-usage-stress-field"></span><a class="reference internal image-reference" href="../../_images/stress_field.png"><img alt="../../_images/stress_field.png" src="../../_images/stress_field.png" style="width: 75%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">The stress field plotted with the code <a class="reference internal" href="#code-usage-beam-section-result-strength-plot">above</a>.</span><a class="headerlink" href="#id7" title="Link to this image">¶</a></p>
+<p><span class="caption-text">The stress field plotted with the code <a class="reference internal" href="#code-usage-beam-section-result-strength-plot">above</a>.</span><a class="headerlink" href="#id10" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 <p>If we only want to know the strain and/or stress at a specific point we can directly use methods <a class="reference internal" href="../../api/sections/section_calculator.html#structuralcodes.core._section_results.UltimateBendingMomentResults.get_point_strain" title="structuralcodes.core._section_results.UltimateBendingMomentResults.get_point_strain"><code class="xref py py-meth docutils literal notranslate"><span class="pre">.get_point_strain()</span></code></a> or <a class="reference internal" href="../../api/sections/section_calculator.html#structuralcodes.core._section_results.UltimateBendingMomentResults.get_point_stress" title="structuralcodes.core._section_results.UltimateBendingMomentResults.get_point_stress"><code class="xref py py-meth docutils literal notranslate"><span class="pre">.get_point_stress()</span></code></a> without the need of creating the detailed result. For instance with the code <a class="reference internal" href="#code-usage-beam-section-result-strength-point-stress">below</a> we query the stress at a point for any geometry whose <code class="docutils literal notranslate"><span class="pre">group_label</span></code> matches the pattern <code class="docutils literal notranslate"><span class="pre">&quot;reinforcement&quot;</span></code>. Note that a pattern can be given with wildcards (like <code class="docutils literal notranslate"><span class="pre">'*'</span></code> or <code class="docutils literal notranslate"><span class="pre">'?'</span></code>); for more information refer to <a class="reference internal" href="../../api/sections/section_calculator.html#structuralcodes.core._section_results.UltimateBendingMomentResults.get_point_stress" title="structuralcodes.core._section_results.UltimateBendingMomentResults.get_point_stress"><code class="xref py py-meth docutils literal notranslate"><span class="pre">.get_point_stress()</span></code></a> and <a class="reference internal" href="../../api/geometry/geometry_creation.html#structuralcodes.geometry.CompoundGeometry.group_filter" title="structuralcodes.geometry.CompoundGeometry.group_filter"><code class="xref py py-meth docutils literal notranslate"><span class="pre">.group_filter()</span></code></a>.</p>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="code-usage-beam-section-result-strength-point-stress">
 <summary class="sd-summary-title sd-card-header sd-bg-primary sd-bg-text-primary">
 <span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-code" viewBox="0 0 16 16" aria-hidden="true"><path d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L2.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06Z"></path></svg></span><span class="sd-summary-text">Syntax</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
-<div class="literal-block-wrapper docutils container" id="id8">
-<div class="code-block-caption"><span class="caption-text">Get the stress at the coordinates of one reinforcement</span><a class="headerlink" href="#id8" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id11">
+<div class="code-block-caption"><span class="caption-text">Get the stress at the coordinates of one reinforcement</span><a class="headerlink" href="#id11" title="Link to this code">¶</a></div>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Get the stress at a specific point in the section</span>
 <span class="n">coord_reinf</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">section</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">point_geometries</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">x</span><span class="p">,</span>
@@ -554,8 +623,8 @@
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="code-usage-beam-section-result-mcurv-point-stress">
 <summary class="sd-summary-title sd-card-header sd-bg-primary sd-bg-text-primary">
 <span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-code" viewBox="0 0 16 16" aria-hidden="true"><path d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L2.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06Z"></path></svg></span><span class="sd-summary-text">Syntax</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
-<div class="literal-block-wrapper docutils container" id="id9">
-<div class="code-block-caption"><span class="caption-text">Plot the stress at reinforcement position for increasing curvature.</span><a class="headerlink" href="#id9" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id12">
+<div class="code-block-caption"><span class="caption-text">Plot the stress at reinforcement position for increasing curvature.</span><a class="headerlink" href="#id12" title="Link to this code">¶</a></div>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Plot the stress at rebar for increasing curvature</span>
 <span class="c1"># Get the stress at a specific point in the section</span>
 <span class="n">coord_reinf</span> <span class="o">=</span> <span class="p">(</span>
@@ -585,19 +654,19 @@
 </div>
 </div>
 </div>
-</details><figure class="align-default" id="id10">
+</details><figure class="align-default" id="id13">
 <span id="fig-usage-stress-curvature"></span><a class="reference internal image-reference" href="../../_images/stress_at_rebar.png"><img alt="../../_images/stress_at_rebar.png" src="../../_images/stress_at_rebar.png" style="width: 75%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">The stress for increasing curvature plotted with the code <a class="reference internal" href="#code-usage-beam-section-result-mcurv-point-stress">above</a>.</span><a class="headerlink" href="#id10" title="Link to this image">¶</a></p>
+<p><span class="caption-text">The stress for increasing curvature plotted with the code <a class="reference internal" href="#code-usage-beam-section-result-mcurv-point-stress">above</a>.</span><a class="headerlink" href="#id13" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 <p>Using in a more advanced way matplotlib, it is possible to create an animation (like for instance a <em>gif</em> file) showing the stress field for the steps of the moment-curvature analysis. The code <a class="reference internal" href="#code-usage-beam-section-result-mcurv-anim"><span class="std std-ref">below</span></a> create an animation with the moment curvature diagram on the left and the cross section stress field on the right.</p>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="code-usage-beam-section-result-mcurv-anim">
 <summary class="sd-summary-title sd-card-header sd-bg-primary sd-bg-text-primary">
 <span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-code" viewBox="0 0 16 16" aria-hidden="true"><path d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L2.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06Z"></path></svg></span><span class="sd-summary-text">Syntax</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
-<div class="literal-block-wrapper docutils container" id="id11">
-<div class="code-block-caption"><span class="caption-text">Generate an animation for the moment-curvature section response.</span><a class="headerlink" href="#id11" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id14">
+<div class="code-block-caption"><span class="caption-text">Generate an animation for the moment-curvature section response.</span><a class="headerlink" href="#id14" title="Link to this code">¶</a></div>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create a gif animation of stress field</span>
 <span class="n">chi</span> <span class="o">=</span> <span class="o">-</span><span class="n">moment_curvature</span><span class="o">.</span><span class="n">chi_y</span>
 <span class="n">mom</span> <span class="o">=</span> <span class="o">-</span><span class="n">moment_curvature</span><span class="o">.</span><span class="n">m_y</span> <span class="o">*</span> <span class="mf">1e-6</span>  <span class="c1"># kNm</span>
@@ -734,11 +803,11 @@
 </div>
 </div>
 </div>
-</details><figure class="align-default" id="id12">
+</details><figure class="align-default" id="id15">
 <span id="fig-usage-stress-animation"></span><a class="reference internal image-reference" href="../../_images/moment_curvature_stress_animation.gif"><img alt="../../_images/moment_curvature_stress_animation.gif" src="../../_images/moment_curvature_stress_animation.gif" style="width: 75%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">The animation of the stress field with increasing curvature created with the code <a class="reference internal" href="#code-usage-beam-section-result-mcurv-anim">above</a>.</span><a class="headerlink" href="#id12" title="Link to this image">¶</a></p>
+<p><span class="caption-text">The animation of the stress field with increasing curvature created with the code <a class="reference internal" href="#code-usage-beam-section-result-mcurv-anim">above</a>.</span><a class="headerlink" href="#id15" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 </section>
@@ -808,7 +877,10 @@
             <ul>
 <li><a class="reference internal" href="#">Sections</a><ul>
 <li><a class="reference internal" href="#general">General</a></li>
-<li><a class="reference internal" href="#the-beam-section">The beam section</a></li>
+<li><a class="reference internal" href="#the-beam-section">The beam section</a><ul>
+<li><a class="reference internal" href="#limit-axial-load-at-a-given-eccentricity">Limit axial load at a given eccentricity</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#inspecting-further-with-results-objects">Inspecting further with results objects</a></li>
 </ul>
 </li>

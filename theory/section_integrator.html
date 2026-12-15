@@ -3,7 +3,7 @@
   <head><meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width,initial-scale=1"/>
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Contributing" href="../contributing/index.html" /><link rel="prev" title="Section calculator" href="section_calculator.html" />
+<link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Constitutive laws" href="constitutive_laws.html" /><link rel="prev" title="Section calculator" href="section_calculator.html" />
 
     <!-- Generated with Sphinx 8.0.2 and Furo 2024.08.06 -->
         <title>Section integrators - StructuralCodes documentation</title>
@@ -274,6 +274,7 @@
 <li class="toctree-l2"><a class="reference internal" href="crs.html">Coordinate system and sign convention</a></li>
 <li class="toctree-l2"><a class="reference internal" href="section_calculator.html">Section calculator</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Section integrators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="constitutive_laws.html">Constitutive laws</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../contributing/index.html">Contributing</a></li>
@@ -328,7 +329,8 @@
 <p>In StructuralCodes we have currently two distinct integrators: <em>fiber integrator</em> that discretize the cross section in a bunch of fibers (whose behavior is uniaxial), and <em>marin integrator</em> that is based on the computation of moments of area.</p>
 <section id="general-concept">
 <h2>General concept<a class="headerlink" href="#general-concept" title="Link to this heading">¶</a></h2>
-<p>Section integrators compute properties such as stiffness, stress distribution, or strain compatibility over a section. They operate on the geometry and material definitions to derive these results.</p>
+<p>Section integrators compute properties such as stiffness, stress distribution, or strain compatibility over a section. They operate on the geometry and material definitions to derive these results.
+The stresses or the modulus are obtained starting from strain by defining the <a class="reference internal" href="constitutive_laws.html#theory-constitutive-laws"><span class="std std-ref">constitutive laws</span></a>.</p>
 </section>
 <section id="fiber-integrator">
 <span id="theory-fiber-integrator"></span><h2>Fiber integrator<a class="headerlink" href="#fiber-integrator" title="Link to this heading">¶</a></h2>
@@ -405,10 +407,10 @@ y_i^{m-j} y_{i+1}^j z_i^{n-k} z_{i+1}^k\]</div>
 <p>If the function to be integrated over the surface is not polynomial, the function can be discretized in linear branches and the cross section must be discretized in small polygons for each polynomial branch; also in this case the integral is not exact anymore.</p>
 </div>
 <p>The main application of this algorithm in StructuralCodes is for integrating the stress or modulus over the cross-section.</p>
-<p>In this context, let’s consider a case of unixial bending, for which the stress function can be considered variable only with respect to coordinate <span class="math notranslate nohighlight">\(z\)</span>:</p>
-<div class="math-wrapper docutils container" id="equation-eq-marin-polynom-stress-unixial-bend">
-<div class="math notranslate nohighlight" id="equation-eq-marin-polynom-stress-unixial-bend">
-<span class="eqno">(7)<a class="headerlink" href="#equation-eq-marin-polynom-stress-unixial-bend" title="Link to this equation">¶</a></span>\[P(y,z) = \sigma(z) = \sum_{n=0}^N a_n z^n = a_0 + a_1 z + a_2 z^2 + \ldots + a_N z^N\]</div>
+<p>In this context, let’s consider a case of uniaxial bending, for which the stress function can be considered variable only with respect to coordinate <span class="math notranslate nohighlight">\(z\)</span>:</p>
+<div class="math-wrapper docutils container" id="equation-eq-marin-polynom-stress-uniaxial-bend">
+<div class="math notranslate nohighlight" id="equation-eq-marin-polynom-stress-uniaxial-bend">
+<span class="eqno">(7)<a class="headerlink" href="#equation-eq-marin-polynom-stress-uniaxial-bend" title="Link to this equation">¶</a></span>\[P(y,z) = \sigma(z) = \sum_{n=0}^N a_n z^n = a_0 + a_1 z + a_2 z^2 + \ldots + a_N z^N\]</div>
 </div>
 <p>In this case the internal forces <span class="math notranslate nohighlight">\(N\)</span>, <span class="math notranslate nohighlight">\(M_y\)</span>, <span class="math notranslate nohighlight">\(M_z\)</span> can be written as:</p>
 <div class="math-wrapper docutils container" id="equation-eq-marin-stress-integration">
@@ -811,12 +813,12 @@ a_1 &amp;= K_i \cdot \chi_y
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="../contributing/index.html">
+          <a class="next-page" href="constitutive_laws.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">Contributing</div>
+                <div class="title">Constitutive laws</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
