@@ -41,6 +41,7 @@ from ._one_way_slab import (
     min_thickness,
     shear_critical_section_offset,
 )
+from ._punching import PunchingDemand, punching_demand, vc_outer
 from ._reinforcement_material_properties import (
     Es,
     epsyd,
@@ -130,6 +131,9 @@ __all__ = [
     'shear_critical_section_offset',
     'alpha_s',
     'vc_two_way',
+    'PunchingDemand',
+    'punching_demand',
+    'vc_outer',
     'critical_section_rectangular',
     'Jc',
     'Jxy',
