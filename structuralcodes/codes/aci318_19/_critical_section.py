@@ -7,7 +7,14 @@ be used. The rest of the ACI 318-19 functions take mm.
 import math
 import typing as t
 
-from shapely.geometry import LineString, MultiLineString, Point, Polygon, box
+from shapely.geometry import (
+    LineString,
+    MultiLineString,
+    MultiPoint,
+    Point,
+    Polygon,
+    box,
+)
 
 _FACES = ('+x', '-x', '+y', '-y')
 
@@ -167,10 +174,26 @@ def critical_section_rectangular(
     if not sides:
         raise ValueError('No side of the critical section remains.')
 
+    return _effective_section(c1, c2, sides, openings, h)
+
+
+def _effective_section(
+    c1: float,
+    c2: float,
+    sides: list[LineString],
+    openings: t.Sequence[Opening],
+    h: float | None,
+) -> MultiLineString:
+    if openings and (h is None or not math.isfinite(h) or h <= 0):
+        raise ValueError(
+            'A positive slab thickness h is required for openings'
+        )
     column = box(-c1 / 2.0, -c2 / 2.0, c1 / 2.0, c2 / 2.0)
     extent = max(math.hypot(x, y) for side in sides for x, y in side.coords)
     for opening in openings:
         polygon = opening if isinstance(opening, Polygon) else Polygon(opening)
+        if polygon.is_empty or not polygon.is_valid:
+            raise ValueError('Invalid opening geometry')
         if polygon.distance(column) >= _OPENING_REACH * h:
             continue
         wedge = _wedge(polygon, radius=100.0 * extent)
@@ -187,3 +210,72 @@ def critical_section_rectangular(
     if not parts:
         raise ValueError('No part of the critical section remains.')
     return MultiLineString(parts)
+
+
+def outer_critical_section(
+    c1: float,
+    c2: float,
+    d: float,
+    outer_studs: t.Sequence[tuple[float, float]],
+    *,
+    slab: Polygon | None = None,
+    openings: t.Sequence[Opening] = (),
+    h: float | None = None,
+) -> MultiLineString:
+    """Construct an outer polygon candidate per ACI 318-19 §22.6.4.2.
+
+    Use mm and the coordinates of critical_section_rectangular. Supply
+    outermost stud or stirrup leg centres, one per rail. The supporting
+    lines of the convex envelope of the column and tips move out by d/2.
+    Adjacent lines meet at mitred corners. Compare alternative sections
+    separately where this envelope does not minimize the perimeter.
+
+    Supply an optional hole-free slab footprint for physical free edges.
+    Pass openings separately for §22.6.4.3 and give slab thickness h.
+    Returns only effective segments, without closure along a free edge.
+    """
+    if not all(math.isfinite(x) and x > 0 for x in (c1, c2, d)):
+        raise ValueError('Expected positive finite dimensions')
+    column = box(-c1 / 2, -c2 / 2, c1 / 2, c2 / 2)
+    tips = list(outer_studs)
+    if not tips or any(
+        not math.isfinite(x)
+        or not math.isfinite(y)
+        or column.covers(Point(x, y))
+        for x, y in tips
+    ):
+        raise ValueError('Supply finite stud centres outside the column')
+    if len(set(map(tuple, tips))) != len(tips):
+        raise ValueError('Repeated outer stud centre')
+    hull = MultiPoint([*column.exterior.coords, *tips]).convex_hull
+    # Offsetting the actual hull keeps the diagonal distance at d/2
+    # even when one rail projects farther than its neighbours.
+    boundary = hull.buffer(d / 2, join_style='mitre', mitre_limit=1e6).exterior
+    if slab is not None and (
+        slab.is_empty
+        or not slab.is_valid
+        or slab.interiors
+        or not slab.covers(column)
+        or not slab.contains(MultiPoint(tips))
+        or slab.boundary.intersects(MultiPoint(tips))
+    ):
+        raise ValueError('Check slab outline, column and stud positions')
+    for opening in openings:
+        hole = Polygon(opening)
+        if (
+            not hole.is_valid
+            or hole.intersects(column)
+            or hole.intersects(MultiPoint(tips))
+        ):
+            raise ValueError('Check opening, column and stud positions')
+    sides = []
+    for a, b in zip(boundary.coords[:-1], boundary.coords[1:]):
+        segment = LineString([a, b])
+        if slab is not None:
+            segment = segment.intersection(slab).difference(slab.boundary)
+        for part in getattr(segment, 'geoms', [segment]):
+            if isinstance(part, LineString) and part.length > 0:
+                sides.append(part)
+    if not sides:
+        raise ValueError('No outer section remains')
+    return _effective_section(c1, c2, sides, openings, h)

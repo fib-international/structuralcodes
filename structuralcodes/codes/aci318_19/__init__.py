@@ -10,7 +10,10 @@ from ._concrete_material_properties import (
     fr,
     lambda_factor,
 )
-from ._critical_section import critical_section_rectangular
+from ._critical_section import (
+    critical_section_rectangular,
+    outer_critical_section,
+)
 from ._flexure import (
     As_max_check,
     As_min_beam,
@@ -135,6 +138,7 @@ __all__ = [
     'punching_demand',
     'vc_outer',
     'critical_section_rectangular',
+    'outer_critical_section',
     'Jc',
     'Jxy',
     'critical_section_centroid',
