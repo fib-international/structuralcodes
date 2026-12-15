@@ -289,6 +289,38 @@
 
 ```
 
+## HL
+
+```{eval-rst}
+.. autoclass:: structuralcodes.geometry.profiles.HL
+
+    .. autoproperty:: h
+    .. autoproperty:: b
+    .. autoproperty:: tw
+    .. autoproperty:: tf
+    .. autoproperty:: r
+
+    .. autoproperty:: A
+    .. autoproperty:: Iy
+    .. autoproperty:: Iz
+    .. autoproperty:: Iyz
+    .. autoproperty:: Icsi
+    .. autoproperty:: Ieta
+    .. autoproperty:: theta
+    .. autoproperty:: Wely
+    .. autoproperty:: Welz
+    .. autoproperty:: Wply
+    .. autoproperty:: Wplz
+    .. autoproperty:: iy
+    .. autoproperty:: iz
+
+    .. autoproperty:: polygon
+
+    .. automethod:: get_polygon
+    .. automethod:: profiles
+
+```
+
 ## UPE
 
 ```{eval-rst}

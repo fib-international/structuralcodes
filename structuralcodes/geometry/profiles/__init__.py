@@ -2,6 +2,7 @@
 
 from ._hd import HD
 from ._he import HE
+from ._hl import HL
 from ._hp import HP
 from ._ipe import IPE
 from ._ipn import IPN
@@ -19,6 +20,7 @@ __all__ = [
     'HE',
     'HP',
     'HD',
+    'HL',
     'IPE',
     'IPN',
     'UB',
