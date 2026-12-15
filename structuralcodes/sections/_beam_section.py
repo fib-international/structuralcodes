@@ -719,7 +719,7 @@ class BeamSectionCalculator(SectionCalculator):
         # Start from previous position of N.A., clipped to admissible range
         eps_0_a = min(max(eps_0, eps_0_min), eps_0_max)
         dn_a = _dn(eps_0_a)
-        # It may occur that dn_a is already almost zero (in eqiulibrium)
+        # It may occur that dn_a is already almost zero (in equilibrium)
         if abs(dn_a) <= tol:
             return [eps_0_a, curv, 0]
 
@@ -964,7 +964,7 @@ class BeamSectionCalculator(SectionCalculator):
             max_iter (int): the maximum number of iterations in the iterative
                 bisection process (default = 100).
             tol (float): the tolerance for convergence test in terms of
-                $\deltaN_a - \deltaN_b$ (default = 1e-2
+                $\deltaN_a - \deltaN_b$ (default = 1e-2).
 
         Returns:
             UltimateBendingMomentResults: The results from the calculation.
@@ -1036,7 +1036,7 @@ class BeamSectionCalculator(SectionCalculator):
         # Find ultimate curvature from the strain distribution
         # corresponding to failure and equilibrium with external axial
         # force
-        # This coul not converge, let's catch the warning to customize
+        # This could not converge, let's catch the warning to customize
         # the message
         with warnings.catch_warnings(record=True) as w:
             warnings.simplefilter('always', NoConvergenceWarning)
@@ -1061,7 +1061,7 @@ class BeamSectionCalculator(SectionCalculator):
             )
             warnings.warn(new_msg, NoConvergenceWarning)
         # Find the yielding curvature
-        # This could not converge, let0's catch the warning to customize
+        # This could not converge, let's catch the warning to customize
         # the message
         with warnings.catch_warnings(record=True) as w:
             warnings.simplefilter('always', NoConvergenceWarning)
@@ -1214,7 +1214,7 @@ class BeamSectionCalculator(SectionCalculator):
         strain = [0, 0, 0]
         # For each value of curvature
         for i, curv in enumerate(chi):
-            # find the new position of neutral axis for mantaining equilibrium
+            # find the new position of neutral axis for maintaining equilibrium
             # store the information in the results object for the current
             # value of curvature
             with warnings.catch_warnings(record=True) as w:
@@ -1779,7 +1779,7 @@ class BeamSectionCalculator(SectionCalculator):
             n (float): Axial force, default = 0.
             n_theta (int): Number of discretization for theta, default = 33.
             max_iter (int): the maximum number of iterations in the iterative
-                process (default = 10).
+                process (default = 100).
             tol (float): the tolerance for convergence test in terms of
                 $\deltaN_a - \deltaN_b$ (default = 1e-2).
 

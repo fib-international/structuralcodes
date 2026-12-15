@@ -78,7 +78,7 @@ class ConcreteEC2_2023(Concrete):  # noqa: N801
                 CS, CN, CR, slow, normal or rapid.
             gamma_c (float, optional): Partial factor of concrete (default is
                 1.5).
-            consitutive_law (ConstitutiveLaw | str): A valid ConstitutiveLaw
+            constitutive_law (ConstitutiveLaw | str): A valid ConstitutiveLaw
                 object for concrete or a string defining a valid constitutive
                 law type for concrete. (valid options for string: 'elastic',
                 'parabolarectangle', 'bilinearcompression', 'sargin',
@@ -498,7 +498,7 @@ class ConcreteEC2_2023(Concrete):  # noqa: N801
         }
 
     def __popovics__(self) -> dict:
-        """Returns kwargs for creating a Sargin const law."""
+        """Returns kwargs for creating a Popovics const law."""
         return {
             'fc': self.fcd(),
             'eps_c': self.eps_c1,

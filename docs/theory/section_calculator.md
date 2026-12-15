@@ -37,10 +37,10 @@ z^* &= -y \sin\theta + z \cos\theta
 \end{aligned}
 $$
 
-In the rotated system $(y^*, z^*)$ the bending is unixial, therefore the strain field is expressed in the rotated system as:
+In the rotated system $(y^*, z^*)$ the bending is uniaxial, therefore the strain field is expressed in the rotated system as:
 
 $$
-\varepsilon(y^*) = \varepsilon_0 + \kappa^* \, z^*  
+\varepsilon(z^*) = \varepsilon_0 + \kappa^* \, z^*  
 $$
 
 where:
@@ -128,14 +128,14 @@ Ultimate deformation domains for uniaxial bending with or without axial force [^
 
 The algorithm developed can be summarized as follows:
 1. **Rotate the section**: the section is rotated by the given angle theta. In this new CRS *$y^*z^*$*, the problem becomes uniaxial bending about the *$y^*$* axis
-2. **Axial load check**: verify if axial load is within the admissible range of axial loads (in tension and compression). This ensures the section can withstand the applied aixal load without failure.
-3. **Ultimate strain profile**: find a strain profile that reaches the utimate strain for at least one of the materials. The found strain profile must guarantee equilibrium with external axial load. This is computed with an iterative algorithm based on bisection method.
+2. **Axial load check**: verify if axial load is within the admissible range of axial loads (in tension and compression). This ensures the section can withstand the applied axial load without failure.
+3. **Ultimate strain profile**: find a strain profile that reaches the ultimate strain for at least one of the materials. The found strain profile must guarantee equilibrium with external axial load. This is computed with an iterative algorithm based on bisection method.
 
     a. The internal axial load, defined by the balanced failure condition (i.e., the simultaneous reaching of ultimate strain in both the stretched and compressed materials), is evaluated by integrating the strain profile.
 
     b. If the internal axial load is greater than the external axial load, the neutral axis needs to be lowered, indicating excessive tension in the section. If the internal axial load is lower, the neutral axis should be raised to reduce compression.
 
-    c. The strain profile is then adjusted by changing the curvature, pivoting on either the top or bottom chord. The goal is to balance the axial load and reach a solution that satisfies equilibrium. This is done solving the equation $\Delta N(\chi_{y^*})=0$ where $\Delta N(\chi_{y^*})=N_{ext}-N_{int}(\chi_{y^*})$. For instance the function could be something like depicted in the following picture.
+    c. The strain profile is then adjusted by changing the curvature, pivoting on either the top or bottom chord. The goal is to balance the axial load and reach a solution that satisfies equilibrium. This is done solving the equation $\Delta N(\chi_{y^*})=0$ where $\Delta N(\chi_{y^*})=N_{int}(\chi_{y^*})-N_{ext}$. For instance the function could be something like depicted in the following picture.
 
     (theory-fig-dN_chi)=
     :::::{grid}
@@ -152,7 +152,7 @@ The algorithm developed can be summarized as follows:
     :class: only-dark
     :::
 
-    The function $\Delta N(\chi_y^*)$ the searched curvature is the intersection with the horizontal axis (i.e. when $\Delta N(\chi_y^*) = 0$).
+    The function $\Delta N(\chi_{y^*})$ the searched curvature is the intersection with the horizontal axis (i.e. when $\Delta N(\chi_{y^*}) = 0$).
 
     ::::
     :::::
@@ -189,7 +189,7 @@ With this algorithm, StructuralCodes computes the moment-curvature of the sectio
 The algorithm works with the following steps:
 
 1. **Rotate the section**: the section is rotated by the given angle theta. In this new CRS *$y^*z^*$*, the problem becomes uniaxial bending about the *$y^*$* axis.
-2. **Axial load check**: verify if axial load is within the admissible range of axial loads (in tension and compression). This ensures the section can withstand the applied aixal load without failure.
+2. **Axial load check**: verify if axial load is within the admissible range of axial loads (in tension and compression). This ensures the section can withstand the applied axial load without failure.
 3. **If not provided, compute array of curvatures**: if curvatures are not provided, the array of curvatures is computed. First the yield and ultimate curvatures are computed and the array of curvatures is computed with some points before yielding, and other points from yielding to ultimate condition. Ultimate curvature represents the last value computed automatically. If the user wants to go beyond that point, he should provide a custom curvatures array. For more information, refert to the [api](#api-section-calculator).
 4. **For each curvature value compute moment**: for each value of the curvature, the algorithm finds the strain profile that is in equilibrium with the external axial force and computes the corresponding value of moment.
 To do so, for a fixed value of curvature $\chi$ the strain is $\varepsilon(z^*) = \varepsilon_0 + \chi\, z^*$, where $\varepsilon_0$ is the axial strain at coordinates $(0, 0)$ of the section, and the equation $\Delta N(\varepsilon_0)=0$ is solved, where $\Delta N(\varepsilon_0)=N_{int}(\varepsilon_0)-N_{ext}$. The solution is searched only in the range of $\varepsilon_0$ where all materials are within their ultimate strains: first a bracket $[\varepsilon_{0,l}, \varepsilon_{0,r}]$ containing the zero closest to the solution of the previous step is found, then the zero is computed with Brent's method (see [below](theory-find-equilibrium-fixed-curvature)).
@@ -397,7 +397,7 @@ Centred and offset N–M domains with common axial limits and labelled axial cap
 With this algorithm, StructuralCodes computes the full three dimensional $N$-$M_y$-$M_z$ interaction domain.
 
 To do so, the algorithm loops different values of angle $\theta_i$ of neutral axes respect axis $y$, going from $0$ to $2\pi$ (the number of discretizations can be customized with the parameter `num_theta` whose default value is equal to 32).
-For each value of the angle $\theta_i$, the algorithm proceeds as the case of unixial bending ([here](theory-nm-domain)).
+For each value of the angle $\theta_i$, the algorithm proceeds as the case of uniaxial bending ([here](theory-nm-domain)).
 The final result is represented by the data structure collecting for all points the triplet $(N, M_y, M_z)$ and the corresponding ultimate strain profile.
 
 (theory-figure-nmm)=
@@ -537,7 +537,7 @@ According to such convention a positive $\chi_y$ stretches top fibers and compre
 A similar consideration can be made for the other curvature $\chi_z$
 :::
 
-The stress $\sigma(y,z)$ can be related to the strain $\varepsilon(y,z)$ through the consitutive law (in general non-linear), according to:
+The stress $\sigma(y,z)$ can be related to the strain $\varepsilon(y,z)$ through the constitutive law (in general non-linear), according to:
 
 :::{math}
 :label: eq:stress-strain

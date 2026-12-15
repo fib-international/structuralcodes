@@ -118,7 +118,7 @@ class Popovics(ConstitutiveLaw):
         # this range (see get_stress).
         if np.isscalar(eps):
             if eps < self._eps_cu or eps > 0:
-                return 0
+                return 0.0
             return _tangent(eps / self._eps_c)
 
         tangent = np.zeros_like(eps, dtype=float)
