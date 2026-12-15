@@ -83,7 +83,7 @@ class ConcreteEC2_2004(Concrete):  # noqa: N801
             alpha_ct (float, optional): A factor for considering long-term
                 effects on the tensile strength, and effects that arise from
                 the way the load is applied.
-            consitutive_law (ConstitutiveLaw | str): A valid ConstitutiveLaw
+            constitutive_law (ConstitutiveLaw | str): A valid ConstitutiveLaw
                 object for concrete or a string defining a valid constitutive
                 law type for concrete. (valid options for string: 'elastic',
                 'parabolarectangle', 'bilinearcompression', 'sargin',
@@ -553,7 +553,7 @@ class ConcreteEC2_2004(Concrete):  # noqa: N801
         }
 
     def __popovics__(self) -> dict:
-        """Returns kwargs for creating a Sargin const law."""
+        """Returns kwargs for creating a Popovics const law."""
         return {
             'fc': self.fcd(),
             'eps_c': self.eps_c1,

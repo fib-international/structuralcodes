@@ -136,7 +136,7 @@ class Elastic(ConstitutiveLaw):
                 )
             if eps_u_n > 0:
                 raise ValueError(
-                    'Negative utimate strain should be non-positive'
+                    'Negative ultimate strain should be non-positive'
                 )
             self._eps_u = (eps_u_n, eps_u_p)
         else:

@@ -118,12 +118,16 @@ class TestPathBSectionIntegrator:
 class TestCrossCheck:
     """Cross-check between paths."""
 
-    def test_mn_agreement(self):
+    @pytest.mark.parametrize('edition', ['19', '25'])
+    def test_mn_agreement(self, edition):
         """Verify nominal force equilibrium at the prescribed strain."""
         area = 128 * math.pi
-        nominal = aci318_25.Mn_singly_reinforced(area, FY, FC, B, 227)
+        code = getattr(structuralcodes.codes, f'aci318_{edition}')
+        nominal = code.Mn_singly_reinforced(area, FY, FC, B, 227)
         concrete = create_concrete(
-            fck=FC, design_code='aci318_25', constitutive_law='whitneyblock'
+            fck=FC,
+            design_code=f'aci318_{edition}',
+            constitutive_law='whitneyblock',
         )
         steel = create_reinforcement(fyk=FY, Es=200000, ftk=550, epsuk=0.05)
         poly = Polygon([(0, 0), (B, 0), (B, 254), (0, 254)])
@@ -136,15 +140,13 @@ class TestCrossCheck:
         assert section.gross_properties.ea == pytest.approx(
             poly.area * concrete.Ec + area * steel.Es
         )
-        calc = section.section_calculator
-        strain = calc.find_equilibrium_fixed_pivot(geom=geom, n=0)
-        n, my, _, _ = calc.integrator.integrate_strain_response_on_geometry(
-            geo=geom, strain=strain, integrate='stress'
+        result = section.section_calculator.calculate_bending_strength(
+            theta=0, n=0
         )
-        assert strain[0] + 254 * strain[1] == pytest.approx(-0.003)
-        assert strain[0] + 27 * strain[1] > FY / steel.Es + 0.003
-        assert abs(n) < 0.01
-        assert abs(my) == pytest.approx(nominal, rel=1e-6)
+        assert result.eps_a + 254 * result.chi_y == pytest.approx(-0.003)
+        assert result.eps_a + 27 * result.chi_y > FY / steel.Es + 0.003
+        assert abs(result.n) < 0.01
+        assert abs(result.m_y) == pytest.approx(nominal, rel=1e-6)
         state = ACISection.from_geometry(geom).solve()
-        assert state.edition == '318-25'
+        assert state.edition == f'318-{edition}'
         assert state.Mx == pytest.approx(nominal, rel=1e-9)

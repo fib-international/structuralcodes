@@ -213,7 +213,7 @@ class Parallel(ConstitutiveLaw):
         # Apply interval merging with piecewise polynomial combination
         laws_marin = []
         for law in self.wrapped_laws:
-            laws_marin.append(law.__marin__(strain))
+            laws_marin.append(law.__marin__(strain=strain))
 
         return self._split_marin(laws_marin)
 
@@ -234,7 +234,7 @@ class Parallel(ConstitutiveLaw):
         # Apply interval merging with piecewise polynomial combination
         laws_marin = []
         for law in self.wrapped_laws:
-            laws_marin.append(law.__marin_tangent__(strain))
+            laws_marin.append(law.__marin_tangent__(strain=strain))
 
         return self._split_marin(laws_marin)
 
@@ -289,7 +289,7 @@ class Parallel(ConstitutiveLaw):
                 )
             if eps_u_n > 0:
                 raise ValueError(
-                    'Negative utimate strain should be non-positive'
+                    'Negative ultimate strain should be non-positive'
                 )
             self._ultimate_strain_p = eps_u_p
             self._ultimate_strain_n = eps_u_n

@@ -188,8 +188,6 @@ class UPN(BaseProfile):
     @classmethod
     def get_polygon(cls, name: str) -> Polygon:
         """Returns a shapely polygon representing an UPN section."""
-        if isinstance(name, (float, int)):
-            name = f'UPN{int(name):0d}'
         parameters = cls.parameters.get(name)
         if parameters is None:
             raise ValueError(
@@ -218,8 +216,6 @@ class UPN(BaseProfile):
 
     def __init__(self, name: str) -> None:
         """Creates a new UPN object."""
-        if isinstance(name, (float, int)):
-            name = f'UPN{int(name):0d}'
         parameters = self.parameters.get(name)
         if parameters is None:
             raise ValueError(

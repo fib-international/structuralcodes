@@ -105,10 +105,10 @@ If the function to be integrated over the surface is not polynomial, the functio
 
 The main application of this algorithm in StructuralCodes is for integrating the stress or modulus over the cross-section.
 
-In this context, let's consider a case of unixial bending, for which the stress function can be considered variable only with respect to coordinate $z$:
+In this context, let's consider a case of uniaxial bending, for which the stress function can be considered variable only with respect to coordinate $z$:
 
 :::{math}
-:label: eq:marin_polynom_stress_unixial_bend
+:label: eq:marin_polynom_stress_uniaxial_bend
 P(y,z) = \sigma(z) = \sum_{n=0}^N a_n z^n = a_0 + a_1 z + a_2 z^2 + \ldots + a_N z^N
 :::
 

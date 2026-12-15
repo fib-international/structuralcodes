@@ -259,7 +259,7 @@ class UserDefined(ConstitutiveLaw):
                 )
             if eps_u_n > 0:
                 raise ValueError(
-                    'Negative utimate strain should be non-positive'
+                    'Negative ultimate strain should be non-positive'
                 )
             self._ultimate_strain_p = eps_u_p
             self._ultimate_strain_n = eps_u_n

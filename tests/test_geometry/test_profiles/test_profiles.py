@@ -3,7 +3,6 @@
 import math
 
 import pytest
-from shapely.testing import assert_geometries_equal
 
 from structuralcodes.core._marin_integration import marin_integration
 from structuralcodes.geometry import (
@@ -120,83 +119,6 @@ def test_names_invalid(cls, invalid_name):
     # Invalid name for constructure
     with pytest.raises(ValueError):
         cls(invalid_name).polygon
-
-
-@pytest.mark.parametrize(
-    'cls, name',
-    [
-        (IPE, 'IPE80'),
-        (IPE, 'IPE100'),
-        (IPE, 'IPE120'),
-        (IPE, 'IPE140'),
-        (IPE, 'IPE160'),
-        (IPE, 'IPE180'),
-        (IPE, 'IPE200'),
-        (IPE, 'IPE220'),
-        (IPE, 'IPE240'),
-        (IPE, 'IPE270'),
-        (IPE, 'IPE300'),
-        (IPE, 'IPE330'),
-        (IPE, 'IPE360'),
-        (IPE, 'IPE400'),
-        (IPE, 'IPE450'),
-        (IPE, 'IPE500'),
-        (IPE, 'IPE550'),
-        (IPE, 'IPE600'),
-        (UPN, 'UPN50'),
-        (UPN, 'UPN65'),
-        (UPN, 'UPN80'),
-        (UPN, 'UPN100'),
-        (UPN, 'UPN120'),
-        (UPN, 'UPN140'),
-        (UPN, 'UPN160'),
-        (UPN, 'UPN180'),
-        (UPN, 'UPN200'),
-        (UPN, 'UPN220'),
-        (UPN, 'UPN240'),
-        (UPN, 'UPN260'),
-        (UPN, 'UPN280'),
-        (UPN, 'UPN300'),
-        (UPN, 'UPN320'),
-        (UPN, 'UPN350'),
-        (UPN, 'UPN380'),
-        (UPN, 'UPN400'),
-        (IPN, 'IPN80'),
-        (IPN, 'IPN100'),
-        (IPN, 'IPN120'),
-        (IPN, 'IPN140'),
-        (IPN, 'IPN160'),
-        (IPN, 'IPN180'),
-        (IPN, 'IPN200'),
-        (IPN, 'IPN220'),
-        (IPN, 'IPN240'),
-        (IPN, 'IPN260'),
-        (IPN, 'IPN280'),
-        (IPN, 'IPN300'),
-        (IPN, 'IPN320'),
-        (IPN, 'IPN340'),
-        (IPN, 'IPN360'),
-        (IPN, 'IPN380'),
-        (IPN, 'IPN400'),
-        (IPN, 'IPN450'),
-        (IPN, 'IPN500'),
-        (IPN, 'IPN550'),
-        (IPN, 'IPN600'),
-    ],
-)
-def test_reduced_names(cls, name):
-    """Tests when imputing reduced names."""
-    full_name = cls(name)
-    short_name = cls(int(name[3:]))
-    assert_geometries_equal(
-        full_name.polygon,
-        short_name.polygon,
-        normalize=True,
-    )
-
-    # check also class method
-    poly = cls.get_polygon(int(name[3:]))
-    assert_geometries_equal(full_name.polygon, poly, normalize=True)
 
 
 @pytest.mark.parametrize(

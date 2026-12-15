@@ -213,8 +213,6 @@ class IPN(BaseProfile):
     @classmethod
     def get_polygon(cls, name: str) -> Polygon:
         """Returns a shapely polygon representing an IPN section."""
-        if isinstance(name, (float, int)):
-            name = f'IPN{int(name):0d}'
         parameters = cls.parameters.get(name)
         if parameters is None:
             raise ValueError(
@@ -238,8 +236,6 @@ class IPN(BaseProfile):
 
     def __init__(self, name: str) -> None:
         """Creates a new IPN object."""
-        if isinstance(name, (float, int)):
-            name = f'IPN{int(name):0d}'
         parameters = self.parameters.get(name)
         if parameters is None:
             raise ValueError(
