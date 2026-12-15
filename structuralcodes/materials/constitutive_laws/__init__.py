@@ -84,7 +84,7 @@ def create_constitutive_law(
         law object. If the special dunder method is not found an exception
         will be raised.
 
-        If the consitutive law selected is not available for the specific
+        If the constitutive law selected is not available for the specific
         material, an exception will be raised.
 
     Raises:
