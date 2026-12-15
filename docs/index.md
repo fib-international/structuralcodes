@@ -9,6 +9,7 @@
 Installation <installation/index>
 Quickstart <quickstart/index>
 Usage guide <usage/index>
+ACI 318 engineering guide <aci/README>
 API reference <api/index>
 Theory reference <theory/index>
 Contributing <contributing/index>

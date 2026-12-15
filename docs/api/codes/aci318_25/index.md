@@ -1,6 +1,8 @@
 (api-aci318_25)=
 # ACI 318-25
 
+Review the [edition differences](../../../aci/edition-differences.md) before adapting examples from the [ACI engineering guide](../../../aci/README.md).
+
 Choose a member below or browse the equations by topic. Use MPa, mm, N and N mm. The empirical equations use inch-pound coefficients internally.
 
 The 2025 package adds the optional one-way shear lower bound and the combined axial and bending limit on the strength reduction factor. Shared functions link to their 2019 implementations.
