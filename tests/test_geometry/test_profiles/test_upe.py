@@ -197,57 +197,6 @@ def test_upe_polygon(
 
 
 @pytest.mark.parametrize(
-    (
-        'profile_name, h_mm, b_mm, '
-        'tw_mm, tf_mm, r_mm, '
-        'A_cm2, Iy_cm4, Iz_cm4, '
-        'Wely_cm3, Welz_cm3, ys_cm'
-    ),
-    load_upe_profiles_data(),
-)
-def test_upe_reduced_names(
-    profile_name,
-    h_mm,
-    b_mm,
-    tw_mm,
-    tf_mm,
-    r_mm,
-    A_cm2,
-    Iy_cm4,
-    Iz_cm4,
-    Wely_cm3,
-    Welz_cm3,
-    ys_cm,
-):
-    """Test UPE profile with short name."""
-    # Delete not used variables to avoid linting errors
-    del (
-        h_mm,
-        b_mm,
-        tw_mm,
-        tf_mm,
-        r_mm,
-        A_cm2,
-        Iy_cm4,
-        Iz_cm4,
-        Wely_cm3,
-        Welz_cm3,
-        ys_cm,
-    )
-
-    # Ceate the profile
-    profile = UPE(profile_name)
-    profile_short = UPE(int(profile_name[3:]))
-
-    assert_geometries_equal(profile.polygon, profile_short.polygon)
-
-    # Use the class method
-    assert_geometries_equal(
-        UPE.get_polygon(profile_name), UPE.get_polygon(int(profile_name[3:]))
-    )
-
-
-@pytest.mark.parametrize(
     'invalid_name', ['UPE1000', 'UPE318', '224', 1400.0, -10]
 )
 def test_upe_invalid_name(

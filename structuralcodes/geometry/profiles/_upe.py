@@ -36,8 +36,6 @@ class UPE(BaseProfile):
     @classmethod
     def get_polygon(cls, name: str) -> Polygon:
         """Returns a shapely polygon representing an UPE section."""
-        if isinstance(name, (float, int)):
-            name = f'UPE{int(name):0d}'
         parameters = cls.parameters.get(name)
         if parameters is None:
             raise ValueError(
@@ -54,8 +52,6 @@ class UPE(BaseProfile):
 
     def __init__(self, name: str) -> None:
         """Creates a new UPE object."""
-        if isinstance(name, (float, int)):
-            name = f'UPE{int(name):0d}'
         parameters = self.parameters.get(name)
         if parameters is None:
             raise ValueError(
