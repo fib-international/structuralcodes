@@ -260,8 +260,8 @@ def outer_critical_section(
         or slab.boundary.intersects(MultiPoint(tips))
     ):
         raise ValueError('Check slab outline, column and stud positions')
-    for opening in openings:
-        hole = Polygon(opening)
+    holes = [Polygon(opening) for opening in openings]
+    for hole in holes:
         if (
             not hole.is_valid
             or hole.intersects(column)
@@ -273,6 +273,10 @@ def outer_critical_section(
         segment = LineString([a, b])
         if slab is not None:
             segment = segment.intersection(slab).difference(slab.boundary)
+        # A distant void can intersect long rails' outer section even
+        # when the opening shadow rule no longer applies.
+        for hole in holes:
+            segment = segment.difference(hole)
         for part in getattr(segment, 'geoms', [segment]):
             if isinstance(part, LineString) and part.length > 0:
                 sides.append(part)

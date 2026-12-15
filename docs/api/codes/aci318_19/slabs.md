@@ -22,6 +22,10 @@ demand = aci.vu_max(500_000, section, d)
 resistance = aci.phi_shear() * vc
 ```
 
+## Headed studs
+
+Use the [worked example](../../../aci/examples/slabs/stud-rails.md) to check the inner section, obtain the effective steel area required on each line and search uniform layouts against the outer section. See the [reinforced shear API](aci19-reinforced).
+
 ## Moment transfer
 
 Transfer signed moments to the reduced perimeter centroid once. Supply the shear-transferred portions in the span directions. [Moment transfer](aci19-moment-transfer) returns the signed extremes with locations through `vu_extrema` and the larger absolute value through `vu_max`. The product term for an asymmetric perimeter extends the commentary model.

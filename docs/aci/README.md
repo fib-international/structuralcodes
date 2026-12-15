@@ -41,6 +41,7 @@ theory/shear
 
 examples/slabs/flexure
 examples/slabs/openings
+examples/slabs/stud-rails
 examples/beams/shear
 examples/columns/interaction
 :::

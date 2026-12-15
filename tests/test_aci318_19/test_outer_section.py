@@ -75,3 +75,27 @@ def test_invalid(kwargs):
     """Reject absent tips, clashes and missing thickness."""
     with pytest.raises(ValueError):
         outer(**kwargs)
+
+
+def test_distant_void():
+    """A physical gap has no concrete even beyond the 4h shadow cutoff."""
+    tips = [
+        (i * x, j * y)
+        for x, y in [(1200, 200), (200, 1200)]
+        for i in (-1, 1)
+        for j in (-1, 1)
+    ]
+    section = outer(tips, openings=[box(1250, -50, 1350, 50)], h=250)
+    assert section.length == pytest.approx(outer(tips).length - 100)
+
+
+def test_combined_reductions():
+    """Overlap two shadows on the surviving face of a corner section."""
+    tips = [(400, -200), (400, 200), (200, 400), (-200, 400)]
+    slab = box(-225, -225, 1000, 1000)
+    holes = [box(600, 0, 700, 60), box(600, 30, 700, 120)]
+    section = outer(tips, slab=slab, openings=holes, h=250)
+    assert section.length == pytest.approx(FULL / 4 + 450 - 100)
+    assert aci.vu_max(0, section, 200, 3e6, 1e6) == pytest.approx(
+        aci.vu_max(0, section, 200, -3e6, -1e6)
+    )

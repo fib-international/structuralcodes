@@ -12,7 +12,7 @@ Each row describes an available calculation under ACI 318-19 and the correspondi
 | 9.6 and 22.3, partial | [Rectangular flexure](../api/codes/aci318_19/flexure.md) | Shared helpers | [Flexure checks](verification/flexure.md). Check flange conditions separately. |
 | 9.6.3 and 22.5, partial | [Beam shear](../api/codes/aci318_19/shear.md) | Optional concrete floor and selectable size equation | `test_shear.py` and `test_editions.py`. Check exception eligibility first. |
 | 8.4.4 and 22.6.4 to 22.6.5, partial | [Rectangular perimeters and moment transfer](../api/codes/aci318_19/two_way_shear.md) | Selectable size equation | [Punching checks](verification/punching-shear.md). Caller selects the minimum applicable perimeter. |
-| 22.6.6 to 22.6.8, planned | Studs, stirrups and outer section | Separate edition review pending | No reinforced punching check. |
+| 8.7.7 and 22.6.6 to 22.6.8, partial | [Headed studs, outer perimeter and stirrup stresses](examples/slabs/stud-rails.md) | Matching tables, size effect under review. API available for 2019 only. | Uniform stud strength and spacing, candidate outer sections. Verify anchorage, fit, stirrup detailing and changes in thickness separately. |
 | 24.2 and 25.4, planned | Effective inertia, deflection and development length | Separate edition review pending | The slab thickness helper alone cannot establish serviceability. |
 
 Tests are under `tests/test_aci318_19/` and `tests/test_aci318_25/`. Several shared-equation tests still live in the 2025 suite. Run both. See the [benchmark record](verification/benchmarks.md) for the tested revision and the [roadmap](roadmap.md) for the next checks.
