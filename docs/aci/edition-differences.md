@@ -37,3 +37,18 @@ The supplied inch-pound printings of ACI 318-19 and ACI CODE-318-25 agree on the
 Chapter 2 defines cantilever length by its clear projection. Table 24.2.2 in the reviewed 2025 printing adds a footnote doubling that length for the limit comparison only. For a 1500 mm projection and the sensitive attachment criterion the 2019 helper gives 3.125 mm. The 2025 table gives 6.25 mm. Use the actual 1500 mm in the elastic calculation in both cases. The [member functions](../api/codes/aci318_19/serviceability.md) implement 2019.
 
 Check [ACI document errata](https://www.concrete.org/publications/documenterrata.aspx) for the adopted printing. The full correction files required sign-in and were not verified for this comparison.
+
+## Reinforcing bar development and lap splices
+
+The [bar detailing functions](../api/codes/aci318_19/development.md) implement ACI 318-19. The following comparison covers the reviewed inch-pound printings.
+
+| Provision | Effect of ACI CODE-318-25 |
+| --- | --- |
+| §§25.4.1 and 25.4.2 | Straight tension equations and principal factors remain. Check new post-installed bar qualification and development of transverse reinforcement across splitting planes. |
+| §25.4.3 | The hook expression changes from diameter to the 1.5 power with divisor 55 to a linear diameter term with divisor 50. Size, cover and confinement rules change. The two minima remain. |
+| §25.4.4 | The headed bar divisor changes from 75 to 90. Grades 80 and 100 need net bearing of at least six bar areas. The parallel tie factor changes, including an eight-diameter spacing threshold. |
+| §§25.4.9 and 25.4.10 | Basic compression equations remain. Check eligibility for reduced straight embedment separately. |
+| §25.4.11 | A new group breakout check applies to tension bars terminating in an anchorage region, with specified joint exceptions. Individual development length alone cannot establish compliance. |
+| §§25.5.1, 25.5.2 and 25.5.5 | Principal lap multipliers, size limits and unequal-size comparisons remain. Review member restrictions independently. Mechanical splices have separate revised provisions. |
+
+See the [STRUCTURE technical review](https://www.structuremag.org/article/aci-318-25-changes-to-anchorage-and-reinforcing-bar-provisions/) for the relationship between group breakout and anchorage. Use the adopted code and current errata for design.

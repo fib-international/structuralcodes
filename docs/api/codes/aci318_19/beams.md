@@ -2,6 +2,8 @@
 
 For cracked inertia, continuous-span averaging and time-dependent deflection, see [serviceability](serviceability.md).
 
+For straight bars, hooks, heads and lap splices see the [anchorage example](../../../aci/examples/beams/anchorage.md).
+
 ## Flexure
 
 Use [rectangular flexure](flexure.md) for the stated layer assumptions. The minimum beam reinforcement function assumes a rectangular section. For a statically determinate beam with a tension flange, Section 9.6.1.2 requires the smaller of flange width and twice the web width. Check the exception in Section 9.6.1.3 separately.

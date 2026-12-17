@@ -34,6 +34,7 @@ theory/sectional-analysis
 theory/strength-reduction
 theory/shear
 theory/serviceability
+theory/development
 :::
 
 :::{toctree}
@@ -45,6 +46,7 @@ examples/slabs/openings
 examples/slabs/stud-rails
 examples/slabs/deflection
 examples/beams/shear
+examples/beams/anchorage
 examples/columns/interaction
 :::
 

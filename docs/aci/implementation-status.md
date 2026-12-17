@@ -14,6 +14,6 @@ Each row describes an available calculation under ACI 318-19 and the correspondi
 | 8.4.4 and 22.6.4 to 22.6.5, partial | [Rectangular perimeters and moment transfer](../api/codes/aci318_19/two_way_shear.md) | Selectable size equation | [Punching checks](verification/punching-shear.md). Caller selects the minimum applicable perimeter. |
 | 8.7.7 and 22.6.6 to 22.6.8, partial | [Headed studs, outer perimeter and stirrup stresses](examples/slabs/stud-rails.md) | Matching tables, size effect under review. API available for 2019 only. | Uniform stud strength and spacing, candidate outer sections. Verify anchorage, fit, stirrup detailing and changes in thickness separately. |
 | 24.2, partial | [Cracked section and one-way deflection](examples/slabs/deflection.md) | Cantilever limit length differs. | Analytical tests cover positive and negative bending. Excludes two-way, staged and prestressed response. |
-| 25.4, planned | Development length | Separate edition review pending | Check anchorage independently. |
+| 25.3 to 25.5, partial | [Straight bars, hooks, heads and laps](examples/beams/anchorage.md) | Hook and head equations differ. New group breakout provisions. | Individual cast-in deformed bars. Verify actual fit, member restrictions and product eligibility separately. |
 
 Tests are under `tests/test_aci318_19/` and `tests/test_aci318_25/`. Several shared-equation tests still live in the 2025 suite. Run both. See the [benchmark record](verification/benchmarks.md) for the tested revision and the [roadmap](roadmap.md) for the next checks.

@@ -26,4 +26,5 @@ One-way shear strength <shear>
 Two-way shear strength <two_way_shear>
 One-way slab design rules <one_way_slab>
 One-way serviceability <serviceability>
+Development and splices <development>
 :::
