@@ -102,3 +102,19 @@ def test_invalid(call):
     """Reject ambiguous or unusable inputs."""
     with pytest.raises(ValueError):
         call()
+
+
+@pytest.mark.parametrize(
+    'call',
+    [
+        lambda: D(50, 50, minimum_ties='false'),
+        lambda: B.compression(confined='no'),
+        lambda: aci.standard_hook(
+            B, 90, side_cover=75, spacing=200, inside_core='false'
+        ),
+    ],
+)
+def test_detail_flags(call):
+    """Text imported from schedules must not confer favourable reductions."""
+    with pytest.raises(ValueError, match='boolean'):
+        call()

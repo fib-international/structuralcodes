@@ -4,7 +4,7 @@ import math
 from dataclasses import dataclass
 from typing import Literal
 
-from ._development import BarDevelopment, _positive
+from ._development import BarDevelopment, _flags, _positive
 from ._units import IN_TO_MM, PSI_TO_MPA
 
 
@@ -67,6 +67,7 @@ def standard_hook(
     covers are small, supply pitch of perpendicular ties enclosing the
     development length and first tie distance from outside the bend.
     """
+    _flags(inside_core=inside_core)
     _positive(side_cover=side_cover, spacing=spacing)
     if angle not in (90, 180):
         raise ValueError('Expected a standard 90 or 180 degree hook')
@@ -111,6 +112,7 @@ def headed_development(
     Credit only eligible Att/Ahs within beam-column joints. Check the
     joint extension or vertical confinement under §25.4.4.6 separately.
     """
+    _flags(inside_core=inside_core, beam_column_joint=beam_column_joint)
     _positive(
         net_bearing_area=net_bearing_area,
         clear_cover=clear_cover,

@@ -23,6 +23,12 @@ _DIMENSIONS = {
 _GRADE_FACTOR = {40: 1.0, 60: 1.0, 80: 1.15, 100: 1.3}
 
 
+def _flags(**values: bool) -> None:
+    for name, value in values.items():
+        if not isinstance(value, bool):
+            raise ValueError(f'{name} must be a boolean')
+
+
 def _positive(**values: float) -> None:
     for name, value in values.items():
         if not math.isfinite(value) or value <= 0:
@@ -60,6 +66,7 @@ class BondDetail:
 
     def __post_init__(self):
         """Reject nonphysical dimensions."""
+        _flags(top_cast=self.top_cast, minimum_ties=self.minimum_ties)
         _positive(cover=self.cover, clear_spacing=self.clear_spacing)
         if not math.isfinite(self.Ktr) or self.Ktr < 0:
             raise ValueError('Invalid Ktr')
@@ -83,6 +90,7 @@ class BarDevelopment:
 
     def __post_init__(self):
         """Check supported US designations and concrete strength."""
+        _flags(epoxy=self.epoxy, lightweight=self.lightweight)
         _positive(fc=self.fc)
         if self.number not in _DIMENSIONS or self.grade not in _GRADE_FACTOR:
             raise ValueError('Unsupported US bar number or grade')
@@ -154,6 +162,7 @@ class BarDevelopment:
         Claim confinement only for reinforcement meeting Table 25.4.9.3.
         Hooks and heads receive no compression credit.
         """
+        _flags(confined=confined)
         factor = 0.75 if confined else 1.0
         return max(
             8 * IN_TO_MM,
