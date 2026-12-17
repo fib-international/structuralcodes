@@ -2,6 +2,8 @@
 
 ## One-way slabs
 
+See [deflection of a slab strip](../../../aci/examples/slabs/deflection.md) for a calculated serviceability check.
+
 Check [thickness, spacing and shear section location](one_way_slab.md), [flexure](flexure.md) and [one-way shear](shear.md). The offset from the support requires all three conditions in Section 7.4.3.2. Use the service stress for the crack-control spacing check.
 
 ## Openings and free edges

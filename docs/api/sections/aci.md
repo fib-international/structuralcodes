@@ -28,6 +28,9 @@ Use elastic materials for service calculations. The Whitney law is limited to th
 .. autoclass:: structuralcodes.sections.ACISection
    :members:
 
+.. autoclass:: structuralcodes.sections.ACIServiceProperties
+   :members:
+
 .. autoclass:: structuralcodes.sections.ACIStrength
    :members:
 ```

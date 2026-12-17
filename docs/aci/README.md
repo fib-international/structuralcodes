@@ -33,6 +33,7 @@ theory/constitutive-laws
 theory/sectional-analysis
 theory/strength-reduction
 theory/shear
+theory/serviceability
 :::
 
 :::{toctree}
@@ -42,6 +43,7 @@ theory/shear
 examples/slabs/flexure
 examples/slabs/openings
 examples/slabs/stud-rails
+examples/slabs/deflection
 examples/beams/shear
 examples/columns/interaction
 :::

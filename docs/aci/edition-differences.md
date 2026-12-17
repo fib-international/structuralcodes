@@ -29,3 +29,11 @@ The reviewed ACI 318-19 and ACI CODE-318-25 printings agree on the following pro
 | §§22.6.6.2, 22.6.7 and 22.6.8 | Same conditional size-effect exception, stirrup depth conditions and steel contribution equations. |
 
 The size factor in Table 22.6.6.1 depends on the disputed printing of Eq. (22.5.5.1.3). The [reinforced workflow](examples/slabs/stud-rails.md) is exposed only in the 2019 package. Do not use these results as a 2025 compliance check.
+
+## Serviceability
+
+The supplied inch-pound printings of ACI 318-19 and ACI CODE-318-25 agree on the nonprestressed effective inertia rules in §§24.2.3.5 to 24.2.3.7 and the additional sustained deflection calculation in §24.2.4.1. Both use the gross concrete section for cracking. The elastic section properties are available with either edition.
+
+Chapter 2 defines cantilever length by its clear projection. Table 24.2.2 in the reviewed 2025 printing adds a footnote doubling that length for the limit comparison only. For a 1500 mm projection and the sensitive attachment criterion the 2019 helper gives 3.125 mm. The 2025 table gives 6.25 mm. Use the actual 1500 mm in the elastic calculation in both cases. The [member functions](../api/codes/aci318_19/serviceability.md) implement 2019.
+
+Check [ACI document errata](https://www.concrete.org/publications/documenterrata.aspx) for the adopted printing. The full correction files required sign-in and were not verified for this comparison.
