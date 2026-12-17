@@ -2,6 +2,7 @@
 
 import typing as t
 
+from ._bar_anchorage import HookDetail, headed_development, standard_hook
 from ._concrete_material_properties import (
     Ec,
     alpha1,
@@ -109,6 +110,9 @@ from ._units import (
 )
 
 __all__ = [
+    'HookDetail',
+    'standard_hook',
+    'headed_development',
     'BarDevelopment',
     'BondDetail',
     'transverse_index',
