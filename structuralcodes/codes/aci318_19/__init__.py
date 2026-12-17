@@ -14,6 +14,7 @@ from ._critical_section import (
     critical_section_rectangular,
     outer_critical_section,
 )
+from ._development import BarDevelopment, BondDetail, transverse_index
 from ._flexure import (
     As_max_check,
     As_min_beam,
@@ -108,6 +109,9 @@ from ._units import (
 )
 
 __all__ = [
+    'BarDevelopment',
+    'BondDetail',
+    'transverse_index',
     'DeflectionHistory',
     'deflection_history',
     'deflection_limit',
