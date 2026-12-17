@@ -51,6 +51,16 @@ from ._reinforcement_material_properties import (
     fy_design,
     reinforcement_grade_props,
 )
+from ._serviceability import (
+    DeflectionHistory,
+    average_inertia,
+    deflection_history,
+    deflection_limit,
+    effective_inertia,
+    long_term_multiplier,
+    sustained_factor,
+    uniform_deflection,
+)
 from ._shear import (
     Av_min_per_s,
     Vc_detailed,
@@ -98,6 +108,14 @@ from ._units import (
 )
 
 __all__ = [
+    'DeflectionHistory',
+    'deflection_history',
+    'deflection_limit',
+    'effective_inertia',
+    'long_term_multiplier',
+    'sustained_factor',
+    'uniform_deflection',
+    'average_inertia',
     'Ec',
     'alpha1',
     'beta1',
