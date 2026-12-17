@@ -29,6 +29,12 @@ from ._flexure import (
     stress_block_depth_dr,
     stress_block_depth_sr,
 )
+from ._lap_splices import (
+    compression_lap,
+    noncontact_limit,
+    tension_lap,
+    tension_lap_class,
+)
 from ._moment_transfer import (
     Jc,
     Jxy,
@@ -110,6 +116,10 @@ from ._units import (
 )
 
 __all__ = [
+    'compression_lap',
+    'noncontact_limit',
+    'tension_lap',
+    'tension_lap_class',
     'HookDetail',
     'standard_hook',
     'headed_development',
