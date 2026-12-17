@@ -64,6 +64,15 @@ class Material(abc.ABC):
         return self._constitutive_law
 
     @property
+    def gross_modulus(self) -> float:
+        """Elastic modulus for gross section properties.
+
+        Strength-only stress blocks may have no initial stiffness. Their
+        materials can supply a separate uncracked modulus here.
+        """
+        return self.constitutive_law.get_tangent(eps=0)
+
+    @property
     def name(self):
         """Returns the name of the material."""
         return self._name

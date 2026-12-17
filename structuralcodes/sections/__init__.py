@@ -1,5 +1,7 @@
 """Main entry point for sections."""
 
+from ._aci import ACISection, ACIStrength
+from ._aci_service import ACIServiceProperties
 from ._beam_section import BeamSection, BeamSectionCalculator
 from ._generic import GenericSection
 from ._rc_utils import calculate_elastic_cracked_properties
@@ -14,6 +16,9 @@ from .section_integrators import (
 )
 
 __all__ = [
+    'ACISection',
+    'ACIServiceProperties',
+    'ACIStrength',
     'GenericSection',
     'BeamSection',
     'BeamSectionCalculator',
