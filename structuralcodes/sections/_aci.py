@@ -1,4 +1,4 @@
-"""Whitney block equilibrium for nonprestressed ACI sections."""
+"""Strength and elastic service properties of nonprestressed ACI sections."""
 
 import math
 from dataclasses import dataclass
@@ -19,6 +19,8 @@ from structuralcodes.materials.reinforcement import (
     ReinforcementACI318_19,
     ReinforcementACI318_25,
 )
+
+from ._aci_service import ACIServiceProperties, _properties
 
 
 @dataclass(frozen=True)
@@ -187,6 +189,29 @@ class ACISection:
         return tuple(
             _Bar(x=x, y=y, area=area, radius=math.sqrt(area / math.pi))
             for x, y, area in self.bars
+        )
+
+    def service_properties(
+        self,
+        *,
+        Ec: float,
+        compression: Literal['top', 'bottom'] = 'top',
+        lambda_: float = 1.0,
+    ) -> ACIServiceProperties:
+        """Compute elastic properties for pure flexure about a horizontal axis.
+
+        Supply the service concrete modulus in MPa and lightweight factor
+        for rupture. Select top (+y) or bottom compression. Bars are point
+        areas. The neutral axis stays horizontal, with zero axial force.
+        No strength block or reduction factor enters this calculation.
+        """
+        return _properties(
+            self.polygon,
+            self.bars,
+            Ec,
+            self.Es,
+            self._code.fr(self.fc, lambda_),
+            compression,
         )
 
     @property
